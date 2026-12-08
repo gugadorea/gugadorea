@@ -1,195 +1,113 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Antonio Augusto Dorea</title>
-  <link rel="stylesheet" href="style/global.css">
-  <style>
-    *{box-sizing:border-box;margin:0;padding:0;}
-    html,body{background:#000;margin:0;padding:0;}
-
-    /* HERO */
-    .hero{position:relative;width:100%;height:100vh;overflow:hidden;background:#000;display:flex;flex-direction:column;}
-    .hero-video-wrap{position:absolute;inset:0;z-index:0;pointer-events:none;}
-    .hero-video-wrap iframe{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:177.78vh;height:100vh;min-width:100%;min-height:56.25vw;border:none;}
-    .hero-overlay{position:absolute;inset:0;background:rgba(0,0,0,0.42);z-index:1;}
-
-    /* NAV — white text, hover pink */
-    .hero-nav{position:relative;z-index:10;display:flex;justify-content:space-between;align-items:center;padding:20px 36px;flex-shrink:0;}
-    .hnav-btn{background:none;border:none;cursor:pointer;font-size:17px;font-weight:700;font-stretch:condensed;letter-spacing:.02em;text-transform:uppercase;font-family:'Helvetica Neue Condensed','Arial Narrow','Helvetica Neue',Helvetica,Arial,sans-serif;color:#fff;transition:color .2s;padding:0;}
-    .hnav-link{font-size:17px;font-weight:700;font-stretch:condensed;letter-spacing:.02em;text-transform:uppercase;font-family:'Helvetica Neue Condensed','Arial Narrow','Helvetica Neue',Helvetica,Arial,sans-serif;color:#fff;text-decoration:none;transition:color .2s;}
-    .hnav-btn:hover,.hnav-link:hover{color:#ffaacc;}
-
-    /* CENTER BLOCK — vertically centered in remaining hero space */
-    .hero-body{position:relative;z-index:10;flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:10px;}
-    .hero-name{font-size:13px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:#fff;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;}
-    .hero-roles{font-size:13px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:rgba(255,255,255,0.7);font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;}
-
-    .hero-scroll{position:absolute;bottom:28px;left:50%;transform:translateX(-50%);z-index:10;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,0.45);font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;animation:bop 2s infinite;}
-    @keyframes bop{0%,100%{transform:translateX(-50%) translateY(0);}50%{transform:translateX(-50%) translateY(5px);}}
-
-    /* SIDEBAR */
-    .sidebar{position:fixed;top:0;left:0;width:34%;height:0;background:#ffaacc;z-index:100;overflow:hidden;transition:height .42s cubic-bezier(.4,0,.2,1);}
-    .sidebar.is-open{height:100%;}
-    .sidebar-inner{width:100%;height:100vh;display:flex;flex-direction:column;}
-    .sidebar-header{flex-shrink:0;padding:20px 36px;height:61px;display:flex;align-items:center;border-bottom:.5px solid rgba(0,0,0,.08);}
-    .sidebar-header-lbl{font-size:17px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#fff;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;}
-    .sidebar-cats{flex:1;display:flex;flex-direction:column;}
-    .sidebar-cat{flex:1;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700;letter-spacing:.04em;background:none;border:none;border-bottom:.5px solid rgba(0,0,0,.1);cursor:pointer;color:#000;transition:background .15s,color .15s;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;}
-    .sidebar-cat:last-child{border-bottom:none;}
-    .sidebar-cat:hover{background:#000;color:#fff;}
-    .sidebar-footer{flex-shrink:0;border-top:.5px solid rgba(0,0,0,.15);padding:18px 36px;display:flex;align-items:center;justify-content:center;}
-    .sidebar-all{font-size:14px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;background:none;border:none;cursor:pointer;color:#000;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;transition:color .15s;}
-    .sidebar-all:hover{color:#fff;}
-
-    /* STICKY NAV after hero */
-    .sticky-nav{display:none;position:sticky;top:0;z-index:50;background:#fff;border-bottom:.5px solid #e8e8e8;}
-    .sticky-nav-inner{display:flex;justify-content:space-between;align-items:center;padding:18px 36px;}
-    .snav-btn{background:none;border:none;cursor:pointer;font-size:17px;font-weight:700;font-stretch:condensed;letter-spacing:.02em;text-transform:uppercase;font-family:'Helvetica Neue Condensed','Arial Narrow','Helvetica Neue',Helvetica,Arial,sans-serif;color:#000;transition:color .2s;padding:0;}
-    .snav-btn:hover,.snav-link:hover{color:#ffaacc;}
-    .snav-link{font-size:17px;font-weight:700;font-stretch:condensed;letter-spacing:.02em;text-transform:uppercase;font-family:'Helvetica Neue Condensed','Arial Narrow','Helvetica Neue',Helvetica,Arial,sans-serif;color:#000;text-decoration:none;transition:color .2s;}
-
-    /* PROJECTS */
-    .projects-wrap{background:#fff;}
-    .project-item{display:grid;grid-template-columns:1fr 1fr;border-bottom:.5px solid #e8e8e8;}
-    .project-card-link{position:relative;display:block;background:#d9d9d9;overflow:hidden;aspect-ratio:4/3;text-decoration:none;}
-    .project-card-link img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s ease;}
-    .project-card-link:hover img{transform:scale(1.03);}
-    .project-card-overlay{position:absolute;inset:0;background:rgba(0,0,0,0.28);z-index:1;transition:background .3s;}
-    .project-card-link:hover .project-card-overlay{background:rgba(0,0,0,0.5);}
-    .see-more-btn{position:absolute;top:20px;left:20px;z-index:2;font-size:10px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#fff;border:1px solid rgba(255,255,255,0.7);padding:7px 14px;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;transition:background .2s,border-color .2s,color .2s;}
-    .project-card-link:hover .see-more-btn{background:#ffaacc;border-color:#ffaacc;color:#000;}
-    .project-info{padding:36px 48px;display:flex;flex-direction:column;justify-content:flex-start;}
-    .project-name{font-size:52px;font-weight:400;letter-spacing:-.025em;line-height:1.02;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;margin-bottom:24px;}
-    .detail-row{display:flex;border-bottom:.5px solid #e8e8e8;padding:8px 0;align-items:baseline;}
-    .detail-row:first-of-type{border-top:.5px solid #e8e8e8;}
-    .detail-label{font-size:12px;color:#a09e9e;width:100px;flex-shrink:0;letter-spacing:.03em;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;}
-    .detail-value{font-size:12px;font-weight:700;color:#615c5c;line-height:1.55;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;}
-    .project-desc{font-size:12px;color:#a09e9e;line-height:1.65;margin-top:16px;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;}
-
-    /* ── MOBILE ── */
-    @media (max-width: 768px) {
-      .hero-nav { padding: 16px 20px; }
-      .hero-body { gap: 8px; }
-      .hero-name { font-size: 13px; letter-spacing: .12em; }
-      .hero-roles { font-size: 10px; letter-spacing: .1em; }
-
-      .sidebar { width: 100%; }
-      .sidebar-cat { font-size: 18px; padding: 0 20px; }
-      .sidebar-all { font-size: 18px; }
-
-      .sticky-nav-inner { padding: 14px 20px; }
-
-      .project-item { grid-template-columns: 1fr; }
-      .project-card-link { aspect-ratio: 16/9; }
-      .project-info { padding: 24px 20px 32px; }
-      .project-name { font-size: 32px; }
-      .see-more-btn { font-size: 9px; padding: 6px 12px; }
-    }
-  </style>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+	<title>Work — Antônio Augusto Dórea</title>
+	<meta name="description" content="Selected identities, packaging, art direction and motion by Guga Dórea.">
+	<meta name="theme-color" content="#ffffff">
+	<meta property="og:title" content="Work — Antônio Augusto Dórea">
+	<meta property="og:description" content="Selected identities, packaging, art direction and motion by Guga Dórea.">
+	<meta property="og:image" content="https://gugadorea.com/assets/img/thumbs/jvs.webp">
+	<link rel="canonical" href="https://gugadorea.com/work.html">
+	<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400..700&amp;family=Instrument+Serif:ital@0;1&amp;display=swap">
+	<link rel="stylesheet" href="assets/css/site.css?v=18">
+	<script>try{var d=document.documentElement,t=localStorage.getItem('gd-theme');d.dataset.theme=t==='dark'?'dark':'light';var w=sessionStorage.getItem('gd-wipe');if(w){d.classList.add('arriving');if(/^(#|rgb)/.test(w))d.style.setProperty('--wipe',w)}}catch(e){}</script>
 </head>
-<body>
+<body class="page-work">
+	<a class="skip" href="#main">Skip to content</a>
 
-  <div class="hero" id="hero">
-    <div class="hero-video-wrap">
-      <iframe src="https://www.youtube.com/embed/wwndcj5xn_Y?autoplay=1&mute=1&loop=1&playlist=wwndcj5xn_Y&controls=0&showinfo=0&rel=0&iv_load_policy=3&modestbranding=1&playsinline=1" allow="autoplay;encrypted-media" allowfullscreen></iframe>
-    </div>
-    <div class="hero-overlay"></div>
+	<header class="top">
+		<nav class="nav" aria-label="Main">
+			<a class="par lnk" href="index.html">(Home)</a>
+			<a class="par lnk" href="work.html" aria-current="page">(Work)</a>
+			<a class="par lnk" href="about.html">(About)</a>
+			<div class="nav__last">
+				<a class="par lnk" href="contact.html">(Contact)</a>
+				<button class="switch" type="button" role="switch" aria-checked="false" aria-label="Dark mode" data-theme-toggle><span class="switch__label" aria-hidden="true">Dark</span><span class="switch__track" aria-hidden="true"><span class="switch__knob"></span></span></button>
+			</div>
+		</nav>
+	</header>
+	<div class="cols cols--fixed" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
 
-    <nav class="hero-nav">
-      <button class="hnav-btn" id="navWork" style="color:#fff;">WORK</button>
-      <span style="flex:1;text-align:center;"><a href="about.html" class="hnav-link">ABOUT</a></span>
-      <a href="contact.html" class="hnav-link">CONTACT</a>
-    </nav>
+	<main id="main">
+		<section class="work" aria-labelledby="work-title">
+			<div class="work__head g">
+				<h1 id="work-title" class="lab" data-intro>All work <span data-count aria-live="polite">(09)</span></h1>
+				<div class="tools"><div class="filters" role="group" aria-label="Filter by category"><button class="lnk" type="button" data-filter="all" aria-pressed="true">All<sup>9</sup></button><button class="lnk dot" style="--c: var(--lilas)" type="button" data-filter="identity" aria-pressed="false">Identity<sup>7</sup></button><button class="lnk dot" style="--c: var(--laranja)" type="button" data-filter="packaging" aria-pressed="false">Packaging<sup>2</sup></button><button class="lnk dot" style="--c: var(--lima)" type="button" data-filter="art-direction" aria-pressed="false">Art direction<sup>3</sup></button><button class="lnk dot" style="--c: var(--turquesa)" type="button" data-filter="motion" aria-pressed="false">Motion<sup>1</sup></button></div><label class="search"><span class="sr-only">Search work</span><input type="search" placeholder="Search" data-search enterkeyhint="search" autocomplete="off" spellcheck="false"></label></div>
+			</div>
+			<div class="tiles" data-tiles>
+			<a class="tile" id="tile-jelly-vibe-show" href="work/jelly-vibe-show.html" data-cursor="view" data-reveal="up" style="--cat: var(--lilas)" data-cats="identity packaging">
+				<div class="tile__img"><img src="assets/img/thumbs/jvs.webp" width="808" height="632" alt="Jelly Vibe Show logo — two hands and hand-lettered name on orange." loading="lazy"><img class="tile__alt" src="assets/img/work/jelly-vibe-show/potes-960.webp" alt="" aria-hidden="true" loading="lazy"></div>
+				<p class="tile__cap small"><span>(01) Jelly Vibe Show</span><span class="tile__tags"><span class="dot" style="--c: var(--lilas)">Identity</span><span class="dot" style="--c: var(--laranja)">Packaging</span></span></p>
+			</a>
+			<div class="tile" id="tile-shrine" data-reveal="up" style="--cat: var(--lilas); --d:.08s" data-cats="identity">
+				<div class="tile__img"><img src="assets/img/thumbs/shrine.webp" width="808" height="632" alt="Shrine t-shirt with the lettering on the chest." loading="lazy"></div>
+				<p class="tile__cap small"><span>(02) Shrine</span><span class="tile__tags"><span class="dot" style="--c: var(--lilas)">Identity</span></span></p>
+			</div>
+			<div class="tile" id="tile-kallistei" data-reveal="up" style="--cat: var(--lilas)" data-cats="identity packaging">
+				<div class="tile__img"><img src="assets/img/thumbs/kallistei.webp" width="808" height="632" alt="Kallistei boxes for permanent-makeup needles." loading="lazy"><img class="tile__alt" src="assets/img/hero/kallistei-960.webp" alt="" aria-hidden="true" loading="lazy"></div>
+				<p class="tile__cap small"><span>(03) Kallistei</span><span class="tile__tags"><span class="dot" style="--c: var(--lilas)">Identity</span><span class="dot" style="--c: var(--laranja)">Packaging</span></span></p>
+			</div>
+			<div class="tile" id="tile-mushu" data-reveal="up" style="--cat: var(--lilas); --d:.08s" data-cats="identity">
+				<div class="tile__img"><img src="assets/img/thumbs/mushu.webp" width="808" height="632" alt="Mushu asian kitchen logo on black." loading="lazy"><img class="tile__alt" src="assets/img/hero/mushu-960.webp" alt="" aria-hidden="true" loading="lazy"></div>
+				<p class="tile__cap small"><span>(04) Mushu</span><span class="tile__tags"><span class="dot" style="--c: var(--lilas)">Identity</span></span></p>
+			</div>
+			<div class="tile" id="tile-data-nexus" data-reveal="up" style="--cat: var(--lilas)" data-cats="identity art-direction">
+				<div class="tile__img"><img src="assets/img/thumbs/datanexus.webp" width="808" height="632" alt="Data Nexus posters in a subway corridor." loading="lazy"></div>
+				<p class="tile__cap small"><span>(05) Data Nexus</span><span class="tile__tags"><span class="dot" style="--c: var(--lilas)">Identity</span><span class="dot" style="--c: var(--lima)">Art direction</span></span></p>
+			</div>
+			<div class="tile" id="tile-origem-vital" data-reveal="up" style="--cat: var(--lilas); --d:.08s" data-cats="identity">
+				<div class="tile__img"><img src="assets/img/thumbs/ov.webp" width="808" height="632" alt="Origem Vital concentric-ring symbol." loading="lazy"><img class="tile__alt" src="assets/img/hero/origem-vital-960.webp" alt="" aria-hidden="true" loading="lazy"></div>
+				<p class="tile__cap small"><span>(06) Origem Vital</span><span class="tile__tags"><span class="dot" style="--c: var(--lilas)">Identity</span></span></p>
+			</div>
+			<div class="tile" id="tile-feira-outra" data-reveal="up" style="--cat: var(--lilas)" data-cats="identity art-direction">
+				<div class="tile__img"><img src="assets/img/thumbs/feira.webp" width="1000" height="547" alt="Feira Outra identity elements." loading="lazy"></div>
+				<p class="tile__cap small"><span>(07) Feira Outra</span><span class="tile__tags"><span class="dot" style="--c: var(--lilas)">Identity</span><span class="dot" style="--c: var(--lima)">Art direction</span></span></p>
+			</div>
+			<div class="tile" id="tile-tapestein" data-reveal="up" style="--cat: var(--turquesa); --d:.08s" data-cats="motion">
+				<div class="tile__img"><img src="assets/img/thumbs/tapestein.webp" width="1000" height="1332" alt="Tapestein film title card." loading="lazy"></div>
+				<p class="tile__cap small"><span>(08) Tapestein</span><span class="tile__tags"><span class="dot" style="--c: var(--turquesa)">Motion</span></span></p>
+			</div>
+			<div class="tile" id="tile-colmeia" data-reveal="up" style="--cat: var(--lima)" data-cats="art-direction">
+				<div class="tile__img"><img src="assets/img/thumbs/colmeia.webp" width="1000" height="1250" alt="Colmeia lettering carved into honeycomb." loading="lazy"></div>
+				<p class="tile__cap small"><span>(09) Colmeia</span><span class="tile__tags"><span class="dot" style="--c: var(--lima)">Art direction</span></span></p>
+			</div>
+				<p class="empty small" data-empty hidden>No work matches that search.</p>
+			</div>
+		</section>
+	</main>
 
-    <div class="hero-body">
-      <div class="hero-name">Antonio Augusto D&oacute;rea</div>
-      <div class="hero-roles">Art Direction &nbsp;&middot;&nbsp; Creative Direction &nbsp;&middot;&nbsp; Graphic Design</div>
-    </div>
+	<footer class="foot g">
+		<div class="foot__touch">
+			<p class="lab"><a class="tl" href="mailto:gugadorea@gmail.com">Get in touch</a></p>
+			<p class="lead" data-reveal="up">Got a brand, a label or a film that needs a point of view?</p>
+			<p class="links"><a class="par lnk" href="mailto:gugadorea@gmail.com">(gugadorea@gmail.com)</a><a class="par lnk" href="https://wa.me/5561986048894" target="_blank" rel="noopener">(WhatsApp +55 61 98604-8894)</a></p>
+		</div>
+		<div>
+			<p class="lab">Socials</p>
+			<ul class="list">
+				<li><a class="par lnk" href="https://www.instagram.com/gugadorea" target="_blank" rel="noopener">(Instagram)</a></li>
+				<li><a class="par lnk" href="https://www.behance.net/gugadorea" target="_blank" rel="noopener">(Behance)</a></li>
+				<li><a class="par lnk" href="https://www.linkedin.com/in/gugadorea" target="_blank" rel="noopener">(LinkedIn)</a></li>
+			</ul>
+		</div>
+		<div>
+			<p class="lab">Based in</p>
+			<p class="small">Brasília, BR<br>Local time <time data-clock>—</time></p>
+		</div>
+		<div class="foot__base">
+			<p class="small">© 2026 Antônio Augusto Dórea</p>
+			<a class="par lnk" href="#" data-top>(Back to top ↑)</a>
+		</div>
+	</footer>
 
-    <div class="hero-scroll">scroll</div>
-  </div>
-
-  <aside class="sidebar" id="sidebar">
-    <div class="sidebar-inner">
-      <div class="sidebar-header"><span class="sidebar-header-lbl">WORK</span></div>
-      <div class="sidebar-cats">
-        <button class="sidebar-cat" onclick="filterCat('graphic-design')">Graphic Design</button>
-        <button class="sidebar-cat" onclick="filterCat('creative-direction')">Creative Direction</button>
-        <button class="sidebar-cat" onclick="filterCat('corporate')">Corporate</button>
-      </div>
-      <div class="sidebar-footer">
-        <button class="sidebar-all" onclick="filterCat('all')">ALL</button>
-      </div>
-    </div>
-  </aside>
-
-  <div class="sticky-nav" id="stickyNav">
-    <div class="sticky-nav-inner">
-      <button class="snav-btn" id="navWork2">WORK</button>
-      <span style="flex:1;text-align:center;"><a href="about.html" class="snav-link">ABOUT</a></span>
-      <a href="contact.html" class="snav-link">CONTACT</a>
-    </div>
-  </div>
-
-  <div class="projects-wrap">
-    <div id="projectsContainer"></div>
-  </div>
-
-  <script>
-    var projects = [
-      {id:1,title:"Marques Pinheiro\nColagem Digital",category:"Creative Direction",cat:"creative-direction",services:"Colagem Digital\nDirecao de Arte",year:"2021",desc:"Serie de colagens digitais explorando tensao visual entre elementos historicos e contemporaneos.",url:"https://www.behance.net/gallery/116704483/Marques-Pinheiro-Colagem-Digital",img:"https://mir-s3-cdn-cf.behance.net/project_modules/disp_webp/603502116704483.60672e7635e5f.jpg"},
-      {id:2,title:"MUSHU Delivery\nIdentidade Visual",category:"Graphic Design",cat:"graphic-design",services:"Brand Identity\nGraphic Design",year:"2021",desc:"Identidade visual completa para delivery de comida asiatica. Sistema de marca com tipografia forte e paleta escura.",url:"https://www.behance.net/gallery/116702067/MUSHU-Delivery-Identidade-Visual",img:"https://mir-s3-cdn-cf.behance.net/project_modules/max_632_webp/84747b116702067.606723def34ba.jpg"},
-      {id:3,title:"MORCEGO FX",category:"Graphic Design",cat:"graphic-design",services:"Brand Identity\nModa",year:"2021",desc:"Identidade visual para marca de moda alternativa. Linguagem visual sombria com referencias ao universo underground.",url:"https://www.behance.net/gallery/112223747/MORCEGO-FX",img:"https://mir-s3-cdn-cf.behance.net/project_modules/1400_webp/e7f084112223747.60108bc99484d.png"},
-      {id:4,title:"GAME OFFICE\nBrand",category:"Graphic Design",cat:"graphic-design",services:"Brand Identity\nGraphic Design",year:"2021",desc:"Identidade visual para espaco de trabalho voltado ao universo gamer. Marca com personalidade tecnologica.",url:"https://www.behance.net/gallery/111892381/GAME-OFFICE-Brand",img:"https://mir-s3-cdn-cf.behance.net/project_modules/max_632_webp/e9d30d111892381.600a19b14efe9.png"},
-      {id:5,title:"OH MY PIZZA!\nBranding",category:"Graphic Design",cat:"graphic-design",services:"Brand Identity\nIlustracao\nDesign de Produto",year:"2020",desc:"Branding completo para pizzaria com personalidade irreverente. Identidade visual com ilustracoes autorais.",url:"https://www.behance.net/gallery/102795739/OH-MY-PIZZA-Branding",img:"https://mir-s3-cdn-cf.behance.net/project_modules/max_632_webp/7fbcdf102795739.5f3e9373f1326.jpg"},
-      {id:6,title:"Decifra-me ou\nte Devoro",category:"Graphic Design",cat:"graphic-design",services:"Ilustracao\nGraphic Design",year:"2020",desc:"Projeto de ilustracao editorial explorando enigmas visuais e narrativas simbolicas.",url:"https://www.behance.net/gallery/106548545/Decifra-me-ou-te-Devoro",img:"https://mir-s3-cdn-cf.behance.net/project_modules/max_632_webp/cf3d93106548545.5f921c317d40d.png"}
-    ];
-
-    function nl(s){ return s.replace(/\n/g,'<br>'); }
-
-    function createProjectEl(p){
-      var item=document.createElement("div"); item.className="project-item"; item.dataset.cat=p.cat;
-      var link=document.createElement("a"); link.className="project-card-link"; link.href=p.url; link.target="_blank"; link.rel="noopener";
-      link.innerHTML='<img src="'+p.img+'" alt="'+p.id+'"><div class="project-card-overlay"></div><div class="see-more-btn">See More &#8599;</div>';
-      item.appendChild(link);
-      var info=document.createElement("div"); info.className="project-info";
-      info.innerHTML='<h2 class="project-name">'+nl(p.title)+'</h2><div class="detail-row"><span class="detail-label">Category</span><span class="detail-value">'+p.category+'</span></div><div class="detail-row"><span class="detail-label">Services</span><span class="detail-value">'+nl(p.services)+'</span></div><div class="detail-row"><span class="detail-label">Year</span><span class="detail-value">'+p.year+'</span></div><p class="project-desc">'+p.desc+'</p>';
-      item.appendChild(info);
-      return item;
-    }
-
-    function renderProjects(list){
-      var c=document.getElementById("projectsContainer"); c.innerHTML="";
-      list.forEach(function(p){ c.appendChild(createProjectEl(p)); });
-    }
-    projects.reverse();
-    renderProjects(projects);
-
-    function filterCat(cat){
-      closeSB();
-      renderProjects(cat==="all"?projects:projects.filter(function(p){return p.cat===cat;}));
-      window.scrollTo({top:document.getElementById("hero").offsetHeight,behavior:"smooth"});
-    }
-
-    var stickyNav=document.getElementById("stickyNav");
-    window.addEventListener("scroll",function(){
-      var past=window.scrollY>document.getElementById("hero").offsetHeight-80;
-      stickyNav.style.display=past?"block":"none";
-    },{passive:true});
-
-    var sidebar=document.getElementById("sidebar"),ow=false,os=false;
-    function openSB(){sidebar.classList.add("is-open");}
-    function closeSB(){sidebar.classList.remove("is-open");}
-    function attachWork(btn){
-      btn.addEventListener("mouseenter",function(){ow=true;openSB();});
-      btn.addEventListener("mouseleave",function(){ow=false;setTimeout(function(){if(!os)closeSB();},80);});
-    }
-    attachWork(document.getElementById("navWork"));
-    attachWork(document.getElementById("navWork2"));
-    sidebar.addEventListener("mouseenter",function(){os=true;});
-    sidebar.addEventListener("mouseleave",function(){os=false;if(!ow)closeSB();});
-  </script>
+	<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
+	<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
+	<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js" defer></script>
+	<script src="assets/js/site.js?v=18" defer></script>
 </body>
 </html>

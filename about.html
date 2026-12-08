@@ -1,280 +1,111 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>About - Antonio Augusto Dorea</title>
-  <link rel="stylesheet" href="style/global.css">
-  <style>
-    *{box-sizing:border-box;margin:0;padding:0;}
-    html,body{
-      height:100%;
-      font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;
-      background:#fff;color:#000;
-    }
-
-    /* desktop: fixed height no-scroll */
-    @media (min-width: 769px) {
-      html,body { overflow: hidden; }
-      .page { height: 100vh; display: flex; flex-direction: column; }
-      .appearances-wrap { flex: 1; min-height: 0; }
-      .marquee-clip { height: 100%; }
-    }
-
-    /* ── NAV ── */
-    .nav{
-      flex-shrink:0;
-      display:flex;justify-content:space-between;align-items:center;
-      padding:20px 48px;
-      border-bottom:.5px solid #e8e8e8;
-      background:#fff;
-    }
-    .nav-item{
-      font-size:17px;font-weight:700;font-stretch:condensed;
-      letter-spacing:.04em;text-transform:uppercase;
-      color:#000;text-decoration:none;
-      font-family:'Helvetica Neue Condensed','Arial Narrow','Helvetica Neue',Helvetica,Arial,sans-serif;
-      background:none;border:none;cursor:pointer;
-      transition:color .2s;padding:0;
-    }
-    .nav-item.active,.nav-item:hover{color:#ffaacc;}
-
-    /* ── ABOUT BODY ── */
-    .about-body{
-      flex-shrink:0;
-      display:grid;
-      grid-template-columns:1fr 175px;
-      gap:0;
-      padding:40px 48px 32px;
-      border-bottom:.5px solid #e8e8e8;
-      align-items:start;
-    }
-    .about-left{}
-    .about-role-title{
-      font-size:16px;font-weight:700;
-      margin-bottom:24px;color:#000;letter-spacing:.01em;
-    }
-    .detail-table{width:50%;min-width:280px;}
-    .detail-row{
-      display:grid;grid-template-columns:120px 1fr;
-      border-bottom:.5px solid #e8e8e8;
-      padding:9px 0;align-items:start;
-    }
-    .detail-row:first-child{border-top:.5px solid #e8e8e8;}
-    .detail-label{font-size:12px;color:#a09e9e;letter-spacing:.03em;}
-    .detail-value{font-size:12px;font-weight:700;color:#615c5c;line-height:1.55;}
-    .about-bio{
-      font-size:12px;color:#a09e9e;line-height:1.7;
-      margin-top:20px;max-width:600px;font-style:italic;
-    }
-    .about-photo-col{display:flex;justify-content:flex-end;}
-    .about-photo{
-      width:175px;aspect-ratio:3/4;
-      object-fit:cover;object-position:top;display:block;
-    }
-
-    /* ── APPEARANCES ── */
-    .appearances-wrap{
-      display:flex;flex-direction:column;
-      padding:28px 0 0;
-    }
-    .appearances-title{
-      font-size:16px;font-weight:700;
-      padding:0 48px;margin-bottom:20px;
-      flex-shrink:0;color:#000;
-    }
-    .marquee-clip{
-      overflow:hidden;position:relative;
-      cursor:grab;user-select:none;
-    }
-    .marquee-clip.dragging{cursor:grabbing;}
-    .marquee-track{
-      display:flex;height:100%;
-      will-change:transform;
-    }
-    .ap-card{
-      flex-shrink:0;
-      width:calc(100vw / 7);
-      height:100%;
-      position:relative;
-      display:block;text-decoration:none;
-      background:#d9d9d9;overflow:hidden;
-    }
-    .ap-card img{
-      width:100%;height:100%;
-      object-fit:cover;display:block;
-      transition:transform .35s ease;
-    }
-    .ap-card:hover img{transform:scale(1.05);}
-    .ap-overlay{
-      position:absolute;inset:0;
-      background:linear-gradient(to top,rgba(0,0,0,.6) 0%,rgba(0,0,0,0) 50%);
-      z-index:1;
-    }
-    .ap-title{
-      position:absolute;bottom:10px;left:10px;right:10px;
-      z-index:2;font-size:10px;font-weight:700;
-      color:#fff;text-shadow:0 1px 6px rgba(0,0,0,.6);
-      font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;
-    }
-
-    /* ── MOBILE ── */
-    @media (max-width: 768px) {
-      html,body { overflow: auto; height: auto; }
-      .page { height: auto; }
-
-      .nav { padding: 14px 20px; }
-      .nav-item { font-size: 14px; }
-
-      .about-body {
-        grid-template-columns: 1fr;
-        padding: 24px 20px 24px;
-        gap: 24px;
-      }
-      .about-photo-col {
-        justify-content: flex-start;
-        order: -1;
-      }
-      .about-photo {
-        width: 100px;
-        aspect-ratio: 3/4;
-      }
-      .about-role-title { font-size: 14px; margin-bottom: 16px; }
-      .detail-table { width: 100%; min-width: unset; }
-      .detail-row { grid-template-columns: 100px 1fr; padding: 7px 0; }
-      .detail-label { font-size: 11px; }
-      .detail-value { font-size: 11px; }
-      .about-bio { font-size: 11px; margin-top: 16px; }
-
-      .appearances-wrap { padding: 24px 0 0; }
-      .appearances-title { font-size: 14px; padding: 0 20px; margin-bottom: 14px; }
-
-      .marquee-clip { height: 140px; overflow-x: auto; overflow-y: hidden; cursor: grab; }
-      .marquee-track { height: 140px; flex-wrap: nowrap; }
-      .ap-card { width: 140px; height: 140px; }
-      .ap-title { font-size: 9px; bottom: 8px; left: 8px; right: 8px; }
-    }
-  </style>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+	<title>About — Antônio Augusto Dórea</title>
+	<meta name="description" content="Guga is a Brasília-based creative director and visual artist. Through Oito Estúdio and Super8ito he builds identities, packaging and films.">
+	<meta name="theme-color" content="#ffffff">
+	<meta property="og:title" content="About — Antônio Augusto Dórea">
+	<meta property="og:description" content="Guga is a Brasília-based creative director and visual artist. Through Oito Estúdio and Super8ito he builds identities, packaging and films.">
+	<meta property="og:image" content="https://gugadorea.com/assets/img/about/guga.webp">
+	<link rel="canonical" href="https://gugadorea.com/about.html">
+	<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&amp;family=Instrument+Sans:wght@400..700&amp;family=Instrument+Serif:ital@0;1&amp;display=swap">
+	<link rel="stylesheet" href="assets/css/site.css?v=18">
+	<script>try{var d=document.documentElement,t=localStorage.getItem('gd-theme');d.dataset.theme=t==='dark'?'dark':'light';var w=sessionStorage.getItem('gd-wipe');if(w){d.classList.add('arriving');if(/^(#|rgb)/.test(w))d.style.setProperty('--wipe',w)}}catch(e){}</script>
 </head>
-<body>
-<div class="page">
+<body class="page-about">
+	<a class="skip" href="#main">Skip to content</a>
 
-  <nav class="nav">
-    <a href="work.html" class="nav-item">WORK</a>
-    <span style="flex:1;text-align:center;">
-      <a href="about.html" class="nav-item active">ABOUT</a>
-    </span>
-    <a href="contact.html" class="nav-item">CONTACT</a>
-  </nav>
+	<header class="top">
+		<div class="strip" aria-hidden="true"><div class="strip__track"><span>ANTÔNIO AUGUSTO DÓREA — CREATIVE DIRECTION — ART DIRECTION — GRAPHIC DESIGN —&nbsp;</span><span>ANTÔNIO AUGUSTO DÓREA — CREATIVE DIRECTION — ART DIRECTION — GRAPHIC DESIGN —&nbsp;</span></div></div>
+		<nav class="nav" aria-label="Main">
+			<a class="par lnk" href="index.html">(Home)</a>
+			<a class="par lnk" href="work.html">(Work)</a>
+			<a class="par lnk" href="about.html" aria-current="page">(About)</a>
+			<div class="nav__last">
+				<a class="par lnk" href="contact.html">(Contact)</a>
+				<button class="switch" type="button" role="switch" aria-checked="false" aria-label="Dark mode" data-theme-toggle><span class="switch__label" aria-hidden="true">Dark</span><span class="switch__track" aria-hidden="true"><span class="switch__knob"></span></span></button>
+			</div>
+		</nav>
+	</header>
+	<div class="cols cols--fixed" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
 
-  <div class="about-body">
-    <div class="about-left">
-      <h1 class="about-role-title">Creative Director / Visual Artist / Graphic Designer</h1>
-      <div class="detail-table">
-        <div class="detail-row">
-          <span class="detail-label">Category</span>
-          <span class="detail-value">Creative Director</span>
-        </div>
-        <div class="detail-row">
-          <span class="detail-label">Services</span>
-          <span class="detail-value">
-            Art Direction<br>
-            Graphic Design<br>
-            Design Systems<br>
-            Visual Identity<br>
-            Branding
-          </span>
-        </div>
-        <div class="detail-row">
-          <span class="detail-label">Year</span>
-          <span class="detail-value">2026</span>
-        </div>
-      </div>
-      <p class="about-bio">"I work at the intersection of design and strategy, building coherent systems across brand, product, and communication &mdash; focused on direction and authorship, creating work that is not only expressive but structurally sound and sustainable. My practice is about synthesis: aligning creativity and business to shape ideas with clarity, identity, and longevity."</p>
-    </div>
-    <div class="about-photo-col">
-      <img class="about-photo" src="assets/images/foto-perfil.png" alt="Antonio Augusto Dorea">
-    </div>
-  </div>
+	<main id="main">
+		<section class="about-intro g" aria-labelledby="about-title">
+			<div class="hang">
+				<h1 id="about-title" class="lab" data-intro>About</h1>
+				<p class="lead" data-intro>Guga is a creative director and visual artist from Brasília. Through Oito Estúdio and its audiovisual arm Super8ito he builds identities, packaging and films — and keeps a studio practice in tufting, murals and painting.</p>
+			</div>
+			<figure class="about-photo" data-intro>
+				<img src="assets/img/about/guga.webp" width="576" height="576" alt="Portrait of Guga Dórea.">
+				<figcaption class="small">Guga Dórea</figcaption>
+			</figure>
+		</section>
 
-  <div class="appearances-wrap">
-    <h2 class="appearances-title">Appearances</h2>
-    <div class="marquee-clip" id="mClip">
-      <div class="marquee-track" id="mTrack">
-        <a class="ap-card" href="https://irinashapiro.nl/fluid-rhythms.html" target="_blank" rel="noopener">
-          <img src="https://irinashapiro.nl/images/2018_05_10_opensetFB_eventIMG_GREEN.jpg" alt="">
-          <div class="ap-overlay"></div><div class="ap-title">Fluid Rhythms 2018 Amsterdam</div>
-        </a>
-        <a class="ap-card" href="https://www.openset.nl/program.php" target="_blank" rel="noopener">
-          <img src="https://www.openset.nl/img/opensetlab/opensetlab-1.jpg" alt="">
-          <div class="ap-overlay"></div><div class="ap-title">Open Set - NL</div>
-        </a>
-        <a class="ap-card" href="https://180.camp/" target="_blank" rel="noopener">
-          <img src="assets/images/Captura de Tela 2026-03-26 as 05.39.30.png" alt="" onerror="this.style.display='none'">
-          <div class="ap-overlay"></div><div class="ap-title">180 Creative Camp</div>
-        </a>
-        <a class="ap-card" href="https://www.booooooom.com/2018/07/20/on-assignment-180-creative-camp-by-lorena-cao/" target="_blank" rel="noopener">
-          <img src="https://cdn.booooooom.com/wp-content/uploads/2018/07/Portfolio_Review_005.jpg" alt="">
-          <div class="ap-overlay"></div><div class="ap-title">Booooooom - 180 CC</div>
-        </a>
-        <a class="ap-card" href="https://www.canal180.pt/page/180-creative-camp/" target="_blank" rel="noopener">
-          <img src="https://img.bndlyr.com/nhjtx0kggg/_assets/nk4w2an5yxnjmkabrcvmw.jpg?fit=fill&w=800" alt="">
-          <div class="ap-overlay"></div><div class="ap-title">How come Abrantes?</div>
-        </a>
-        <a class="ap-card" href="https://www.youtube.com/watch?v=wwndcj5xn_Y" target="_blank" rel="noopener">
-          <img src="assets/images/Captura de Tela 2026-03-26 as 05.48.02.png" alt="" onerror="this.style.display='none'">
-          <div class="ap-overlay"></div><div class="ap-title">Some of us were looking at the stars</div>
-        </a>
-        <a class="ap-card" href="https://booksfromthefuture.info/" target="_blank" rel="noopener">
-          <img src="https://booksfromthefuture.info/images/ps_30.jpg?crc=243601155" alt="">
-          <div class="ap-overlay"></div><div class="ap-title">Books from the Future - London</div>
-        </a>
-      </div>
-    </div>
-  </div>
+		<section class="facts g" aria-label="Facts">
+			<div data-reveal="up">
+				<p class="lab">Services</p>
+				<p class="small">Art direction<br>Brand identity<br>Packaging<br>Graphic design<br>Script &amp; motion direction</p>
+			</div>
+			<div data-reveal="up" style="--d:.05s">
+				<p class="lab">Studios</p>
+				<p class="small">Oito Estúdio — founder &amp; creative director<br>Super8ito — audiovisual &amp; motion</p>
+			</div>
+			<div data-reveal="up" style="--d:.1s">
+				<p class="lab">Based in</p>
+				<p class="small">Brasília, BR<br>Working with clients anywhere</p>
+			</div>
+			<div data-reveal="up" style="--d:.15s">
+				<p class="lab">Selected</p>
+				<p class="small">Open Set, Amsterdam — 2018<br>Neo Brasil, invited artist — 2020<br>Talks — EY São Paulo 2024, Look n Feel 2018</p>
+			</div>
+		</section>
 
-</div>
-<script>
-  var isMobile = window.innerWidth <= 768;
-  if(!isMobile){
-    var clip = document.getElementById("mClip");
-    var track = document.getElementById("mTrack");
-    var origW = 0;
-    function measure(){ origW = track.scrollWidth / 2; }
-    /* clone */
-    var cards = Array.from(track.children);
-    cards.forEach(function(c){ track.appendChild(c.cloneNode(true)); });
-    var offset = 0, vel = 0, raf = null;
-    function applyOffset(){
-      if(origW > 0) offset = ((offset % origW) + origW) % origW;
-      track.style.transform = "translateX(-" + offset + "px)";
-    }
-    function tick(){
-      if(Math.abs(vel) < 0.1){ vel=0; raf=null; return; }
-      offset += vel; vel *= 0.88;
-      applyOffset();
-      raf = requestAnimationFrame(tick);
-    }
-    window.addEventListener("wheel", function(e){
-      e.preventDefault();
-      vel += e.deltaY * 0.9;
-      if(!raf) raf = requestAnimationFrame(tick);
-    }, {passive:false});
-    var dragging=false, dragX=0, dragBase=0;
-    clip.addEventListener("mousedown", function(e){
-      dragging=true; dragX=e.clientX; dragBase=offset;
-      if(raf){ cancelAnimationFrame(raf); raf=null; vel=0; }
-      e.preventDefault();
-    });
-    window.addEventListener("mousemove", function(e){
-      if(!dragging) return;
-      offset = dragBase + (dragX - e.clientX);
-      applyOffset();
-    });
-    window.addEventListener("mouseup", function(){ dragging=false; });
-    window.addEventListener("load", function(){ measure(); });
-    window.addEventListener("resize", function(){ measure(); applyOffset(); });
-  }
-</script>
+		<section class="appear" aria-labelledby="appear-title">
+			<div class="g"><h2 id="appear-title" class="lab">Appearances</h2></div>
+			<div class="appear__track" data-rail>
+				<figure class="appear__item"><img src="assets/img/about/ap-motim.webp" width="800" height="1198" alt="Handmade rugs at Motim Fair." loading="lazy"><figcaption class="small">Motim Fair — rugs, 2025</figcaption></figure>
+				<figure class="appear__item"><img src="assets/img/about/ap-ey.webp" width="800" height="1132" alt="Poster for the EY São Paulo talk." loading="lazy"><figcaption class="small">EY São Paulo — talk, 2024</figcaption></figure>
+				<figure class="appear__item"><img src="assets/img/about/ap-rasga.webp" width="800" height="530" alt="Rasga e Quebra in São Paulo." loading="lazy"><figcaption class="small">Rasga e Quebra — 2024</figcaption></figure>
+				<figure class="appear__item"><img src="assets/img/about/ap-oitotuft.webp" width="800" height="1000" alt="Tufted rug by the Oito Tuft collective." loading="lazy"><figcaption class="small">Oito Tuft — 2023</figcaption></figure>
+				<figure class="appear__item"><img src="assets/img/about/ap-murals.webp" width="800" height="964" alt="Painted mural in Brasília." loading="lazy"><figcaption class="small">Murals — Brasília, 2023</figcaption></figure>
+				<figure class="appear__item"><img src="assets/img/about/ap-neobrasil.webp" width="800" height="695" alt="Neo Brasil artwork, a winged sphinx." loading="lazy"><figcaption class="small">Neo Brasil — 2020</figcaption></figure>
+				<figure class="appear__item"><img src="assets/img/about/ap-looknfeel.webp" width="800" height="415" alt="Look n Feel talk." loading="lazy"><figcaption class="small">Look n Feel — talk, 2018</figcaption></figure>
+			</div>
+		</section>
+	</main>
+
+	<footer class="foot g">
+		<div class="foot__touch">
+			<p class="lab"><a class="tl" href="mailto:gugadorea@gmail.com">Get in touch</a></p>
+			<p class="lead" data-reveal="up">Got a brand, a label or a film that needs a point of view?</p>
+			<p class="links"><a class="par lnk" href="mailto:gugadorea@gmail.com">(gugadorea@gmail.com)</a><a class="par lnk" href="https://wa.me/5561986048894" target="_blank" rel="noopener">(WhatsApp +55 61 98604-8894)</a></p>
+		</div>
+		<div>
+			<p class="lab">Socials</p>
+			<ul class="list">
+				<li><a class="par lnk" href="https://www.instagram.com/gugadorea" target="_blank" rel="noopener">(Instagram)</a></li>
+				<li><a class="par lnk" href="https://www.behance.net/gugadorea" target="_blank" rel="noopener">(Behance)</a></li>
+				<li><a class="par lnk" href="https://www.linkedin.com/in/gugadorea" target="_blank" rel="noopener">(LinkedIn)</a></li>
+			</ul>
+		</div>
+		<div>
+			<p class="lab">Based in</p>
+			<p class="small">Brasília, BR<br>Local time <time data-clock>—</time></p>
+		</div>
+		<div class="foot__base">
+			<p class="small">© 2026 Antônio Augusto Dórea</p>
+			<a class="par lnk" href="#" data-top>(Back to top ↑)</a>
+		</div>
+	</footer>
+
+	<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
+	<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
+	<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js" defer></script>
+	<script src="assets/js/site.js?v=18" defer></script>
 </body>
 </html>

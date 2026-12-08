@@ -1,0 +1,312 @@
+/* gugadorea.com — interações (V5)
+   Mesma base do site da Super8ito, em vanilla:
+   Lenis (lerp .1) no ticker do GSAP · cursor próprio só em mouse ·
+   transição em círculo a partir do clique · reveal por máscara ·
+   tudo respeita prefers-reduced-motion. */
+(() => {
+	const $ = (sel, root = document) => root.querySelector(sel);
+	const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
+	const root = document.documentElement;
+	const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+	const finePointer = matchMedia('(hover: hover) and (pointer: fine)').matches;
+	const hasGsap = typeof window.gsap !== 'undefined';
+	const EASE_IO = 'power3.inOut'; // ≈ cubic-bezier(.76,0,.24,1)
+	const arriving = root.classList.contains('arriving') && hasGsap && !reduce;
+
+	root.classList.add('js');
+	if (hasGsap && window.ScrollTrigger) gsap.registerPlugin(ScrollTrigger);
+
+	/* Rolagem suave ------------------------------------------------------- */
+	let lenis = null;
+	if (!reduce && typeof window.Lenis !== 'undefined') {
+		lenis = new Lenis({ lerp: 0.1 });
+		if (hasGsap) {
+			lenis.on('scroll', () => window.ScrollTrigger && ScrollTrigger.update());
+			gsap.ticker.add((t) => lenis.raf(t * 1000));
+			gsap.ticker.lagSmoothing(0);
+		} else {
+			const raf = (t) => { lenis.raf(t); requestAnimationFrame(raf); };
+			requestAnimationFrame(raf);
+		}
+	}
+	const navH = () => ($('.nav') ? $('.nav').offsetHeight : 0);
+	const scrollToY = (target) => {
+		if (lenis) return lenis.scrollTo(target, { offset: typeof target === 'number' ? 0 : -navH() - 16 });
+		if (typeof target === 'number') return scrollTo({ top: target, behavior: reduce ? 'auto' : 'smooth' });
+		return target.scrollIntoView();
+	};
+	const scrollY = () => (lenis ? lenis.animatedScroll : window.scrollY);
+
+	$$('[data-top]').forEach((el) => el.addEventListener('click', (e) => { e.preventDefault(); scrollToY(0); }));
+	$$('a[href^="#"]:not([href="#"])').forEach((a) => a.addEventListener('click', (e) => {
+		const t = document.getElementById(a.getAttribute('href').slice(1));
+		if (!t) return;
+		e.preventDefault();
+		scrollToY(t);
+	}));
+	// chegando com âncora de outra página (ex.: index.html#work)
+	if (location.hash && lenis) {
+		const t = document.getElementById(location.hash.slice(1));
+		if (t) requestAnimationFrame(() => lenis.scrollTo(t, { offset: -navH() - 16, immediate: true }));
+	}
+
+	/* Tema claro / escuro ------------------------------------------------- */
+	const themeMeta = $('meta[name="theme-color"]');
+	const applyTheme = (t) => {
+		root.dataset.theme = t;
+		try { localStorage.setItem('gd-theme', t); } catch (e) { /* modo privado */ }
+		$$('[data-theme-toggle]').forEach((b) => b.setAttribute('aria-checked', String(t === 'dark')));
+		if (themeMeta) themeMeta.content = t === 'dark' ? '#121212' : '#ffffff';
+	};
+	$$('[data-theme-toggle]').forEach((b) => b.setAttribute('aria-checked', String(root.dataset.theme === 'dark')));
+	$$('[data-theme-toggle]').forEach((btn) => btn.addEventListener('click', (e) => {
+		const next = root.dataset.theme === 'dark' ? 'light' : 'dark';
+		if (!document.startViewTransition || reduce) { applyTheme(next); return; }
+		// mesmo círculo da transição de página, abrindo a partir do botão
+		const r = btn.getBoundingClientRect();
+		const x = e.clientX || r.left + r.width / 2;
+		const y = e.clientY || r.top + r.height / 2;
+		const end = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+		const vt = document.startViewTransition(() => applyTheme(next));
+		vt.ready.then(() => root.animate(
+			{ clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${end}px at ${x}px ${y}px)`] },
+			{ duration: 700, easing: 'cubic-bezier(.76,0,.24,1)', pseudoElement: '::view-transition-new(root)' },
+		));
+	}));
+
+	/* Topo: vidro ao rolar; no About a faixa rosa sobe e volta ----------- */
+	const strip = $('.strip');
+	let lastY = 0;
+	const onScroll = () => {
+		const y = scrollY();
+		root.classList.toggle('is-scrolled', y > 8);
+		if (strip) {
+			const h = strip.offsetHeight;
+			if (y > h && y > lastY + 2) root.classList.add('bar-hidden');
+			else if (y < lastY - 6 || y <= h) root.classList.remove('bar-hidden');
+		}
+		lastY = y;
+	};
+	lenis ? lenis.on('scroll', onScroll) : addEventListener('scroll', onScroll, { passive: true });
+	onScroll();
+
+	/* About: o nome rola da direita para a esquerda na faixa rosa -------- */
+	const track = $('.strip__track');
+	if (track && !reduce) {
+		let x = 0;
+		let half = track.scrollWidth / 2;
+		addEventListener('resize', () => { half = track.scrollWidth / 2; });
+		if (document.fonts) document.fonts.ready.then(() => { half = track.scrollWidth / 2; });
+		let last = performance.now();
+		const tick = (now) => {
+			const dt = Math.min((now - last) / 1000, 0.05);
+			last = now;
+			const boost = lenis ? Math.min(Math.abs(lenis.velocity) * 0.6, 14) : 0;
+			x -= (50 * (innerWidth / 1920) + boost * 40) * dt;
+			if (-x >= half) x += half;
+			track.style.transform = `translate3d(${x}px,0,0)`;
+			requestAnimationFrame(tick);
+		};
+		requestAnimationFrame(tick);
+	}
+
+	/* Reveal --------------------------------------------------------------- */
+	const io = new IntersectionObserver((entries) => {
+		entries.forEach((en) => {
+			if (!en.isIntersecting) return;
+			en.target.classList.add('is-in');
+			io.unobserve(en.target);
+		});
+	}, { rootMargin: '0px 0px -8% 0px' });
+	// Chegando pela transição, espera o círculo abrir antes de revelar.
+	setTimeout(() => $$('[data-reveal]').forEach((el) => io.observe(el)), arriving ? 420 : 0);
+
+	/* Nome do tamanho da página, letra por letra ------------------------- */
+	$$('[data-fit]').forEach((name) => {
+		const inner = $('.name__in', name);
+		inner.innerHTML = [...inner.textContent].map((c) => `<span>${c === ' ' ? '&nbsp;' : c}</span>`).join('');
+		const fit = () => {
+			name.style.fontSize = '100px';
+			const cs = getComputedStyle(name);
+			const avail = name.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+			name.style.fontSize = `${(100 * avail) / inner.offsetWidth}px`;
+		};
+		fit();
+		addEventListener('resize', fit);
+		if (document.fonts) document.fonts.ready.then(fit);
+	});
+
+	/* Entrada: as colunas descem, os textos chegam, o nome sobe ---------- */
+	if (hasGsap && !reduce) {
+		const delay = arriving ? 0.45 : 0.1;
+		gsap.from($$('.cols i'), { scaleY: 0, duration: 1.4, ease: 'expo.out', stagger: 0.06, delay });
+		gsap.from($$('.nav .par, [data-intro]'), { opacity: 0, y: 12, duration: 0.8, ease: 'expo.out', stagger: 0.03, delay: delay + 0.2, clearProps: 'opacity,transform' });
+		$$('[data-fit] .name__in').forEach((n) => gsap.from(n.children, { yPercent: 110, duration: 1.1, ease: 'expo.out', stagger: 0.045, delay: delay + 0.15 }));
+	}
+
+	/* Relógio de Brasília ------------------------------------------------- */
+	const clocks = $$('[data-clock]');
+	if (clocks.length) {
+		const fmt = new Intl.DateTimeFormat('en-GB', { timeZone: 'America/Sao_Paulo', hour: '2-digit', minute: '2-digit' });
+		const tickClock = () => { const t = fmt.format(new Date()) + ' BRT'; clocks.forEach((c) => { c.textContent = t; }); };
+		tickClock();
+		setInterval(tickClock, 20000);
+	}
+
+	/* Trabalhos: filtro por categoria + busca ----------------------------
+	   Um projeto que sobra sozinho ocupa a linha toda; a conta segue o que
+	   está visível. Trocar de categoria some a grade e traz os projetos em
+	   cascata; a busca filtra na hora, a cada letra. */
+	$$('[data-tiles]').forEach((grid) => {
+		const tiles = $$('.tile', grid);
+		const section = grid.closest('section');
+		const count = section && $('[data-count]', section);
+		const empty = section && $('[data-empty]', section);
+		const btns = section ? $$('[data-filter]', section) : [];
+		const search = section && $('[data-search]', section);
+		let cat = 'all';
+		const norm = (t) => t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+		const layout = () => {
+			const vis = tiles.filter((t) => !t.hidden);
+			tiles.forEach((t) => t.classList.remove('tile--wide'));
+			if (vis.length % 2 === 1) vis[vis.length - 1].classList.add('tile--wide');
+			if (count) count.textContent = `(${String(vis.length).padStart(2, '0')})`;
+			if (empty) empty.hidden = vis.length > 0;
+			return vis;
+		};
+		const apply = () => {
+			const q = search ? norm(search.value.trim()) : '';
+			tiles.forEach((t) => {
+				const inCat = cat === 'all' || (t.dataset.cats || '').split(' ').includes(cat);
+				const inText = !q || norm(t.textContent).includes(q);
+				t.hidden = !(inCat && inText);
+			});
+			return layout();
+		};
+		layout();
+		// chegando de um serviço da Home: work.html?cat=packaging já abre filtrado
+		const pre = new URLSearchParams(location.search).get('cat');
+		const preBtn = pre && btns.find((x) => x.dataset.filter === pre);
+		if (preBtn) {
+			btns.forEach((x) => x.setAttribute('aria-pressed', String(x === preBtn)));
+			cat = pre;
+			apply();
+		}
+		btns.forEach((btn) => btn.addEventListener('click', () => {
+			if (btn.getAttribute('aria-pressed') === 'true') return;
+			btns.forEach((x) => x.setAttribute('aria-pressed', String(x === btn)));
+			cat = btn.dataset.filter;
+			if (!hasGsap || reduce) { apply(); return; }
+			gsap.killTweensOf(grid);
+			gsap.to(grid, { opacity: 0, duration: 0.25, ease: 'power2.in', onComplete: () => {
+				const vis = apply();
+				vis.forEach((t) => t.classList.add('is-in'));
+				gsap.set(grid, { opacity: 1 });
+				gsap.fromTo(vis, { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.7, ease: 'expo.out', stagger: 0.05, clearProps: 'opacity,transform' });
+				if (window.ScrollTrigger) ScrollTrigger.refresh();
+			} });
+		}));
+		if (search) search.addEventListener('input', () => {
+			apply().forEach((t) => t.classList.add('is-in'));
+			if (window.ScrollTrigger) ScrollTrigger.refresh();
+		});
+	});
+
+	/* Toque: sem hover, a segunda imagem entra quando o card passa pelo
+	   meio da tela (e a foto do About ganha cor do mesmo jeito) -------- */
+	if (!finePointer && !reduce && 'IntersectionObserver' in window) {
+		const alvos = $$('.tile:has(.tile__alt), .about-photo');
+		if (alvos.length) {
+			const io = new IntersectionObserver((es) => es.forEach((e) => e.target.classList.toggle('is-center', e.isIntersecting)),
+				{ rootMargin: '-40% 0px -40% 0px' });
+			alvos.forEach((t) => io.observe(t));
+		}
+	}
+
+	/* About: Appearances anda só quando a página rola -------------------- */
+	const rail = $('[data-rail]');
+	if (rail && hasGsap && window.ScrollTrigger && !reduce) {
+		gsap.fromTo(rail, { x: 0 }, {
+			x: () => -Math.max(0, rail.scrollWidth - innerWidth),
+			ease: 'none',
+			scrollTrigger: { trigger: rail.parentElement, start: 'top bottom', end: 'bottom top', scrub: true, invalidateOnRefresh: true },
+		});
+	}
+
+	/* Cursor próprio: bolinha em modo diferença, sempre do mesmo tamanho -- */
+	if (finePointer && hasGsap && !reduce) {
+		const cur = document.createElement('div');
+		cur.className = 'cursor';
+		cur.setAttribute('aria-hidden', 'true');
+		cur.innerHTML = '<div class="cursor__dot"></div>';
+		document.body.append(cur);
+		root.classList.add('has-cursor');
+		const xTo = gsap.quickTo(cur, 'x', { duration: 0.18, ease: 'power3' });
+		const yTo = gsap.quickTo(cur, 'y', { duration: 0.18, ease: 'power3' });
+		addEventListener('mousemove', (e) => {
+			root.classList.add('cursor-on');
+			xTo(e.clientX);
+			yTo(e.clientY);
+		}, { passive: true });
+		document.addEventListener('mouseleave', () => root.classList.remove('cursor-on'));
+		addEventListener('blur', () => root.classList.remove('cursor-on'));
+	}
+
+	/* Transição de página: cobre a partir do clique, abre na próxima ----- */
+	const wipe = document.createElement('div');
+	wipe.className = 'wipe';
+	wipe.setAttribute('aria-hidden', 'true');
+	document.body.append(wipe);
+	const radius = (x, y) => Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y)) + 40;
+	const KEY = 'gd-wipe';
+	const css = (v, el = root) => getComputedStyle(el).getPropertyValue(v).trim();
+	const wipeColor = () => css('--rosa');   // toda transição é rosa
+
+	if (!hasGsap || reduce) { sessionStorage.removeItem(KEY); root.classList.remove('arriving'); }
+
+	if (hasGsap && !reduce) {
+		if (sessionStorage.getItem(KEY)) {
+			sessionStorage.removeItem(KEY);
+			const x = innerWidth / 2;
+			const y = innerHeight / 2;
+			gsap.set(wipe, { clipPath: `circle(${radius(x, y)}px at ${x}px ${y}px)` });
+			root.classList.remove('arriving');
+			gsap.to(wipe, { clipPath: `circle(0px at ${x}px ${y}px)`, duration: 0.7, ease: EASE_IO, delay: 0.05 });
+		}
+
+		document.addEventListener('click', (e) => {
+			const a = e.target.closest('a[href]');
+			if (!a || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+			if (a.target === '_blank' || a.hasAttribute('download')) return;
+			const url = new URL(a.href, location.href);
+			if (url.origin !== location.origin || url.protocol === 'mailto:') return;
+			if (url.pathname === location.pathname) {
+				// mesma página: só rola até a âncora, sem cobrir a tela
+				if (url.hash) {
+					const t = document.getElementById(url.hash.slice(1));
+					if (t) { e.preventDefault(); scrollToY(t); }
+				} else { e.preventDefault(); scrollToY(0); }
+				return;
+			}
+			e.preventDefault();
+			const x = e.clientX || innerWidth / 2;
+			const y = e.clientY || innerHeight / 2;
+			const color = wipeColor();
+			wipe.style.setProperty('--wipe', color);
+			wipe.classList.add('is-covering');
+			gsap.fromTo(wipe, { clipPath: `circle(0px at ${x}px ${y}px)` }, {
+				clipPath: `circle(${radius(x, y)}px at ${x}px ${y}px)`,
+				duration: 0.5,
+				ease: EASE_IO,
+				onComplete: () => { sessionStorage.setItem(KEY, color); location.href = url.href; },
+			});
+		});
+
+		// Voltar pelo histórico (bfcache) não pode mostrar a tela coberta.
+		addEventListener('pageshow', (e) => {
+			if (!e.persisted) return;
+			wipe.classList.remove('is-covering');
+			gsap.set(wipe, { clipPath: 'circle(0px at 50% 50%)' });
+		});
+	}
+})();
