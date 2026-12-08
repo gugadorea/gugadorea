@@ -1,0 +1,20 @@
+{
+  "title": "UAN",
+  "active": true,
+  "featured": true,
+  "order": 20,
+  "categories": [
+    "identity"
+  ],
+  "year": "",
+  "client": "",
+  "role": "",
+  "studio": "",
+  "summary": "",
+  "cover": "/assets/img/thumbs/uan.webp",
+  "cover_alt": "UAN monogram over a blue and violet wave.",
+  "hover": "/assets/img/hero/uan-960.webp",
+  "link": "",
+  "body": "",
+  "media": []
+}

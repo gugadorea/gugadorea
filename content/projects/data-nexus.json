@@ -1,0 +1,21 @@
+{
+  "title": "Data Nexus",
+  "active": true,
+  "featured": true,
+  "order": 40,
+  "categories": [
+    "identity",
+    "art-direction"
+  ],
+  "year": "",
+  "client": "",
+  "role": "",
+  "studio": "",
+  "summary": "",
+  "cover": "/assets/img/thumbs/datanexus.webp",
+  "cover_alt": "Data Nexus posters in a subway corridor.",
+  "hover": "",
+  "link": "",
+  "body": "",
+  "media": []
+}

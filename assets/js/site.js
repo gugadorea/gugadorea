@@ -223,6 +223,16 @@
 		}
 	}
 
+	/* Cases: vídeo só carrega e toca quando aparece na tela -------------- */
+	const videos = $$('video[data-autoplay]');
+	if (videos.length && !reduce && 'IntersectionObserver' in window) {
+		const vio = new IntersectionObserver((es) => es.forEach((e) => {
+			if (e.isIntersecting) e.target.play().catch(() => {});
+			else e.target.pause();
+		}), { rootMargin: '200px 0px' });
+		videos.forEach((v) => vio.observe(v));
+	}
+
 	/* About: Appearances anda só quando a página rola -------------------- */
 	const rail = $('[data-rail]');
 	if (rail && hasGsap && window.ScrollTrigger && !reduce) {

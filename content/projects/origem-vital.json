@@ -1,0 +1,20 @@
+{
+  "title": "Origem Vital",
+  "active": true,
+  "featured": true,
+  "order": 50,
+  "categories": [
+    "identity"
+  ],
+  "year": "",
+  "client": "",
+  "role": "",
+  "studio": "",
+  "summary": "",
+  "cover": "/assets/img/thumbs/ov.webp",
+  "cover_alt": "Origem Vital concentric-ring symbol.",
+  "hover": "/assets/img/hero/origem-vital-960.webp",
+  "link": "",
+  "body": "",
+  "media": []
+}

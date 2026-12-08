@@ -1,0 +1,110 @@
+{
+  "title": "Jelly Vibe Show",
+  "active": true,
+  "featured": true,
+  "order": 10,
+  "categories": [
+    "identity",
+    "packaging"
+  ],
+  "year": "2025",
+  "client": "The Jelly Vibe Show",
+  "role": "Brand identity, packaging, labels and social",
+  "studio": "Oito Estúdio",
+  "summary": "A hash brand that refuses to be quiet. Eleven jars, one family: a hand-drawn logo, a psychedelic palette and a label system built to be spotted across the room.",
+  "cover": "/assets/img/thumbs/jvs.webp",
+  "cover_alt": "Jelly Vibe Show logo — two hands and hand-lettered name on orange.",
+  "hover": "/assets/img/work/jelly-vibe-show/potes-960.webp",
+  "link": "https://www.behance.net/gugadorea",
+  "body": "Handmade hash from Brasília needed a name people could say out loud and a shelf presence that felt like a party, not a pharmacy.\n\nThe identity borrows from 70s cartoons and botanical prints; the packaging turns every flavour into its own character, held together by one grid, one type family and one pair of hands.\n\nThe same parts travel to bars, lids, labels and a feed, so the brand looks the same in a hand, on a shelf and on a phone.",
+  "media": [
+    {
+      "type": "image",
+      "src": "/assets/img/work/jelly-vibe-show/v2/capa.webp",
+      "alt": "The Jelly Vibe Show wordmark on white.",
+      "wide": true
+    },
+    {
+      "type": "image",
+      "src": "/assets/img/work/jelly-vibe-show/v2/logo.webp",
+      "alt": "Primary logo, hand-lettered.",
+      "wide": true
+    },
+    {
+      "type": "image",
+      "src": "/assets/img/work/jelly-vibe-show/v2/simbolos.webp",
+      "alt": "Two symbols: the flower and the glasses.",
+      "wide": true
+    },
+    {
+      "type": "image",
+      "src": "/assets/img/work/jelly-vibe-show/v2/cor.webp",
+      "alt": "Colour palette: seven pastels and five brand colours.",
+      "wide": true
+    },
+    {
+      "type": "image",
+      "src": "/assets/img/work/jelly-vibe-show/v2/tipografia.webp",
+      "alt": "Type system: Hedvig Letters Serif, Hedvig Letters Sans, Arapey and DM Mono.",
+      "wide": true
+    },
+    {
+      "type": "video",
+      "src": "/assets/video/jelly-vibe-show/lemon-head.mp4",
+      "poster": "/assets/img/work/jelly-vibe-show/v2/giro-lemon-head.webp",
+      "alt": "Lemon Head jar turning 360 degrees.",
+      "wide": false
+    },
+    {
+      "type": "video",
+      "src": "/assets/video/jelly-vibe-show/zkittlez.mp4",
+      "poster": "/assets/img/work/jelly-vibe-show/v2/giro-zkittlez.webp",
+      "alt": "Zkittlez jar turning 360 degrees.",
+      "wide": false
+    },
+    {
+      "type": "image",
+      "src": "/assets/img/work/jelly-vibe-show/v2/rotulos.webp",
+      "alt": "Label system: eleven flavour labels, each wrapping jar and lid.",
+      "wide": true
+    },
+    {
+      "type": "video",
+      "src": "/assets/video/jelly-vibe-show/gmo.mp4",
+      "poster": "/assets/img/work/jelly-vibe-show/v2/giro-gmo.webp",
+      "alt": "GMO jar turning 360 degrees.",
+      "wide": false
+    },
+    {
+      "type": "video",
+      "src": "/assets/video/jelly-vibe-show/g-dog.mp4",
+      "poster": "/assets/img/work/jelly-vibe-show/v2/giro-g-dog.webp",
+      "alt": "G-Dog jar turning 360 degrees.",
+      "wide": false
+    },
+    {
+      "type": "image",
+      "src": "/assets/img/work/jelly-vibe-show/v2/tampas.webp",
+      "alt": "Lid illustrations for ten flavours.",
+      "wide": true
+    },
+    {
+      "type": "image",
+      "src": "/assets/img/work/jelly-vibe-show/v2/barras.webp",
+      "alt": "Eleven hash bar packs.",
+      "wide": true
+    },
+    {
+      "type": "image",
+      "src": "/assets/img/work/jelly-vibe-show/v2/barra-detalhe.webp",
+      "alt": "Bar pack in three-quarter view and from the back.",
+      "wide": true
+    },
+    {
+      "type": "image",
+      "src": "/assets/img/work/jelly-vibe-show/v2/instagram.webp",
+      "alt": "Instagram posts: three brand posts and three flavour posts.",
+      "wide": true
+    }
+  ]
+}

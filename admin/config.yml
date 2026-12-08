@@ -1,0 +1,113 @@
+# Painel do site: gugadorea.com/admin
+# Entra com GitHub; só quem pode escrever no repositório consegue salvar.
+backend:
+  name: github
+  repo: gugadorea/gugadorea
+  branch: main
+  commit_messages:
+    create: "admin: cria {{slug}}"
+    update: "admin: edita {{slug}}"
+    delete: "admin: apaga {{slug}}"
+    uploadMedia: "admin: envia {{path}}"
+    deleteMedia: "admin: remove {{path}}"
+
+site_url: https://gugadorea.com
+display_url: https://gugadorea.com
+
+media_folder: assets/uploads
+public_folder: /assets/uploads
+
+collections:
+  - name: projects
+    label: Projetos
+    label_singular: Projeto
+    folder: content/projects
+    extension: json
+    format: json
+    create: true
+    delete: true
+    identifier_field: title
+    slug: "{{slug}}"
+    summary: "{{title}}{{active | ternary('', ' · desativado')}}{{featured | ternary(' · home', '')}}"
+    sortable_fields:
+      fields: [order, title]
+      default: { field: order, direction: ascending }
+    view_filters:
+      - { label: Ativos, field: active, pattern: true }
+      - { label: Desativados, field: active, pattern: false }
+      - { label: Na home, field: featured, pattern: true }
+    editor:
+      preview: false
+    fields:
+      - { name: title, label: Nome do projeto, widget: string }
+      - { name: active, label: Ativo (aparece no site), widget: boolean, default: true }
+      - { name: featured, label: Destaque na home, widget: boolean, default: false }
+      - name: order
+        label: Ordem
+        widget: number
+        value_type: int
+        default: 500
+        hint: "Menor aparece primeiro. Os atuais vão de 10 em 10 (10, 20, 30…); use 15 para encaixar entre 10 e 20."
+      - name: categories
+        label: Categorias
+        widget: select
+        multiple: true
+        min: 1
+        options:
+          - { label: Identity, value: identity }
+          - { label: Packaging, value: packaging }
+          - { label: Art direction, value: art-direction }
+          - { label: Illustration, value: illustration }
+      - { name: cover, label: Capa (card 4:3), widget: image, hint: "Recortada em 4:3 no card. Ideal 1616×1212 ou maior." }
+      - { name: cover_alt, label: Descrição da capa (acessibilidade), widget: string, required: false }
+      - { name: hover, label: Imagem no hover (opcional), widget: image, required: false }
+      - name: link
+        label: Link externo (Behance etc.)
+        widget: string
+        required: false
+        hint: "Sem mídia no case, o card abre este link. Com mídia, aparece como 'See more' na página do case."
+      - { name: summary, label: Frase de abertura do case, widget: text, required: false }
+      - { name: year, label: Ano, widget: string, required: false }
+      - { name: client, label: Cliente, widget: string, required: false }
+      - { name: role, label: Papel, widget: string, required: false }
+      - { name: studio, label: Estúdio, widget: string, required: false }
+      - name: body
+        label: Texto do case
+        widget: text
+        required: false
+        hint: "Deixe uma linha em branco entre parágrafos."
+      - name: media
+        label: Mídia do case (fotos, vídeos e textos, na ordem)
+        label_singular: bloco
+        widget: list
+        required: false
+        hint: "Com pelo menos um bloco, o projeto ganha página própria em /work/<nome>.html."
+        types:
+          - name: image
+            label: Imagem
+            widget: object
+            summary: "{{alt}}"
+            fields:
+              - { name: src, label: Imagem, widget: image }
+              - { name: alt, label: Descrição (acessibilidade), widget: string, required: false }
+              - { name: caption, label: Legenda, widget: string, required: false }
+              - { name: wide, label: Largura total, widget: boolean, default: false }
+          - name: video
+            label: Vídeo
+            widget: object
+            summary: "{{alt}}"
+            fields:
+              - name: src
+                label: Vídeo (MP4)
+                widget: file
+                hint: "MP4 H.264, de preferência abaixo de 20 MB. Toca sozinho, sem som, em loop."
+              - { name: poster, label: Imagem de espera (opcional), widget: image, required: false }
+              - { name: alt, label: Descrição (acessibilidade), widget: string, required: false }
+              - { name: caption, label: Legenda, widget: string, required: false }
+              - { name: wide, label: Largura total, widget: boolean, default: true }
+          - name: text
+            label: Texto
+            widget: object
+            summary: "{{text}}"
+            fields:
+              - { name: text, label: Texto, widget: text, hint: "Linha em branco entre parágrafos." }

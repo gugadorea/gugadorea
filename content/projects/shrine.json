@@ -1,0 +1,20 @@
+{
+  "title": "Shrine",
+  "active": true,
+  "featured": true,
+  "order": 30,
+  "categories": [
+    "identity"
+  ],
+  "year": "",
+  "client": "",
+  "role": "",
+  "studio": "",
+  "summary": "",
+  "cover": "/assets/img/thumbs/shrine.webp",
+  "cover_alt": "Shrine t-shirt with the lettering on the chest.",
+  "hover": "",
+  "link": "",
+  "body": "",
+  "media": []
+}

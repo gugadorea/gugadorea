@@ -1,0 +1,21 @@
+{
+  "title": "Mushu",
+  "active": true,
+  "featured": true,
+  "order": 60,
+  "categories": [
+    "identity",
+    "packaging"
+  ],
+  "year": "",
+  "client": "",
+  "role": "",
+  "studio": "",
+  "summary": "",
+  "cover": "/assets/img/thumbs/mushu.webp",
+  "cover_alt": "Mushu asian kitchen logo on black.",
+  "hover": "/assets/img/hero/mushu-960.webp",
+  "link": "https://www.behance.net/gallery/116702067/MUSHU-Delivery-Identidade-Visual",
+  "body": "",
+  "media": []
+}
