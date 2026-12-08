@@ -71,35 +71,24 @@
 	--nome: var(--rosa);
 }
 
-/* Home e Contact: rosa → lilás → laranja, e volta.
-   Leve: o degradê rosa fica parado no fundo; o lilás e o laranja são duas
-   camadas por cima que só mudam de opacidade (a placa de vídeo faz isso
-   sem repintar a página). */
-.page-home .cx, .page-home .work, .page-contact .cx { isolation: isolate; }
-.page-home .cx::before, .page-home .cx::after,
-.page-contact .cx::before, .page-contact .cx::after,
-.page-home .work::before, .page-home .work::after {
+/* Contact: rosa → lilás → laranja, e volta. Só aqui: a Home fica com o
+   degradê rosa parado, para a página principal abrir leve.
+   O rosa fica parado no fundo; o lilás e o laranja são duas camadas por
+   cima que só mudam de opacidade (a placa de vídeo faz isso sem repintar). */
+.page-contact .cx { isolation: isolate; }
+.page-contact .cx::before, .page-contact .cx::after {
 	content: "";
 	position: absolute; inset: 0;
 	z-index: -1;
 	pointer-events: none;
 	opacity: 0;
-	will-change: opacity;
 }
-.page-home .cx::before, .page-contact .cx::before {
+.page-contact .cx::before {
 	background: linear-gradient(to bottom, var(--branco) 26%, color-mix(in oklab, var(--lilas) 30%, var(--branco)) 60%, var(--lilas) 100%);
 	animation: camada-lilas 18s ease-in-out infinite alternate;
 }
-.page-home .cx::after, .page-contact .cx::after {
+.page-contact .cx::after {
 	background: linear-gradient(to bottom, var(--branco) 26%, color-mix(in oklab, var(--laranja) 30%, var(--branco)) 60%, var(--laranja) 100%);
-	animation: camada-laranja 18s ease-in-out infinite alternate;
-}
-.page-home .work::before {
-	background: linear-gradient(to bottom, var(--lilas), var(--branco) 70svh) no-repeat;
-	animation: camada-lilas 18s ease-in-out infinite alternate;
-}
-.page-home .work::after {
-	background: linear-gradient(to bottom, var(--laranja), var(--branco) 70svh) no-repeat;
 	animation: camada-laranja 18s ease-in-out infinite alternate;
 }
 @keyframes camada-lilas { 0% { opacity: 0; } 50%, 100% { opacity: 1; } }
@@ -107,32 +96,8 @@
 /* no escuro o topo fica preto e o nome, escuro sobre a cor */
 [data-theme="dark"] .page-home, [data-theme="dark"] .page-contact { --nome: #111; --grad-meio: color-mix(in oklab, var(--rosa) 30%, var(--branco)); --grad-fim: var(--rosa); }
 @media (prefers-reduced-motion: reduce) {
-	.page-home .cx::before, .page-home .cx::after, .page-contact .cx::before, .page-contact .cx::after,
-	.page-home .work::before, .page-home .work::after { animation: none; }
+	.page-contact .cx::before, .page-contact .cx::after { animation: none; }
 }
-
-/* Palavras-chave da frase de abertura: só a letra muda, para laranja, no hover */
-.kw { transition: color .3s var(--ease); }
-.kw:hover, .kw:focus-visible { color: var(--laranja); }
-
-/* Base ------------------------------------------------------------------- */
-*, *::before, *::after { box-sizing: border-box; }
-
-html { -webkit-text-size-adjust: 100%; }
-html.lenis, html.lenis body { height: auto; }
-.lenis.lenis-smooth { scroll-behavior: auto !important; }
-.lenis.lenis-stopped { overflow: hidden; }
-
-body {
-	margin: 0;
-	background: var(--branco);
-	color: var(--tinta);
-	font: 400 max(15px, calc(20 * var(--s)))/1.5 var(--f-sans);
-	-webkit-font-smoothing: antialiased;
-	text-rendering: optimizeLegibility;
-}
-
-img { display: block; max-width: 100%; height: auto; }
 a { color: inherit; text-decoration: none; }
 h1, h2, h3, p, ul, ol, dl, dd, figure { margin: 0; }
 ul, ol { padding: 0; list-style: none; }
@@ -140,6 +105,17 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 
 :focus-visible { outline: 2px solid var(--tinta); outline-offset: 3px; }
 ::selection { background: var(--acc); color: #111; }
+
+/* Barra de rolagem: trilho transparente, só o polegar fino na cor da tinta */
+html { scrollbar-width: thin; scrollbar-color: color-mix(in srgb, var(--tinta) 32%, transparent) transparent; }
+::-webkit-scrollbar { width: 10px; height: 10px; background: transparent; }
+::-webkit-scrollbar-track, ::-webkit-scrollbar-corner { background: transparent; }
+::-webkit-scrollbar-thumb {
+	background: color-mix(in srgb, var(--tinta) 32%, transparent) padding-box;
+	border: 3px solid transparent;
+	border-radius: 10px;
+}
+::-webkit-scrollbar-thumb:hover { background-color: color-mix(in srgb, var(--tinta) 55%, transparent); }
 
 .sr-only {
 	position: absolute !important;

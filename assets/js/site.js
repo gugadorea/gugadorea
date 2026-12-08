@@ -19,7 +19,7 @@
 	/* Rolagem suave ------------------------------------------------------- */
 	let lenis = null;
 	if (!reduce && typeof window.Lenis !== 'undefined') {
-		lenis = new Lenis({ lerp: 0.1 });
+		lenis = new Lenis({ lerp: 0.16 });
 		if (hasGsap) {
 			lenis.on('scroll', () => window.ScrollTrigger && ScrollTrigger.update());
 			gsap.ticker.add((t) => lenis.raf(t * 1000));
@@ -119,7 +119,7 @@
 		});
 	}, { rootMargin: '0px 0px -8% 0px' });
 	// Chegando pela transição, espera o círculo abrir antes de revelar.
-	setTimeout(() => $$('[data-reveal]').forEach((el) => io.observe(el)), arriving ? 420 : 0);
+	setTimeout(() => $$('[data-reveal]').forEach((el) => io.observe(el)), arriving ? 220 : 0);
 
 	/* Nome do tamanho da página, letra por letra ------------------------- */
 	$$('[data-fit]').forEach((name) => {
@@ -138,10 +138,10 @@
 
 	/* Entrada: as colunas descem, os textos chegam, o nome sobe ---------- */
 	if (hasGsap && !reduce) {
-		const delay = arriving ? 0.45 : 0.1;
-		gsap.from($$('.cols i'), { scaleY: 0, duration: 1.4, ease: 'expo.out', stagger: 0.06, delay });
-		gsap.from($$('.nav .par, [data-intro]'), { opacity: 0, y: 12, duration: 0.8, ease: 'expo.out', stagger: 0.03, delay: delay + 0.2, clearProps: 'opacity,transform' });
-		$$('[data-fit] .name__in').forEach((n) => gsap.from(n.children, { yPercent: 110, duration: 1.1, ease: 'expo.out', stagger: 0.045, delay: delay + 0.15 }));
+		const delay = arriving ? 0.25 : 0.05;
+		gsap.from($$('.cols i'), { scaleY: 0, duration: 0.9, ease: 'expo.out', stagger: 0.04, delay });
+		gsap.from($$('.nav .par, [data-intro]'), { opacity: 0, y: 10, duration: 0.6, ease: 'expo.out', stagger: 0.02, delay: delay + 0.1, clearProps: 'opacity,transform' });
+		$$('.page-contact [data-fit] .name__in').forEach((n) => gsap.from(n.children, { yPercent: 110, duration: 0.9, ease: 'expo.out', stagger: 0.035, delay: delay + 0.1 }));
 	}
 
 	/* Relógio de Brasília ------------------------------------------------- */
@@ -252,6 +252,23 @@
 		addEventListener('blur', () => root.classList.remove('cursor-on'));
 	}
 
+	/* Pré-carrega a página do link no hover/toque: quando o círculo fecha,
+	   ela já está no cache. (Chrome também usa as speculation rules.) ---- */
+	const prefetched = new Set([location.pathname]);
+	const prefetch = (e) => {
+		const a = e.target.closest && e.target.closest('a[href]');
+		if (!a || a.target === '_blank') return;
+		const url = new URL(a.href, location.href);
+		if (url.origin !== location.origin || prefetched.has(url.pathname)) return;
+		prefetched.add(url.pathname);
+		const l = document.createElement('link');
+		l.rel = 'prefetch';
+		l.href = url.pathname;
+		document.head.append(l);
+	};
+	document.addEventListener('pointerover', prefetch, { passive: true });
+	document.addEventListener('touchstart', prefetch, { passive: true });
+
 	/* Transição de página: cobre a partir do clique, abre na próxima ----- */
 	const wipe = document.createElement('div');
 	wipe.className = 'wipe';
@@ -271,7 +288,7 @@
 			const y = innerHeight / 2;
 			gsap.set(wipe, { clipPath: `circle(${radius(x, y)}px at ${x}px ${y}px)` });
 			root.classList.remove('arriving');
-			gsap.to(wipe, { clipPath: `circle(0px at ${x}px ${y}px)`, duration: 0.7, ease: EASE_IO, delay: 0.05 });
+			gsap.to(wipe, { clipPath: `circle(0px at ${x}px ${y}px)`, duration: 0.5, ease: EASE_IO });
 		}
 
 		document.addEventListener('click', (e) => {
@@ -296,7 +313,7 @@
 			wipe.classList.add('is-covering');
 			gsap.fromTo(wipe, { clipPath: `circle(0px at ${x}px ${y}px)` }, {
 				clipPath: `circle(${radius(x, y)}px at ${x}px ${y}px)`,
-				duration: 0.5,
+				duration: 0.38,
 				ease: EASE_IO,
 				onComplete: () => { sessionStorage.setItem(KEY, color); location.href = url.href; },
 			});
