@@ -14,96 +14,128 @@
   "summary": "An Oregon-based hash brand that refuses to be quiet. Eleven jars, one family: a hand-drawn logo, a psychedelic palette and a label system built to be spotted across the room.",
   "cover": "/assets/img/thumbs/jvs.webp",
   "cover_alt": "Jelly Vibe Show logo — two hands and hand-lettered name on orange.",
-  "hover": "/assets/img/work/jelly-vibe-show/potes-960.webp",
+  "hover": "/assets/img/work/jelly-vibe-show/att/capa-960.webp",
   "link": "https://www.behance.net/gugadorea",
   "body": "A handmade hash brand based in Oregon needed a name people could say out loud and a shelf presence that felt like a party, not a pharmacy.\n\nThe identity borrows from 70s cartoons and botanical prints; the packaging turns every flavour into its own character, held together by one grid, one type family and one pair of hands.\n\nThe same parts travel to bars, lids, labels and a feed, so the brand looks the same in a hand, on a shelf and on a phone.",
   "media": [
     {
       "type": "image",
-      "src": "/assets/img/work/jelly-vibe-show/v2/capa.webp",
-      "alt": "The Jelly Vibe Show wordmark on white.",
+      "src": "/assets/img/work/jelly-vibe-show/att/capa.webp",
+      "alt": "The Jelly Vibe Show logo over a jar on lilac and orange.",
       "wide": true
     },
     {
       "type": "image",
-      "src": "/assets/img/work/jelly-vibe-show/v2/logo.webp",
-      "alt": "Primary logo, hand-lettered.",
+      "src": "/assets/img/work/jelly-vibe-show/att/intro.webp",
+      "alt": "Project intro.",
       "wide": true
     },
     {
       "type": "image",
-      "src": "/assets/img/work/jelly-vibe-show/v2/simbolos.webp",
+      "src": "/assets/img/work/jelly-vibe-show/att/ilustracao-paisagem.webp",
+      "alt": "Field scene.",
+      "wide": true
+    },
+    {
+      "type": "image",
+      "src": "/assets/img/work/jelly-vibe-show/att/logo-1.webp",
+      "alt": "Logo next to the holographic jar.",
+      "wide": true
+    },
+    {
+      "type": "image",
+      "src": "/assets/img/work/jelly-vibe-show/att/logo-2.webp",
+      "alt": "The hand-glasses symbol in the field.",
+      "wide": true
+    },
+    {
+      "type": "image",
+      "src": "/assets/img/work/jelly-vibe-show/att/logo-3.webp",
+      "alt": "Logo on orange with the jar family and a dog.",
+      "wide": true
+    },
+    {
+      "type": "image",
+      "src": "/assets/img/work/jelly-vibe-show/att/simbolos.webp",
       "alt": "Two symbols: the flower and the glasses.",
       "wide": true
     },
     {
       "type": "image",
-      "src": "/assets/img/work/jelly-vibe-show/v2/cor.webp",
-      "alt": "Colour palette: seven pastels and five brand colours.",
+      "src": "/assets/img/work/jelly-vibe-show/att/instagram-perfil.webp",
+      "alt": "Instagram profile mockups.",
       "wide": true
     },
     {
       "type": "image",
-      "src": "/assets/img/work/jelly-vibe-show/v2/tipografia.webp",
-      "alt": "Type system: Hedvig Letters Serif, Hedvig Letters Sans, Arapey and DM Mono.",
-      "wide": true
-    },
-    {
-      "type": "video",
-      "src": "/assets/video/jelly-vibe-show/lemon-head.mp4",
-      "poster": "/assets/img/work/jelly-vibe-show/v2/giro-lemon-head.webp",
-      "alt": "Lemon Head jar turning 360 degrees.",
-      "wide": false
-    },
-    {
-      "type": "video",
-      "src": "/assets/video/jelly-vibe-show/zkittlez.mp4",
-      "poster": "/assets/img/work/jelly-vibe-show/v2/giro-zkittlez.webp",
-      "alt": "Zkittlez jar turning 360 degrees.",
-      "wide": false
-    },
-    {
-      "type": "image",
-      "src": "/assets/img/work/jelly-vibe-show/v2/rotulos.webp",
-      "alt": "Label system: eleven flavour labels, each wrapping jar and lid.",
-      "wide": true
-    },
-    {
-      "type": "video",
-      "src": "/assets/video/jelly-vibe-show/gmo.mp4",
-      "poster": "/assets/img/work/jelly-vibe-show/v2/giro-gmo.webp",
-      "alt": "GMO jar turning 360 degrees.",
-      "wide": false
-    },
-    {
-      "type": "video",
-      "src": "/assets/video/jelly-vibe-show/g-dog.mp4",
-      "poster": "/assets/img/work/jelly-vibe-show/v2/giro-g-dog.webp",
-      "alt": "G-Dog jar turning 360 degrees.",
-      "wide": false
-    },
-    {
-      "type": "image",
-      "src": "/assets/img/work/jelly-vibe-show/v2/tampas.webp",
-      "alt": "Lid illustrations for ten flavours.",
+      "src": "/assets/img/work/jelly-vibe-show/att/cena.webp",
+      "alt": "Jar stack: Champaya, Tropaya, Papayana, Lemon Head, G-Dog.",
       "wide": true
     },
     {
       "type": "image",
-      "src": "/assets/img/work/jelly-vibe-show/v2/barras.webp",
-      "alt": "Eleven hash bar packs.",
+      "src": "/assets/img/work/jelly-vibe-show/att/faixa.webp",
+      "alt": "Lemon Head label band.",
       "wide": true
     },
     {
       "type": "image",
-      "src": "/assets/img/work/jelly-vibe-show/v2/barra-detalhe.webp",
-      "alt": "Bar pack in three-quarter view and from the back.",
+      "src": "/assets/img/work/jelly-vibe-show/att/aplicacoes.webp",
+      "alt": "Applications: banners, stickers and merch.",
       "wide": true
     },
     {
       "type": "image",
-      "src": "/assets/img/work/jelly-vibe-show/v2/instagram.webp",
-      "alt": "Instagram posts: three brand posts and three flavour posts.",
+      "src": "/assets/img/work/jelly-vibe-show/att/ilustracao.webp",
+      "alt": "Painted landscapes behind the logo.",
+      "wide": true
+    },
+    {
+      "type": "image",
+      "src": "/assets/img/work/jelly-vibe-show/att/simbolo-lockups.webp",
+      "alt": "Primary symbol and lockups.",
+      "wide": true
+    },
+    {
+      "type": "image",
+      "src": "/assets/img/work/jelly-vibe-show/att/tipografia.webp",
+      "alt": "Typography.",
+      "wide": true
+    },
+    {
+      "type": "image",
+      "src": "/assets/img/work/jelly-vibe-show/att/potes-um-a-um.webp",
+      "alt": "Every jar, one by one.",
+      "wide": true
+    },
+    {
+      "type": "image",
+      "src": "/assets/img/work/jelly-vibe-show/att/rotulos.webp",
+      "alt": "Label system.",
+      "wide": true
+    },
+    {
+      "type": "image",
+      "src": "/assets/img/work/jelly-vibe-show/att/tampas.webp",
+      "alt": "Lid illustrations.",
+      "wide": true
+    },
+    {
+      "type": "image",
+      "src": "/assets/img/work/jelly-vibe-show/att/hash-not-rosin.webp",
+      "alt": "Hash not Rosin sticker series.",
+      "wide": true
+    },
+    {
+      "type": "image",
+      "src": "/assets/img/work/jelly-vibe-show/att/cena-2.webp",
+      "alt": "Studio table with printed pieces.",
+      "wide": true
+    },
+    {
+      "type": "image",
+      "src": "/assets/img/work/jelly-vibe-show/att/creditos.webp",
+      "alt": "Credits.",
       "wide": true
     }
   ]
