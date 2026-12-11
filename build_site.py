@@ -2,7 +2,7 @@
 Rodar de novo sobrescreve as páginas. Roda local e na GitHub Action."""
 import glob, html, json, os
 ROOT = os.path.dirname(os.path.abspath(__file__)) + '/'
-V = '27'
+V = '28'
 EMAIL = 'gugadorea@gmail.com'
 WA = ('+55 61 98604-8894', 'https://wa.me/5561986048894')
 def contact_links(extra=''):
