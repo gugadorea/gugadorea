@@ -204,9 +204,9 @@ html { scrollbar-width: thin; scrollbar-color: color-mix(in srgb, var(--tinta) 3
 /* Home: rótulos da abertura na grotesca */
 .page-home .cx__meta .lab { font: 500 max(13px, calc(17 * var(--s)))/1.3 var(--f-sans); letter-spacing: -.005em; }
 
-/* seta que chama para rolar: três triângulos verdes; o de baixo puxa,
+/* seta que chama para rolar: três triângulos turquesa; o de baixo puxa,
    os dois de cima ficam de rastro e acendem em sequência, descendo */
-.nudge { display: inline-block; width: .8em; height: 1.4em; margin: -.2em .14em; vertical-align: -.36em; fill: var(--lima); stroke: var(--tinta); stroke-width: 1.1px; stroke-linejoin: round; overflow: visible; }
+.nudge { display: inline-block; width: .8em; height: 1.4em; margin: -.2em .14em; vertical-align: -.36em; fill: var(--turquesa); overflow: visible; }
 .nudge path { animation: trail 1.4s ease-out infinite; }
 .nudge path:nth-child(1) { opacity: .3; }
 .nudge path:nth-child(2) { opacity: .6; animation-delay: .15s; }
@@ -735,7 +735,7 @@ html { -webkit-tap-highlight-color: transparent; -webkit-text-size-adjust: 100%;
 /* Home: serviços em lista grande ------------------------------------------
    Grotesca e serifa itálica alternando, como numa página de revista. No
    hover o nome vira laranja vivo e solta um objeto que flutua pela página. */
-:root { --rosa-vivo: #ff6e7f; }   /* rosa claro puxando para o laranja */
+/* destaque: rosa da página nas palavras retas, lilás nas itálicas */
 .page-home .hang > .svc { grid-column: 1 / -1; }
 .svc {
 	font: 500 calc(124 * var(--s))/.98 var(--f-sans);
@@ -754,9 +754,11 @@ html { -webkit-tap-highlight-color: transparent; -webkit-text-size-adjust: 100%;
 	letter-spacing: -.025em;
 	padding-right: .04em;   /* a itálica não encosta na vírgula */
 }
-.svc__i:hover, .svc__i.is-hot { color: var(--rosa-vivo); }
-.svc__i:focus-visible { outline: 2px solid var(--rosa-vivo); outline-offset: .06em; color: var(--rosa-vivo); }
-.svc__i:active { color: color-mix(in oklab, var(--rosa-vivo) 82%, #000); }
+.svc__i { --hl: var(--rosa); }
+.svc__i--it { --hl: var(--lilas); }
+.svc__i:hover, .svc__i.is-hot { color: var(--hl); }
+.svc__i:focus-visible { outline: 2px solid var(--hl); outline-offset: .06em; color: var(--hl); }
+.svc__i:active { color: color-mix(in oklab, var(--hl) 82%, #000); }
 .page-home .hang > .svc__tail { grid-column: 2 / 4; margin-top: calc(-8 * var(--s)); color: var(--cinza); }
 
 @media (max-width: 760px) {
