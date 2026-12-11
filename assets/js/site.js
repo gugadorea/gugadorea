@@ -431,6 +431,7 @@
 			const s = Math.hypot(vx, vy), MAX = 1600;
 			if (s > MAX) { vx *= MAX / s; vy *= MAX / s; }
 			b.vx = reduce ? 0 : vx; b.vy = reduce ? 0 : vy;
+			b.vr = reduce ? 0 : vx * 0.06;   // arremesso gira um pouco
 			b.drag = null;
 			b.el.classList.remove('is-drag');
 		};
@@ -451,7 +452,7 @@
 		el.append(inner);
 		layer.append(el);
 		const w = o.w * scale(), h = w * 0.8;
-		const b = { key, el, w, h, r: w * 0.42, x: from.x - w / 2, y: from.y - h / 2, vx: 0, vy: 0, rot: (Math.random() - 0.5) * 10, vr: (Math.random() - 0.5) * 8, drag: null };
+		const b = { key, el, w, h, r: w * 0.42, x: from.x - w / 2, y: from.y - h / 2, vx: 0, vy: 0, rot: (Math.random() - 0.5) * 30, vr: 0, ph: Math.random() * 6.28, drag: null };
 		const ang = -Math.PI / 2 + (Math.random() - 0.5) * 2.2;
 		const sp = reduce ? 0 : 160 + Math.random() * 120;
 		b.vx = Math.cos(ang) * sp; b.vy = Math.sin(ang) * sp;
@@ -464,8 +465,11 @@
 	};
 
 	let last = 0, running = false;
+	let visible = true;
+	new IntersectionObserver(([en]) => { visible = en.isIntersecting; }).observe(stage);
 	const step = (t) => {
 		const dt = Math.min(0.033, (t - last) / 1000 || 0.016); last = t;
+		if (!visible) { requestAnimationFrame(step); return; }
 		const W = layer.clientWidth, H = layer.clientHeight;
 		const list = [...bodies.values()];
 		for (const b of list) {
@@ -475,10 +479,13 @@
 				if (s > CRUISE) { const k = Math.max(CRUISE / s, 1 - 1.6 * dt); b.vx *= k; b.vy *= k; }
 				else if (s < CRUISE * 0.6) { const a = s ? Math.atan2(b.vy, b.vx) : Math.random() * 6.28; b.vx = Math.cos(a) * CRUISE * 0.6; b.vy = Math.sin(a) * CRUISE * 0.6; }
 				b.x += b.vx * dt; b.y += b.vy * dt;
+				// balanço leve (±6°) em volta de um alvo que oscila; o giro do arremesso morre na mola
+				const target = Math.sin(t / 1000 * 0.7 + b.ph) * 6;
+				b.vr += ((target - b.rot) * 6 - b.vr * 3.2) * dt;
 				b.rot += b.vr * dt;
 			}
-			if (b.x < 0) { b.x = 0; b.vx = Math.abs(b.vx); b.vr = -b.vr; }
-			if (b.x + b.w > W) { b.x = W - b.w; b.vx = -Math.abs(b.vx); b.vr = -b.vr; }
+			if (b.x < 0) { b.x = 0; b.vx = Math.abs(b.vx); b.vr += b.vy * 0.08; }
+			if (b.x + b.w > W) { b.x = W - b.w; b.vx = -Math.abs(b.vx); b.vr -= b.vy * 0.08; }
 			if (b.y < 0) { b.y = 0; b.vy = Math.abs(b.vy); }
 			if (b.y + b.h > H) { b.y = H - b.h; b.vy = -Math.abs(b.vy); }
 		}
