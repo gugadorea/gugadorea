@@ -2,7 +2,7 @@
 Rodar de novo sobrescreve as páginas. Roda local e na GitHub Action."""
 import glob, html, json, os
 ROOT = os.path.dirname(os.path.abspath(__file__)) + '/'
-V = '22'
+V = '23'
 EMAIL = 'gugadorea@gmail.com'
 WA = ('+55 61 98604-8894', 'https://wa.me/5561986048894')
 def contact_links(extra=''):
@@ -217,6 +217,27 @@ def service(label, cat):
 	href = f'work.html?cat={cat}' if n else 'work.html'
 	return f'<a class="tl tl--plain" href="{href}">{label}</a>'
 
+# Abertura da Home: serviços em lista grande, grotesca alternando com serifa itálica.
+# Cada nome solta um objeto (data-float) que flutua pela página; o clique leva ao Work filtrado.
+SVC = [
+	('Creative Direction', 'art-direction', 'creative-direction', False),
+	('Brand Identity', 'identity', 'identity', True),
+	('Packaging', 'packaging', 'packaging', False),
+	('Labels', 'packaging', 'labels', True),
+	('Art Direction', 'art-direction', 'art-direction', False),
+	('Illustration', 'illustration', 'illustration', True),
+	('Motion &amp; Film', 'motion', 'motion', False),
+]
+def svc_list():
+	out = []
+	for i, (label, cat, obj, it) in enumerate(SVC):
+		n = sum(cat in v for v in TAGS.values())
+		href = f'work.html?cat={cat}' if n else 'work.html'
+		cls = 'svc__i svc__i--it' if it else 'svc__i'
+		sep = ',' if i < len(SVC) - 1 else '.'
+		out.append(f'<a class="{cls}" href="{href}" data-float="{obj}">{label}</a>{sep}')
+	return ' '.join(out)
+
 # Estúdios levam aos sites. URL do Oito ainda pendente: sem ela, fica só o destaque.
 OITO_URL = ''
 SUPER8ITO_URL = 'https://super8ito.com'
@@ -253,13 +274,10 @@ home = head('Antônio Augusto Dórea — Creative Director &amp; Visual Artist',
 			{LOCAL_COLS}
 			<div class="cx__touch hang">
 				<p class="lab" data-intro>Creative director &amp; visual artist</p>
-				<h1 id="intro-title" class="lead" data-intro><a class="kw" href="work.html?cat=identity" style="--c: var(--lilas)">Identities</a>, <a class="kw" href="work.html?cat=packaging" style="--c: var(--laranja)">packaging</a>, <a class="kw" href="work.html?cat=packaging" style="--c: var(--rosa)">labels</a> and <a class="kw" href="work.html" style="--c: var(--turquesa)">films</a> for brands that want to be remembered.</h1>
+				<h1 id="intro-title" class="svc" data-intro>{svc_list()}</h1>
+				<p class="svc__tail small" data-intro>For brands that want to be remembered.</p>
 			</div>
 			<div class="cx__meta">
-				<div data-intro>
-					<p class="lab">Services</p>
-					<p class="small">{service('Brand identity', 'identity')}<br>{service('Packaging', 'packaging')}<br>{service('Art direction', 'art-direction')}<br>{service('Illustration', 'illustration')}<br>{service('Motion &amp; film', 'motion')}</p>
-				</div>
 				<div data-intro>
 					<p class="lab">Studios</p>
 					<p class="small">{studio('Oito Estúdio', OITO_URL)} — founder<br>{studio('Super8ito', SUPER8ITO_URL)} — audiovisual</p>
