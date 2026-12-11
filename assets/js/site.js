@@ -352,8 +352,8 @@
 	const touch = !matchMedia('(hover: hover) and (pointer: fine)').matches;
 	const base = (document.querySelector('link[href*="site.css"]').getAttribute('href').split('assets/')[0]) + 'assets/img/float/';
 	const CUT = {
-		packaging: { src: 'packaging.webp', w: 170 },
-		labels: { src: 'labels.webp', w: 180 },
+		packaging: { src: 'packaging.webp', w: 130 },
+		labels: { src: 'labels.webp', w: 140 },
 	};
 	const PHOTO = {
 		'creative-direction': { src: 'creative-direction.webp' },

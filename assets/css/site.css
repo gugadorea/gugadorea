@@ -204,15 +204,18 @@ html { scrollbar-width: thin; scrollbar-color: color-mix(in srgb, var(--tinta) 3
 /* Home: rótulos da abertura na grotesca */
 .page-home .cx__meta .lab { font: 500 max(13px, calc(17 * var(--s)))/1.3 var(--f-sans); letter-spacing: -.005em; }
 
-/* seta que chama para rolar: desce, some, volta de cima */
-.nudge { display: inline-block; width: 1.05em; height: 1.5em; margin: -.2em .1em; vertical-align: -.42em; color: var(--turquesa); overflow: visible; animation: nudge 2.4s var(--ease-io) infinite; }
-@keyframes nudge {
-	0%, 18% { transform: translateY(0); opacity: 1; }
-	48% { transform: translateY(.32em); opacity: 0; }
-	52% { transform: translateY(-.32em); opacity: 0; }
-	82%, 100% { transform: translateY(0); opacity: 1; }
+/* seta que chama para rolar: três triângulos verdes; o de baixo puxa,
+   os dois de cima ficam de rastro e acendem em sequência, descendo */
+.nudge { display: inline-block; width: .8em; height: 1.4em; margin: -.2em .14em; vertical-align: -.36em; fill: var(--lima); stroke: var(--tinta); stroke-width: 1.1px; stroke-linejoin: round; overflow: visible; }
+.nudge path { animation: trail 1.4s ease-out infinite; }
+.nudge path:nth-child(1) { opacity: .3; }
+.nudge path:nth-child(2) { opacity: .6; animation-delay: .15s; }
+.nudge path:nth-child(3) { animation-delay: .3s; }
+@keyframes trail {
+	0%, 100% { translate: 0 0; }
+	40% { translate: 0 2px; }
 }
-@media (prefers-reduced-motion: reduce) { .nudge { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .nudge path { animation: none; } }
 
 /* contatos lado a lado */
 .links { display: flex; flex-wrap: wrap; column-gap: 1.2em; }
@@ -732,7 +735,7 @@ html { -webkit-tap-highlight-color: transparent; -webkit-text-size-adjust: 100%;
 /* Home: serviços em lista grande ------------------------------------------
    Grotesca e serifa itálica alternando, como numa página de revista. No
    hover o nome vira laranja vivo e solta um objeto que flutua pela página. */
-:root { --rosa-vivo: #ff2d9b; }
+:root { --rosa-vivo: #ff6e7f; }   /* rosa claro puxando para o laranja */
 .page-home .hang > .svc { grid-column: 1 / -1; }
 .svc {
 	font: 500 calc(124 * var(--s))/.98 var(--f-sans);
