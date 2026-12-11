@@ -338,85 +338,94 @@
 	}
 })();
 
-/* Home: objetos que flutuam -----------------------------------------------
-   Passar o mouse (ou focar) num serviço solta o objeto dele a partir da
-   palavra. Depois ele flutua, quica nas bordas da tela, bate nos outros e
-   pode ser arrastado e arremessado. Em toque, os objetos entram sozinhos.
-   Com movimento reduzido, aparecem parados (e ainda dá para arrastar). */
+/* Home: objetos e fotos dos serviços --------------------------------------
+   Recortes sem fundo (pote, lettering) saem da palavra e ficam flutuando
+   dentro da abertura: quicam nas bordas, batem um no outro, dá para
+   arrastar e arremessar. Fotos só aparecem junto do mouse enquanto ele
+   está sobre a palavra e somem quando sai. Em toque, os recortes entram
+   sozinhos. Com movimento reduzido, nada se move sozinho. */
 (() => {
 	const words = [...document.querySelectorAll('[data-float]')];
-	if (!words.length) return;
+	const stage = document.querySelector('.page-home .cx');
+	if (!words.length || !stage) return;
 	const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 	const touch = !matchMedia('(hover: hover) and (pointer: fine)').matches;
 	const base = (document.querySelector('link[href*="site.css"]').getAttribute('href').split('assets/')[0]) + 'assets/img/float/';
-	const OBJ = {
-		'creative-direction': { src: 'creative-direction.webp', w: 220, card: true, alt: 'Oito team at a fair stand' },
-		identity: { src: 'identity.webp', w: 190, card: true, alt: 'Origem Vital symbol on terracotta' },
-		packaging: { src: 'packaging.webp', w: 270, alt: 'Jelly Vibe Show Lemon Head rosin jar' },
-		labels: { src: 'labels.webp', w: 290, alt: 'Hash not Rosin sticker lettering' },
-		'art-direction': { src: 'art-direction.webp', w: 200, card: true, alt: 'Portrait with the Origem Vital symbol' },
-		illustration: { src: 'illustration.webp', w: 210, card: true, alt: 'Hand-painted mural' },
-		motion: { src: 'motion-poster.webp', w: 210, card: true, video: base.replace('img/float/', 'video/jelly-vibe-show/gmo.mp4'), alt: 'Spinning GMO jar' },
+	const CUT = {
+		packaging: { src: 'packaging.webp', w: 270 },
+		labels: { src: 'labels.webp', w: 290 },
+	};
+	const PHOTO = {
+		'creative-direction': { src: 'creative-direction.webp' },
+		identity: { src: 'identity.webp' },
+		'art-direction': { src: 'art-direction.webp' },
+		illustration: { src: 'illustration.webp' },
+		motion: { src: 'motion-poster.webp', video: base.replace('img/float/', 'video/jelly-vibe-show/gmo.mp4') },
 	};
 	const layer = document.createElement('div');
 	layer.className = 'floaters';
 	layer.setAttribute('aria-hidden', 'true');
-	document.body.append(layer);
-
-	const bodies = new Map();   // key -> corpo
-	const CRUISE = 70;          // px/s de deriva
+	stage.append(layer);
+	const box = () => layer.getBoundingClientRect();
 	const scale = () => (innerWidth <= 760 ? 0.62 : Math.min(1.25, Math.max(0.7, innerWidth / 1440)));
 
-	const make = (key, from) => {
-		const o = OBJ[key];
-		if (!o) return null;
-		const el = document.createElement('div');
-		el.className = 'floater is-new ' + (o.card ? 'floater--card' : 'floater--cut');
-		el.style.setProperty('--w', Math.round(o.w * scale()) + 'px');
-		const inner = document.createElement('div');
-		inner.className = 'floater__in';
-		if (o.video && !touch) {
-			const v = document.createElement('video');
-			Object.assign(v, { muted: true, loop: true, playsInline: true, autoplay: true, poster: base + o.src, preload: 'auto' });
-			v.src = o.video;
-			inner.append(v);
-		} else {
-			const img = new Image();
-			img.src = base + o.src; img.alt = ''; img.decoding = 'async'; img.draggable = false;
-			inner.append(img);
-		}
-		el.append(inner);
-		layer.append(el);
-		const w = o.w * scale();
-		const h = w * 1.1;   // ajustado quando a imagem carrega
-		const b = { key, el, w, h, r: w * 0.46, x: from.x - w / 2, y: from.y - h / 2, vx: 0, vy: 0, rot: (Math.random() - 0.5) * 10, vr: (Math.random() - 0.5) * 8, drag: null };
-		const ang = -Math.PI / 2 + (Math.random() - 0.5) * 2.2;   // sai para cima, com desvio
-		const sp = reduce ? 0 : 160 + Math.random() * 120;
-		b.vx = Math.cos(ang) * sp; b.vy = Math.sin(ang) * sp;
-		const size = () => { b.w = el.offsetWidth; b.h = el.offsetHeight || b.h; b.r = Math.max(b.w, b.h) * 0.42; };
-		el.querySelector('img,video').addEventListener(o.video && !touch ? 'loadeddata' : 'load', size, { once: true });
-		requestAnimationFrame(() => requestAnimationFrame(() => el.classList.remove('is-new')));
-		grab(b);
-		bodies.set(key, b);
-		place(b);
-		return b;
-	};
+	/* Fotos: aparecem junto do cursor e somem ao sair da palavra ---------- */
+	let peek = null, peekKey = null, px = 0, py = 0, tx = 0, ty = 0, peekRaf = 0;
+	if (!touch) {
+		peek = document.createElement('div');
+		peek.className = 'peek';
+		peek.setAttribute('aria-hidden', 'true');
+		document.body.append(peek);
+		const follow = () => {
+			px += (tx - px) * (reduce ? 1 : 0.18); py += (ty - py) * (reduce ? 1 : 0.18);
+			peek.style.transform = `translate3d(${px.toFixed(1)}px, ${py.toFixed(1)}px, 0)`;
+			peekRaf = peek.classList.contains('is-on') || Math.abs(tx - px) > 0.5 ? requestAnimationFrame(follow) : 0;
+		};
+		const show = (key, e) => {
+			const o = PHOTO[key];
+			if (peekKey !== key) {
+				peek.textContent = '';
+				let m;
+				if (o.video) { m = document.createElement('video'); Object.assign(m, { muted: true, loop: true, playsInline: true, autoplay: true, poster: base + o.src }); m.src = o.video; }
+				else { m = new Image(); m.src = base + o.src; m.alt = ''; }
+				peek.append(m);
+				peekKey = key;
+			}
+			tx = e.clientX + 24; ty = e.clientY - 40;
+			if (!peek.classList.contains('is-on')) { px = tx; py = ty; }
+			peek.classList.add('is-on');
+			if (!peekRaf) peekRaf = requestAnimationFrame(follow);
+		};
+		const hide = () => { peek.classList.remove('is-on'); const v = peek.querySelector('video'); if (v) v.pause(); };
+		words.filter((w) => PHOTO[w.dataset.float]).forEach((w) => {
+			w.addEventListener('pointerenter', (e) => { show(w.dataset.float, e); const v = peek.querySelector('video'); if (v) v.play().catch(() => {}); });
+			w.addEventListener('pointermove', (e) => { tx = e.clientX + 24; ty = e.clientY - 40; });
+			w.addEventListener('pointerleave', hide);
+		});
+		addEventListener('scroll', hide, { passive: true });
+	}
 
+	/* Recortes: flutuam dentro da abertura -------------------------------- */
+	const bodies = new Map();
+	const CRUISE = 70;   // px/s de deriva
 	const place = (b) => { b.el.style.transform = `translate3d(${b.x.toFixed(1)}px, ${b.y.toFixed(1)}px, 0) rotate(${b.rot.toFixed(2)}deg)`; };
 
-	/* arrastar e arremessar */
 	const grab = (b) => {
+		const at = (e) => { const L = box(); return [e.clientX - L.left, e.clientY - L.top]; };
 		b.el.addEventListener('pointerdown', (e) => {
 			e.preventDefault();
 			b.el.setPointerCapture(e.pointerId);
 			b.el.classList.add('is-drag');
-			b.drag = { id: e.pointerId, dx: e.clientX - b.x, dy: e.clientY - b.y, hist: [[e.clientX, e.clientY, performance.now()]] };
+			const [x, y] = at(e);
+			b.drag = { id: e.pointerId, dx: x - b.x, dy: y - b.y, hist: [[x, y, performance.now()]] };
 			b.vx = b.vy = 0;
 		});
 		b.el.addEventListener('pointermove', (e) => {
 			if (!b.drag || e.pointerId !== b.drag.id) return;
-			b.x = e.clientX - b.drag.dx; b.y = e.clientY - b.drag.dy;
-			const hst = b.drag.hist; hst.push([e.clientX, e.clientY, performance.now()]); if (hst.length > 6) hst.shift();
+			const [x, y] = at(e);
+			b.x = Math.max(0, Math.min(layer.clientWidth - b.w, x - b.drag.dx));
+			b.y = Math.max(0, Math.min(layer.clientHeight - b.h, y - b.drag.dy));
+			const hst = b.drag.hist; hst.push([x, y, performance.now()]); if (hst.length > 6) hst.shift();
 			place(b);
 		});
 		const drop = (e) => {
@@ -433,20 +442,45 @@
 		b.el.addEventListener('pointercancel', drop);
 	};
 
-	/* física: deriva constante, quique nas bordas, colisão entre círculos */
+	const make = (key, from) => {
+		const o = CUT[key];
+		const el = document.createElement('div');
+		el.className = 'floater is-new';
+		el.style.setProperty('--w', Math.round(o.w * scale()) + 'px');
+		const inner = document.createElement('div');
+		inner.className = 'floater__in';
+		const img = new Image();
+		img.src = base + o.src; img.alt = ''; img.decoding = 'async'; img.draggable = false;
+		inner.append(img);
+		el.append(inner);
+		layer.append(el);
+		const w = o.w * scale(), h = w * 0.8;
+		const b = { key, el, w, h, r: w * 0.42, x: from.x - w / 2, y: from.y - h / 2, vx: 0, vy: 0, rot: (Math.random() - 0.5) * 10, vr: (Math.random() - 0.5) * 8, drag: null };
+		const ang = -Math.PI / 2 + (Math.random() - 0.5) * 2.2;
+		const sp = reduce ? 0 : 160 + Math.random() * 120;
+		b.vx = Math.cos(ang) * sp; b.vy = Math.sin(ang) * sp;
+		const size = () => { b.w = el.offsetWidth; b.h = el.offsetHeight || b.h; b.r = Math.max(b.w, b.h) * 0.42; };
+		img.complete ? size() : img.addEventListener('load', size, { once: true });
+		requestAnimationFrame(() => requestAnimationFrame(() => el.classList.remove('is-new')));
+		grab(b);
+		bodies.set(key, b);
+		place(b);
+	};
+
 	let last = 0, running = false;
 	const step = (t) => {
 		const dt = Math.min(0.033, (t - last) / 1000 || 0.016); last = t;
-		const W = innerWidth, H = innerHeight;
+		const W = layer.clientWidth, H = layer.clientHeight;
 		const list = [...bodies.values()];
 		for (const b of list) {
-			if (b.drag || reduce) continue;
-			// arremesso perde força até a velocidade de cruzeiro; parado ganha um empurrão
-			const s = Math.hypot(b.vx, b.vy);
-			if (s > CRUISE) { const k = Math.max(CRUISE / s, 1 - 1.6 * dt); b.vx *= k; b.vy *= k; }
-			else if (s < CRUISE * 0.6) { const a = s ? Math.atan2(b.vy, b.vx) : Math.random() * 6.28; b.vx = Math.cos(a) * CRUISE * 0.6; b.vy = Math.sin(a) * CRUISE * 0.6; }
-			b.x += b.vx * dt; b.y += b.vy * dt;
-			b.rot += b.vr * dt;
+			if (b.drag) continue;
+			if (!reduce) {
+				const s = Math.hypot(b.vx, b.vy);
+				if (s > CRUISE) { const k = Math.max(CRUISE / s, 1 - 1.6 * dt); b.vx *= k; b.vy *= k; }
+				else if (s < CRUISE * 0.6) { const a = s ? Math.atan2(b.vy, b.vx) : Math.random() * 6.28; b.vx = Math.cos(a) * CRUISE * 0.6; b.vy = Math.sin(a) * CRUISE * 0.6; }
+				b.x += b.vx * dt; b.y += b.vy * dt;
+				b.rot += b.vr * dt;
+			}
 			if (b.x < 0) { b.x = 0; b.vx = Math.abs(b.vx); b.vr = -b.vr; }
 			if (b.x + b.w > W) { b.x = W - b.w; b.vx = -Math.abs(b.vx); b.vr = -b.vr; }
 			if (b.y < 0) { b.y = 0; b.vy = Math.abs(b.vy); }
@@ -454,8 +488,8 @@
 		}
 		for (let i = 0; i < list.length; i++) for (let j = i + 1; j < list.length; j++) {
 			const a = list[i], c = list[j];
-			const ax = a.x + a.w / 2, ay = a.y + a.h / 2, cx = c.x + c.w / 2, cy = c.y + c.h / 2;
-			const dx = cx - ax, dy = cy - ay, d = Math.hypot(dx, dy) || 1, min = a.r + c.r;
+			const dx = (c.x + c.w / 2) - (a.x + a.w / 2), dy = (c.y + c.h / 2) - (a.y + a.h / 2);
+			const d = Math.hypot(dx, dy) || 1, min = a.r + c.r;
 			if (d >= min) continue;
 			const nx = dx / d, ny = dy / d, push = (min - d) / 2;
 			if (!a.drag) { a.x -= nx * push; a.y -= ny * push; }
@@ -474,10 +508,11 @@
 
 	const spawn = (word) => {
 		const key = word.dataset.float;
-		const r = word.getBoundingClientRect();
-		const from = { x: r.left + r.width / 2, y: r.top + r.height / 2 };
+		if (!CUT[key]) return;
+		const r = word.getBoundingClientRect(), L = box();
+		const from = { x: r.left + r.width / 2 - L.left, y: r.top + r.height / 2 - L.top };
 		const b = bodies.get(key);
-		if (b) {   // já solto: só ganha um impulso para lembrar de onde veio
+		if (b) {
 			if (!reduce && !b.drag) { const a = Math.atan2(b.y + b.h / 2 - from.y, b.x + b.w / 2 - from.x); b.vx += Math.cos(a) * 220; b.vy += Math.sin(a) * 220; }
 			return;
 		}
@@ -485,18 +520,14 @@
 		run();
 	};
 
+	const cutWords = words.filter((w) => CUT[w.dataset.float]);
 	if (touch) {
-		// sem hover: os objetos entram sozinhos, um de cada vez, a partir das palavras
-		const go = () => words.slice(0, 4).forEach((w, i) => setTimeout(() => spawn(w), 900 + i * 450));
+		const go = () => cutWords.forEach((w, i) => setTimeout(() => spawn(w), 900 + i * 450));
 		document.readyState === 'complete' ? go() : addEventListener('load', go, { once: true });
 	} else {
-		words.forEach((w) => {
+		cutWords.forEach((w) => {
 			w.addEventListener('pointerenter', () => spawn(w));
 			w.addEventListener('focus', () => spawn(w));
 		});
 	}
-	addEventListener('resize', () => {
-		for (const b of bodies.values()) { b.x = Math.min(b.x, innerWidth - b.w); b.y = Math.min(b.y, innerHeight - b.h); place(b); }
-	});
-	document.addEventListener('visibilitychange', () => { last = performance.now(); });
 })();

@@ -761,8 +761,8 @@ html { -webkit-tap-highlight-color: transparent; -webkit-text-size-adjust: 100%;
 	.page-home .hang > .svc__tail { grid-column: 1 / -1; margin-top: 0; }
 }
 
-/* Objetos que flutuam: recortes e fotos soltos pela página ---------------- */
-.floaters { position: fixed; inset: 0; z-index: 90; pointer-events: none; overflow: hidden; }
+/* Recortes que flutuam: presos à abertura, até o nome --------------------- */
+.page-home .cx > .floaters { position: absolute; inset: 0; z-index: 3; pointer-events: none; overflow: hidden; }
 .floater {
 	position: absolute; left: 0; top: 0;
 	width: var(--w);
@@ -774,13 +774,25 @@ html { -webkit-tap-highlight-color: transparent; -webkit-text-size-adjust: 100%;
 	cursor: grab;
 }
 .floater.is-drag { cursor: grabbing; z-index: 2; }
-.floater__in {
-	transform-origin: 50% 50%;
-	transition: scale .7s var(--ease), opacity .45s ease-out, filter .6s var(--ease);
-}
+.floater__in { transition: scale .7s var(--ease), opacity .45s ease-out, filter .6s var(--ease); }
 .floater.is-new .floater__in { scale: .55; opacity: 0; filter: blur(10px); }
 .floater.is-drag .floater__in { scale: 1.04; transition-duration: .25s; }
-.floater img, .floater video { display: block; width: 100%; height: auto; pointer-events: none; -webkit-user-drag: none; }
-.floater--cut img { filter: drop-shadow(0 18px 24px rgba(17, 17, 17, .2)); }
-.floater--card img, .floater--card video { box-shadow: 0 22px 44px -20px rgba(17, 17, 17, .45), 0 2px 6px rgba(17, 17, 17, .08); }
-@media (max-width: 760px) { .floater { width: calc(var(--w) * .62); } }
+.floater img { display: block; width: 100%; height: auto; pointer-events: none; -webkit-user-drag: none; filter: drop-shadow(0 18px 24px rgba(17, 17, 17, .2)); }
+
+/* Fotos: aparecem junto do cursor enquanto ele está sobre a palavra ------- */
+.peek {
+	position: fixed; left: 0; top: 0;
+	z-index: 95;
+	width: clamp(180px, 15vw, 260px);
+	pointer-events: none;
+	will-change: transform;
+}
+.peek > * {
+	display: block; width: 100%; height: auto;
+	box-shadow: 0 22px 44px -20px rgba(17, 17, 17, .45), 0 2px 6px rgba(17, 17, 17, .08);
+	opacity: 0; scale: .86; rotate: -3deg;
+	transform-origin: 0 100%;
+	transition: opacity .22s ease-out, scale .45s var(--ease), rotate .45s var(--ease);
+}
+.peek.is-on > * { opacity: 1; scale: 1; rotate: 0deg; }
+@media (prefers-reduced-motion: reduce) { .peek > * { transition: opacity .15s; scale: 1; rotate: 0deg; } }
