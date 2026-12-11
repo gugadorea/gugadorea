@@ -352,8 +352,8 @@
 	const touch = !matchMedia('(hover: hover) and (pointer: fine)').matches;
 	const base = (document.querySelector('link[href*="site.css"]').getAttribute('href').split('assets/')[0]) + 'assets/img/float/';
 	const CUT = {
-		packaging: { src: 'packaging.webp', w: 270 },
-		labels: { src: 'labels.webp', w: 290 },
+		packaging: { src: 'packaging.webp', w: 170 },
+		labels: { src: 'labels.webp', w: 180 },
 	};
 	const PHOTO = {
 		'creative-direction': { src: 'creative-direction.webp' },
@@ -370,17 +370,12 @@
 	const scale = () => (innerWidth <= 760 ? 0.62 : Math.min(1.25, Math.max(0.7, innerWidth / 1440)));
 
 	/* Fotos: aparecem junto do cursor e somem ao sair da palavra ---------- */
-	let peek = null, peekKey = null, px = 0, py = 0, tx = 0, ty = 0, peekRaf = 0;
+	let peek = null, peekKey = null;
 	if (!touch) {
 		peek = document.createElement('div');
 		peek.className = 'peek';
 		peek.setAttribute('aria-hidden', 'true');
 		document.body.append(peek);
-		const follow = () => {
-			px += (tx - px) * (reduce ? 1 : 0.18); py += (ty - py) * (reduce ? 1 : 0.18);
-			peek.style.transform = `translate3d(${px.toFixed(1)}px, ${py.toFixed(1)}px, 0)`;
-			peekRaf = peek.classList.contains('is-on') || Math.abs(tx - px) > 0.5 ? requestAnimationFrame(follow) : 0;
-		};
 		const show = (key, e) => {
 			const o = PHOTO[key];
 			if (peekKey !== key) {
@@ -391,15 +386,16 @@
 				peek.append(m);
 				peekKey = key;
 			}
-			tx = e.clientX + 24; ty = e.clientY - 40;
-			if (!peek.classList.contains('is-on')) { px = tx; py = ty; }
+			// parada onde o mouse entrou, logo acima e à direita do cursor, sem sair da tela
+			const w = peek.offsetWidth || 150, h = w * 1.2;
+			const x = Math.min(innerWidth - w - 12, e.clientX + 16), y = Math.max(12, e.clientY - h - 16);
+			peek.style.transform = `translate3d(${x}px, ${y}px, 0)`;
 			peek.classList.add('is-on');
-			if (!peekRaf) peekRaf = requestAnimationFrame(follow);
+			const v = peek.querySelector('video'); if (v) v.play().catch(() => {});
 		};
 		const hide = () => { peek.classList.remove('is-on'); const v = peek.querySelector('video'); if (v) v.pause(); };
 		words.filter((w) => PHOTO[w.dataset.float]).forEach((w) => {
-			w.addEventListener('pointerenter', (e) => { show(w.dataset.float, e); const v = peek.querySelector('video'); if (v) v.play().catch(() => {}); });
-			w.addEventListener('pointermove', (e) => { tx = e.clientX + 24; ty = e.clientY - 40; });
+			w.addEventListener('pointerenter', (e) => show(w.dataset.float, e));
 			w.addEventListener('pointerleave', hide);
 		});
 		addEventListener('scroll', hide, { passive: true });

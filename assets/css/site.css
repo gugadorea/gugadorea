@@ -205,7 +205,7 @@ html { scrollbar-width: thin; scrollbar-color: color-mix(in srgb, var(--tinta) 3
 .page-home .cx__meta .lab { font: 500 max(13px, calc(17 * var(--s)))/1.3 var(--f-sans); letter-spacing: -.005em; }
 
 /* seta que chama para rolar: desce, some, volta de cima */
-.nudge { display: inline-block; animation: nudge 2.4s var(--ease-io) infinite; }
+.nudge { display: inline-block; width: 1.05em; height: 1.5em; margin: -.2em .1em; vertical-align: -.42em; color: var(--turquesa); overflow: visible; animation: nudge 2.4s var(--ease-io) infinite; }
 @keyframes nudge {
 	0%, 18% { transform: translateY(0); opacity: 1; }
 	48% { transform: translateY(.32em); opacity: 0; }
@@ -732,7 +732,7 @@ html { -webkit-tap-highlight-color: transparent; -webkit-text-size-adjust: 100%;
 /* Home: serviços em lista grande ------------------------------------------
    Grotesca e serifa itálica alternando, como numa página de revista. No
    hover o nome vira laranja vivo e solta um objeto que flutua pela página. */
-:root { --laranja-vivo: #ff4d00; }
+:root { --rosa-vivo: #ff2d9b; }
 .page-home .hang > .svc { grid-column: 1 / -1; }
 .svc {
 	font: 500 calc(124 * var(--s))/.98 var(--f-sans);
@@ -751,9 +751,9 @@ html { -webkit-tap-highlight-color: transparent; -webkit-text-size-adjust: 100%;
 	letter-spacing: -.025em;
 	padding-right: .04em;   /* a itálica não encosta na vírgula */
 }
-.svc__i:hover, .svc__i.is-hot { color: var(--laranja-vivo); }
-.svc__i:focus-visible { outline: 2px solid var(--laranja-vivo); outline-offset: .06em; color: var(--laranja-vivo); }
-.svc__i:active { color: color-mix(in oklab, var(--laranja-vivo) 82%, #000); }
+.svc__i:hover, .svc__i.is-hot { color: var(--rosa-vivo); }
+.svc__i:focus-visible { outline: 2px solid var(--rosa-vivo); outline-offset: .06em; color: var(--rosa-vivo); }
+.svc__i:active { color: color-mix(in oklab, var(--rosa-vivo) 82%, #000); }
 .page-home .hang > .svc__tail { grid-column: 2 / 4; margin-top: calc(-8 * var(--s)); color: var(--cinza); }
 
 @media (max-width: 760px) {
@@ -783,16 +783,16 @@ html { -webkit-tap-highlight-color: transparent; -webkit-text-size-adjust: 100%;
 .peek {
 	position: fixed; left: 0; top: 0;
 	z-index: 95;
-	width: clamp(180px, 15vw, 260px);
+	width: clamp(120px, 10vw, 170px);
 	pointer-events: none;
 	will-change: transform;
 }
 .peek > * {
 	display: block; width: 100%; height: auto;
 	box-shadow: 0 22px 44px -20px rgba(17, 17, 17, .45), 0 2px 6px rgba(17, 17, 17, .08);
-	opacity: 0; scale: .86; rotate: -3deg;
+	opacity: 0; scale: .94;
 	transform-origin: 0 100%;
-	transition: opacity .22s ease-out, scale .45s var(--ease), rotate .45s var(--ease);
+	transition: opacity .16s ease-out, scale .3s var(--ease);
 }
-.peek.is-on > * { opacity: 1; scale: 1; rotate: 0deg; }
+.peek.is-on > * { opacity: 1; scale: 1; }
 @media (prefers-reduced-motion: reduce) { .peek > * { transition: opacity .15s; scale: 1; rotate: 0deg; } }
