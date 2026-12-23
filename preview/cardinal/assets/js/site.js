@@ -1,111 +1,231 @@
-/* Cardinal Build Solutions · site.js (no dependencies) */
+/* Cardinal Build Solutions · site.js
+   Progressive enhancement only: every page reads and works without it. No dependencies.
+   Each feature is one function; a failure in one never takes the others down. */
 (() => {
   "use strict";
-  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-  const header = document.querySelector(".site-header");
 
-  /* ── Header: hairline once the page moves ── */
-  if (header) {
-    const onScroll = () => header.classList.toggle("is-scrolled", window.scrollY > 4);
-    window.addEventListener("scroll", onScroll, { passive: true });
-    onScroll();
+  const doc = document;
+  const html = doc.documentElement;
+  const $ = (selector, scope = doc) => scope.querySelector(selector);
+  const $$ = (selector, scope = doc) => [...scope.querySelectorAll(selector)];
+  const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
+  const scrollMode = () => (reducedMotion.matches ? "auto" : "smooth");
+  const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+
+  /* One scroll/resize loop for the page: each subscriber runs at most once per frame.
+     Subscribing runs the callback once right away and returns an unsubscribe function. */
+  const everyFrame = (() => {
+    const subscribers = new Set();
+    let queued = false;
+    const run = () => {
+      queued = false;
+      subscribers.forEach((fn) => fn());
+    };
+    const queue = () => {
+      if (!queued) {
+        queued = true;
+        requestAnimationFrame(run);
+      }
+    };
+    addEventListener("scroll", queue, { passive: true });
+    addEventListener("resize", queue, { passive: true });
+    return (fn) => {
+      subscribers.add(fn);
+      fn();
+      return () => subscribers.delete(fn);
+    };
+  })();
+
+  /* ── Header: a hairline appears once the page moves under it ── */
+  function header() {
+    const bar = $(".site-header");
+    if (bar) everyFrame(() => bar.classList.toggle("is-scrolled", scrollY > 4));
   }
 
-  /* ── Mobile menu ── */
-  const toggle = document.querySelector(".menu-toggle");
-  const sheet = document.getElementById("menu-sheet");
-  if (toggle && sheet) {
-    const setOpen = (open) => {
+  /* ── Mobile menu: a full sheet under the header. While it is open the page behind is inert,
+     so Tab stays in the menu and screen readers don't wander behind it. ── */
+  function menu() {
+    const toggle = $(".menu-toggle");
+    const sheet = $("#menu-sheet");
+    if (!toggle || !sheet) return;
+    const label = $(".menu-toggle__label", toggle);
+    const behind = $$("body > :not(.site-header)");
+    let open = false;
+
+    const set = (next, returnFocus = false) => {
+      if (next === open) return;
+      open = next;
       toggle.setAttribute("aria-expanded", String(open));
-      toggle.querySelector(".menu-toggle__label").textContent = open ? "Close" : "Menu";
+      if (label) label.textContent = open ? "Close" : "Menu";
       sheet.hidden = !open;
-      document.documentElement.style.overflow = open ? "hidden" : "";
-      if (open) sheet.querySelector("a")?.focus();
+      html.classList.toggle("is-menu-open", open);
+      behind.forEach((el) => { el.inert = open; });
+      if (open) $("a", sheet)?.focus({ preventScroll: true });
+      else if (returnFocus) toggle.focus();
     };
-    toggle.addEventListener("click", () => setOpen(toggle.getAttribute("aria-expanded") !== "true"));
-    document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape" && !sheet.hidden) { setOpen(false); toggle.focus(); }
+
+    toggle.addEventListener("click", () => set(!open));
+    doc.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && open) set(false, true);
     });
-    window.matchMedia("(min-width: 960px)").addEventListener("change", (e) => { if (e.matches) setOpen(false); });
+    matchMedia("(min-width: 960px)").addEventListener("change", (e) => {
+      if (e.matches) set(false);
+    });
   }
 
-  /* ── Quotes: one at a time, every 6 s; pauses on hover/focus, stops once the visitor takes over ── */
-  document.querySelectorAll("[data-quotes]").forEach((root) => {
-    const slides = [...root.querySelectorAll("[data-slide]")];
-    const dotsWrap = root.querySelector("[data-dots]");
-    const stage = root.querySelector(".quotes__stage");
-    if (slides.length < 2 || !dotsWrap) return;
-    let i = 0, timer = null, paused = false, manual = false;
-    const dots = slides.map((_, n) => {
-      const b = document.createElement("button");
-      b.type = "button";
-      b.className = "dot";
-      b.setAttribute("aria-label", `Quote ${n + 1} of ${slides.length}`);
-      b.addEventListener("click", () => { manual = true; stop(); show(n, true); });
-      dotsWrap.appendChild(b);
-      return b;
-    });
-    const show = (n, user) => {
-      slides[i].hidden = true;
-      slides[i].classList.remove("is-active", "is-entering");
-      dots[i].removeAttribute("aria-current");
-      i = (n + slides.length) % slides.length;
-      const s = slides[i];
-      s.hidden = false;
-      s.classList.add("is-active");
-      dots[i].setAttribute("aria-current", "true");
-      void s.offsetWidth; s.classList.add("is-entering");
-      stage.setAttribute("aria-live", user ? "polite" : "off");
-    };
-    const stop = () => { clearInterval(timer); timer = null; };
-    const start = () => {
-      stop();
-      if (!paused && !manual && !reduceMotion.matches) timer = setInterval(() => show(i + 1, false), 6000);
-    };
-    root.addEventListener("pointerenter", () => { paused = true; stop(); });
-    root.addEventListener("pointerleave", () => { paused = false; start(); });
-    root.addEventListener("focusin", () => { paused = true; stop(); });
-    root.addEventListener("focusout", (e) => { if (!root.contains(e.relatedTarget)) { paused = false; start(); } });
-    document.addEventListener("visibilitychange", () => (document.hidden ? stop() : start()));
-    let x0 = null;
-    stage.addEventListener("touchstart", (e) => { x0 = e.touches[0].clientX; }, { passive: true });
-    stage.addEventListener("touchend", (e) => {
-      if (x0 === null) return;
-      const dx = e.changedTouches[0].clientX - x0;
-      if (Math.abs(dx) > 40) { manual = true; stop(); show(i + (dx < 0 ? 1 : -1), true); }
-      x0 = null;
-    });
-    show(0, false);
-    start();
-  });
+  /* ── Quotes: one at a time, cross-fading in place. They turn on their own every 6 s, and the
+     current dot fills meanwhile; that fill is the clock. Turning pauses while the strip is off
+     screen, pointed at or tabbed into. A click, swipe or arrow key hands control to the visitor
+     for good. Under Reduce Motion they never turn on their own. ── */
+  function quotes() {
+    $$("[data-quotes]").forEach((strip) => {
+      const stage = $(".quotes__stage", strip);
+      const slides = $$("[data-slide]", strip);
+      const dotsWrap = $("[data-dots]", strip);
+      if (!stage || !dotsWrap || slides.length < 2) return;
 
-  /* ── Recent work rail: arrows scroll one tile ── */
-  document.querySelectorAll("[data-rail]").forEach((root) => {
-    const track = root.querySelector("[data-track]");
-    const prev = root.querySelector("[data-prev]");
-    const next = root.querySelector("[data-next]");
-    if (!track || !prev || !next) return;
-    const step = () => {
-      const item = track.querySelector(".rail__item");
-      const gap = parseFloat(getComputedStyle(track).columnGap) || 0;
-      return item ? item.getBoundingClientRect().width + gap : track.clientWidth;
-    };
-    const update = () => {
-      const max = track.scrollWidth - track.clientWidth - 2;
-      prev.disabled = track.scrollLeft <= 2;
-      next.disabled = track.scrollLeft >= max;
-    };
-    const go = (dir) => track.scrollBy({ left: dir * step(), behavior: reduceMotion.matches ? "auto" : "smooth" });
-    prev.addEventListener("click", () => go(-1));
-    next.addEventListener("click", () => go(1));
-    track.addEventListener("scroll", () => requestAnimationFrame(update), { passive: true });
-    window.addEventListener("resize", update);
-    update();
-  });
+      let current = 0;
+      let hovered = false;
+      let focused = false;
+      let onScreen = !("IntersectionObserver" in window);
+      let visitorTookOver = false;
 
-  /* ── Scroll reveal: content rises in once as it nears the viewport (fade only under Reduce Motion).
-     Anything already passed (anchor jump, find-in-page, fast fling) is shown at once; printing shows all. ── */
-  {
+      const show = (n, announce) => {
+        current = (n + slides.length) % slides.length;
+        slides.forEach((slide, k) => {
+          slide.hidden = false; // without JS only the first is shown; here all stack in one cell
+          slide.classList.toggle("is-active", k === current);
+        });
+        dots.forEach((dot, k) => {
+          if (k === current) dot.setAttribute("aria-current", "true");
+          else dot.removeAttribute("aria-current");
+        });
+        stage.setAttribute("aria-live", announce ? "polite" : "off");
+      };
+
+      const sync = () => {
+        strip.classList.toggle("is-autoplay", !visitorTookOver && !reducedMotion.matches);
+        strip.classList.toggle("is-paused", hovered || focused || !onScreen || doc.hidden);
+      };
+
+      const takeOver = (n) => {
+        visitorTookOver = true;
+        show(n, true);
+        sync();
+      };
+
+      const dots = slides.map((_, n) => {
+        const dot = doc.createElement("button");
+        dot.type = "button";
+        dot.className = "dot";
+        dot.setAttribute("aria-label", `Quote ${n + 1} of ${slides.length}`);
+        dot.addEventListener("click", () => takeOver(n));
+        dotsWrap.append(dot);
+        return dot;
+      });
+
+      dotsWrap.addEventListener("animationend", (e) => {
+        if (e.animationName === "dot-fill" && strip.classList.contains("is-autoplay")) show(current + 1, false);
+      });
+      dotsWrap.addEventListener("keydown", (e) => {
+        const step = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
+        if (!step) return;
+        e.preventDefault();
+        takeOver(current + step);
+        dots[current].focus();
+      });
+
+      strip.addEventListener("pointerenter", (e) => {
+        if (e.pointerType === "mouse") { hovered = true; sync(); }
+      });
+      strip.addEventListener("pointerleave", (e) => {
+        if (e.pointerType === "mouse") { hovered = false; sync(); }
+      });
+      strip.addEventListener("focusin", () => { focused = true; sync(); });
+      strip.addEventListener("focusout", (e) => {
+        if (!strip.contains(e.relatedTarget)) { focused = false; sync(); }
+      });
+      doc.addEventListener("visibilitychange", sync);
+      reducedMotion.addEventListener("change", sync);
+      if (!onScreen) {
+        new IntersectionObserver(([entry]) => {
+          onScreen = entry.isIntersecting;
+          sync();
+        }, { threshold: 0.6 }).observe(strip);
+      }
+
+      let startX = null;
+      stage.addEventListener("touchstart", (e) => { startX = e.touches[0].clientX; }, { passive: true });
+      stage.addEventListener("touchend", (e) => {
+        if (startX === null) return;
+        const dx = e.changedTouches[0].clientX - startX;
+        startX = null;
+        if (Math.abs(dx) > 40) takeOver(current + (dx < 0 ? 1 : -1));
+      }, { passive: true });
+
+      show(0, false);
+      sync();
+    });
+  }
+
+  /* ── Recent work rail: the arrows page through the tiles that fit and dim at either end;
+     a button that switches off while focused hands focus to its partner. ── */
+  function rails() {
+    $$("[data-rail]").forEach((section) => {
+      const track = $("[data-track]", section);
+      const prev = $("[data-prev]", section);
+      const next = $("[data-next]", section);
+      if (!track || !prev || !next) return;
+
+      const page = () => {
+        const tile = track.firstElementChild;
+        if (!tile) return track.clientWidth;
+        const style = getComputedStyle(track);
+        const gap = parseFloat(style.columnGap) || 0;
+        const step = tile.getBoundingClientRect().width + gap;
+        const room = track.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight) + gap;
+        return Math.max(1, Math.floor(room / step)) * step;
+      };
+
+      let queued = false;
+      const update = () => {
+        queued = false;
+        const atStart = track.scrollLeft <= 2;
+        const atEnd = track.scrollLeft >= track.scrollWidth - track.clientWidth - 2;
+        const focused = doc.activeElement; // read first: disabling a focused button drops its focus
+        prev.disabled = atStart;
+        next.disabled = atEnd;
+        if (focused === prev && atStart && !atEnd) next.focus({ preventScroll: true });
+        if (focused === next && atEnd && !atStart) prev.focus({ preventScroll: true });
+      };
+      const queue = () => {
+        if (!queued) {
+          queued = true;
+          requestAnimationFrame(update);
+        }
+      };
+
+      prev.addEventListener("click", () => track.scrollBy({ left: -page(), behavior: scrollMode() }));
+      next.addEventListener("click", () => track.scrollBy({ left: page(), behavior: scrollMode() }));
+      track.addEventListener("scroll", queue, { passive: true });
+      if ("ResizeObserver" in window) new ResizeObserver(queue).observe(track);
+      update();
+    });
+  }
+
+  /* ── Trade switcher: on a narrow screen the current trade is scrolled into view ── */
+  function tabs() {
+    const list = $(".tabs__list");
+    const current = list && $('[aria-current="page"]', list);
+    if (!current || list.scrollWidth <= list.clientWidth) return;
+    const offset = current.getBoundingClientRect().left - list.getBoundingClientRect().left;
+    list.scrollLeft += offset - (list.clientWidth - current.offsetWidth) / 2;
+  }
+
+  /* ── Scroll reveal: groups below the first screen rise in once as they near the viewport
+     (a fade only under Reduce Motion). Anything already passed (anchor jump, find-in-page,
+     a fast fling) shows at once, the first screen is never hidden, printing shows all. ── */
+  function reveal() {
     const groups = [
       ".quotes .container",
       ".recent__head", ".rail__item",
@@ -116,193 +236,304 @@
       ".footer-cta",
     ];
     const pending = new Set();
-    document.querySelectorAll(groups.join(",")).forEach((el) => {
-      if (el.getBoundingClientRect().top < window.innerHeight) return; // first screen: never hidden
-      const sibs = el.parentElement ? [...el.parentElement.children] : [];
-      el.style.setProperty("--d", `${Math.min(sibs.indexOf(el) % 3, 2) * 90}ms`);
+    $$(groups.join(",")).forEach((el) => {
+      if (el.getBoundingClientRect().top < innerHeight) return;
+      const index = el.parentElement ? [...el.parentElement.children].indexOf(el) : 0;
+      el.style.setProperty("--d", `${(index % 3) * 90}ms`);
       el.setAttribute("data-reveal", "");
       pending.add(el);
     });
-    let ticking = false;
-    const reveal = () => {
-      ticking = false;
-      const line = window.innerHeight * 0.92;
+    if (!pending.size) return;
+
+    addEventListener("beforeprint", () => pending.forEach((el) => el.classList.add("is-in")));
+    let unsubscribe = null;
+    const check = () => {
+      const line = innerHeight * 0.92;
       pending.forEach((el) => {
-        if (el.getBoundingClientRect().top < line) { el.classList.add("is-in"); pending.delete(el); }
+        if (el.getBoundingClientRect().top < line) {
+          el.classList.add("is-in");
+          pending.delete(el);
+        }
       });
-      if (!pending.size) window.removeEventListener("scroll", onScroll);
+      if (!pending.size && unsubscribe) unsubscribe();
     };
-    const onScroll = () => { if (!ticking) { ticking = true; requestAnimationFrame(reveal); } };
-    if (pending.size) {
-      window.addEventListener("scroll", onScroll, { passive: true });
-      window.addEventListener("resize", onScroll);
-      window.addEventListener("beforeprint", () => pending.forEach((el) => el.classList.add("is-in")));
-    }
+    unsubscribe = everyFrame(check);
+  }
+
+  /* ── Photos fade in as they arrive instead of popping onto the gray well ── */
+  function photoFade() {
+    $$(".work-tile__media img, .trade-card__media img, .photo-tile img").forEach((img) => {
+      if (img.complete) return;
+      img.classList.add("is-loading");
+      const done = () => img.classList.remove("is-loading");
+      img.addEventListener("load", done, { once: true });
+      img.addEventListener("error", done, { once: true });
+    });
   }
 
   /* ── Trade pages: every quote link carries the trade into the form ── */
-  const tradeKey = document.querySelector("[data-trade]")?.dataset.trade;
-  if (tradeKey) {
-    document.querySelectorAll('a[href="/preview/cardinal/contact.html"]').forEach((a) => {
-      a.href = `/preview/cardinal/contact.html?trade=${encodeURIComponent(tradeKey)}`;
+  function tradeLinks() {
+    const trade = $("[data-trade]")?.dataset.trade;
+    if (!trade) return;
+    $$('a[href="/preview/cardinal/contact.html"]').forEach((a) => {
+      a.href = `/preview/cardinal/contact.html?trade=${encodeURIComponent(trade)}`;
     });
   }
 
-  /* ── Mobile quote dock: shows once the first screen is behind, steps aside at the footer CTA ── */
-  const dock = document.querySelector("[data-dock]");
-  const footerCta = document.querySelector(".footer-cta");
-  if (dock) {
-    let pastTop = false, atFooter = false;
+  /* ── Mobile quote dock: shows once the first screen is behind, steps aside from the footer CTA down ── */
+  function dock() {
+    const button = $("[data-dock]");
+    if (!button) return;
+    const cta = $(".footer-cta");
+    let pastTop = false;
+    let atFooter = false;
     const sync = () => {
       const on = pastTop && !atFooter;
-      dock.classList.toggle("is-visible", on);
-      dock.inert = !on;
+      button.classList.toggle("is-visible", on);
+      button.inert = !on;
     };
-    window.addEventListener("scroll", () => { pastTop = window.scrollY > window.innerHeight * 0.6; sync(); }, { passive: true });
-    if (footerCta && "IntersectionObserver" in window) {
-      // hidden from the footer CTA down to the end of the page
-      new IntersectionObserver(([en]) => { atFooter = en.isIntersecting || en.boundingClientRect.top < 0; sync(); }).observe(footerCta);
+    everyFrame(() => {
+      pastTop = scrollY > innerHeight * 0.6;
+      sync();
+    });
+    if (cta && "IntersectionObserver" in window) {
+      new IntersectionObserver(([entry]) => {
+        atFooter = entry.isIntersecting || entry.boundingClientRect.top < 0;
+        sync();
+      }).observe(cta);
     }
-    sync();
   }
 
-  /* ── Lightbox for trade galleries ── */
-  const dialog = document.querySelector("[data-lightbox-dialog]");
-  const tiles = [...document.querySelectorAll("[data-lightbox]")];
-  if (dialog && tiles.length && typeof dialog.showModal === "function") {
-    const img = document.createElement("img");
-    img.decoding = "async";
-    dialog.querySelector("[data-lb-stage]").appendChild(img);
-    const countEl = dialog.querySelector("[data-lb-count]");
-    let i = 0, opener = null;
-    const show = (n) => {
-      i = (n + tiles.length) % tiles.length;
-      const t = tiles[i];
-      const thumb = t.querySelector("img");
-      img.classList.remove("is-swapping");
-      void img.offsetWidth;
-      img.src = t.getAttribute("href");
-      img.alt = thumb ? thumb.alt : "";
-      img.classList.add("is-swapping");
-      countEl.textContent = `${i + 1} of ${tiles.length}`;
-      const nxt = tiles[(i + 1) % tiles.length];
-      if (nxt) { const pre = new Image(); pre.src = nxt.getAttribute("href"); }
+  /* ── Lightbox for the trade galleries. Opens at once on the copy the grid already loaded,
+     sharpens in place when the full photo has decoded, preloads both neighbours, and closes back
+     onto the photo last viewed. Arrows, swipe, Escape, a tap outside or a swipe down. ── */
+  function lightbox() {
+    const dialog = $("[data-lightbox-dialog]");
+    const tiles = $$("[data-lightbox]");
+    if (!dialog || !tiles.length || typeof dialog.showModal !== "function") return;
+
+    const count = $("[data-lb-count]", dialog);
+    const closeButton = $("[data-lb-close]", dialog);
+    const photo = new Image();
+    photo.decoding = "async";
+    photo.className = "is-swapping";
+    $("[data-lb-stage]", dialog).append(photo);
+
+    let index = 0;
+    let request = 0; // bumps on every move, so a slow decode never lands on the wrong photo
+    let closing = 0;
+    const wrap = (n) => (n + tiles.length) % tiles.length;
+    const preload = (n) => { new Image().src = tiles[wrap(n)].getAttribute("href"); };
+    const decode = (src) => {
+      const img = new Image();
+      img.src = src;
+      return img.decode().then(() => true, () => false);
     };
-    tiles.forEach((t, n) => t.addEventListener("click", (e) => {
-      e.preventDefault();
-      opener = t;
-      show(n);
-      dialog.showModal();
-      dialog.querySelector("[data-lb-close]").focus();
-    }));
-    dialog.querySelector("[data-lb-prev]").addEventListener("click", () => show(i - 1));
-    dialog.querySelector("[data-lb-next]").addEventListener("click", () => show(i + 1));
-    dialog.querySelector("[data-lb-close]").addEventListener("click", () => dialog.close());
-    dialog.addEventListener("keydown", (e) => {
-      if (e.key === "ArrowLeft") { e.preventDefault(); show(i - 1); }
-      if (e.key === "ArrowRight") { e.preventDefault(); show(i + 1); }
-    });
-    dialog.addEventListener("click", (e) => { if (e.target === dialog || e.target.classList.contains("lightbox__stage")) dialog.close(); });
-    dialog.addEventListener("close", () => { img.removeAttribute("src"); opener?.focus(); });
-    let x0 = null;
-    dialog.addEventListener("touchstart", (e) => { x0 = e.touches[0].clientX; }, { passive: true });
-    dialog.addEventListener("touchend", (e) => {
-      if (x0 === null) return;
-      const dx = e.changedTouches[0].clientX - x0;
-      if (Math.abs(dx) > 48) show(i + (dx < 0 ? 1 : -1));
-      x0 = null;
-    });
-  }
 
-  /* ── Quote request form ──
-     The form service and receiving email are still open (Formspree, Web3Forms or GoDaddy PHP).
-     Set data-endpoint on the form when it is chosen; until then the form validates and shows
-     the success state locally without sending anything. */
-  document.querySelectorAll("[data-quote-form]").forEach((form) => {
-    const card = form.closest(".form-card");
-    const success = card.querySelector("[data-success]");
-    const status = form.querySelector("[data-status]");
-    const submit = form.querySelector('button[type="submit"]');
-    const emailRe = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+    const show = async (n, opening = false) => {
+      index = wrap(n);
+      const mine = ++request;
+      const tile = tiles[index];
+      const thumb = $("img", tile);
+      const full = tile.getAttribute("href");
+      count.textContent = `${index + 1} of ${tiles.length}`;
 
-    // arriving from a trade gallery: that trade is already picked
-    const preset = new URLSearchParams(location.search).get("trade");
-    const presetTrade = () => {
-      if (!preset) return;
-      const box = form.querySelector(`[data-trade-key="${CSS.escape(preset)}"]`);
-      if (box) box.checked = true;
-    };
-    presetTrade();
+      let fullReady = false;
+      const fullDecoded = decode(full).then((ok) => (fullReady = ok));
+      const put = (src) => {
+        photo.src = src;
+        photo.alt = thumb?.alt ?? "";
+        photo.classList.remove("is-swapping");
+      };
 
-    const check = (el) => {
-      const err = document.getElementById(el.getAttribute("aria-describedby") || "");
-      let ok = el.value.trim() !== "";
-      if (ok && el.type === "email") ok = emailRe.test(el.value.trim());
-      el.setAttribute("aria-invalid", String(!ok));
-      if (err) err.hidden = ok;
-      return ok;
-    };
-    const required = [...form.querySelectorAll("[required]")];
-    required.forEach((el) => {
-      el.addEventListener("blur", () => { if (el.value.trim() !== "" || el.getAttribute("aria-invalid")) check(el); });
-      el.addEventListener("input", () => { if (el.getAttribute("aria-invalid") === "true") check(el); });
-    });
+      photo.classList.add("is-swapping");
+      if (!opening) await wait(160); // the current photo fades out first
+      if (mine !== request) return;
 
-    // attachments
-    const dz = form.querySelector("[data-dropzone]");
-    const fileInput = dz?.querySelector('input[type="file"]');
-    const list = dz?.querySelector("[data-files]");
-    const renderFiles = () => {
-      const files = [...(fileInput.files || [])];
-      list.innerHTML = "";
-      files.forEach((f) => {
-        const li = document.createElement("li");
-        li.textContent = `${f.name} · ${(f.size / 1048576).toFixed(1)} MB`;
-        list.appendChild(li);
-      });
-      list.hidden = files.length === 0;
-    };
-    if (dz && fileInput) {
-      fileInput.addEventListener("change", renderFiles);
-      ["dragenter", "dragover"].forEach((t) => dz.addEventListener(t, () => dz.classList.add("is-over")));
-      ["dragleave", "drop"].forEach((t) => dz.addEventListener(t, () => dz.classList.remove("is-over")));
-    }
-
-    form.addEventListener("submit", async (e) => {
-      e.preventDefault();
-      status.textContent = "";
-      const bad = required.filter((el) => !check(el));
-      if (bad.length) { bad[0].focus(); return; }
-      const endpoint = form.dataset.endpoint;
-      submit.setAttribute("aria-busy", "true");
-      submit.disabled = true;
-      try {
-        if (endpoint) {
-          const res = await fetch(endpoint, { method: "POST", body: new FormData(form), headers: { Accept: "application/json" } });
-          if (!res.ok) throw new Error(String(res.status));
-        } else {
-          await new Promise((r) => setTimeout(r, 500));
-        }
-        form.hidden = true;
-        success.hidden = false;
-        success.focus({ preventScroll: true });
-        success.scrollIntoView({ block: "center", behavior: reduceMotion.matches ? "auto" : "smooth" });
-      } catch {
-        status.textContent = "The request did not go through. Check your connection and send it again.";
-      } finally {
-        submit.removeAttribute("aria-busy");
-        submit.disabled = false;
+      const small = thumb?.complete && thumb.naturalWidth ? thumb.currentSrc : "";
+      if (fullReady || !small) {
+        await fullDecoded;
+        if (mine === request) put(full);
+      } else {
+        put(small);
+        fullDecoded.then((ok) => { if (ok && mine === request) photo.src = full; });
       }
+      preload(index + 1);
+      preload(index - 1);
+    };
+
+    const close = () => {
+      if (!dialog.open || closing) return;
+      dialog.classList.add("is-closing");
+      closing = setTimeout(() => dialog.close(), 220);
+    };
+
+    tiles.forEach((tile, n) => tile.addEventListener("click", (e) => {
+      if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return; // let "open in new tab" work
+      e.preventDefault();
+      show(n, true);
+      dialog.showModal();
+      closeButton.focus();
+    }));
+    $("[data-lb-prev]", dialog).addEventListener("click", () => show(index - 1));
+    $("[data-lb-next]", dialog).addEventListener("click", () => show(index + 1));
+    closeButton.addEventListener("click", close);
+    dialog.addEventListener("cancel", (e) => { e.preventDefault(); close(); }); // Escape
+    dialog.addEventListener("click", (e) => {
+      if (e.target === dialog || e.target.matches(".lightbox__stage")) close();
+    });
+    dialog.addEventListener("keydown", (e) => {
+      const step = { ArrowLeft: -1, ArrowRight: 1 }[e.key];
+      if (!step) return;
+      e.preventDefault();
+      show(index + step);
+    });
+    dialog.addEventListener("close", () => {
+      clearTimeout(closing);
+      closing = 0;
+      request++;
+      dialog.classList.remove("is-closing");
+      photo.removeAttribute("src");
+      photo.classList.add("is-swapping");
+      // back onto the photo last viewed (scrolled into view if needed), once the browser has
+      // finished its own focus restore
+      setTimeout(() => tiles[index].focus(), 0);
     });
 
-    card.querySelector("[data-reset]")?.addEventListener("click", () => {
-      form.reset();
+    let touch = null;
+    dialog.addEventListener("touchstart", (e) => {
+      touch = e.touches.length === 1 ? { x: e.touches[0].clientX, y: e.touches[0].clientY } : null; // pinch: ignore
+    }, { passive: true });
+    dialog.addEventListener("touchend", (e) => {
+      if (!touch) return;
+      const dx = e.changedTouches[0].clientX - touch.x;
+      const dy = e.changedTouches[0].clientY - touch.y;
+      touch = null;
+      if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy)) show(index + (dx < 0 ? 1 : -1));
+      else if (dy > 80 && dy > Math.abs(dx)) close();
+    }, { passive: true });
+  }
+
+  /* ── Quote request form. The form service and receiving email are still open (Formspree,
+     Web3Forms or GoDaddy PHP): set data-endpoint on the form once chosen. Until then it validates
+     and shows the success state locally without sending anything. ── */
+  function quoteForms() {
+    $$("[data-quote-form]").forEach((form) => {
+      const card = form.closest(".form-card");
+      const success = card && $("[data-success]", card);
+      const status = $("[data-status]", form);
+      const submit = $('button[type="submit"]', form);
+      if (!success || !status || !submit) return;
+      const submitLabel = submit.textContent;
+      const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+      const required = $$("[required]", form);
+
+      // arriving from a trade gallery: that trade is already picked
+      const preset = new URLSearchParams(location.search).get("trade");
+      const presetTrade = () => {
+        const box = preset && $(`[data-trade-key="${CSS.escape(preset)}"]`, form);
+        if (box) box.checked = true;
+      };
       presetTrade();
-      if (list) { list.innerHTML = ""; list.hidden = true; }
-      required.forEach((el) => el.removeAttribute("aria-invalid"));
-      success.hidden = true;
-      form.hidden = false;
-      form.querySelector("input")?.focus();
+
+      const check = (field) => {
+        const error = doc.getElementById(field.getAttribute("aria-describedby") || "");
+        const value = field.value.trim();
+        const ok = value !== "" && (field.type !== "email" || emailPattern.test(value));
+        field.setAttribute("aria-invalid", String(!ok));
+        if (error) error.hidden = ok;
+        return ok;
+      };
+      required.forEach((field) => {
+        // judged when the visitor leaves it, then live once it has been flagged
+        field.addEventListener("blur", () => {
+          if (field.value.trim() || field.hasAttribute("aria-invalid")) check(field);
+        });
+        field.addEventListener("input", () => {
+          if (field.getAttribute("aria-invalid") === "true") check(field);
+        });
+      });
+
+      // attachments
+      const dropzone = $("[data-dropzone]", form);
+      const fileInput = dropzone && $('input[type="file"]', dropzone);
+      const fileList = dropzone && $("[data-files]", dropzone);
+      if (fileInput && fileList) {
+        fileInput.addEventListener("change", () => {
+          const files = [...(fileInput.files || [])];
+          fileList.replaceChildren(...files.map((file) => {
+            const li = doc.createElement("li");
+            li.textContent = `${file.name} · ${(file.size / 1048576).toFixed(1)} MB`;
+            return li;
+          }));
+          fileList.hidden = !files.length;
+        });
+        ["dragenter", "dragover"].forEach((type) => dropzone.addEventListener(type, () => dropzone.classList.add("is-over")));
+        ["dragleave", "drop"].forEach((type) => dropzone.addEventListener(type, () => dropzone.classList.remove("is-over")));
+      }
+
+      // busy: the button keeps focus (aria-disabled, not disabled) and says what is happening
+      let sending = false;
+      const busy = (on) => {
+        sending = on;
+        submit.textContent = on ? "Sending…" : submitLabel;
+        for (const attr of ["aria-busy", "aria-disabled"]) {
+          if (on) submit.setAttribute(attr, "true");
+          else submit.removeAttribute(attr);
+        }
+      };
+
+      form.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        if (sending) return;
+        status.textContent = "";
+        const invalid = required.filter((field) => !check(field));
+        if (invalid.length) {
+          invalid[0].focus();
+          return;
+        }
+        busy(true);
+        try {
+          const endpoint = form.dataset.endpoint;
+          if (endpoint) {
+            const res = await fetch(endpoint, { method: "POST", body: new FormData(form), headers: { Accept: "application/json" } });
+            if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          } else {
+            await wait(500);
+          }
+          form.hidden = true;
+          success.hidden = false;
+          success.focus({ preventScroll: true });
+          success.scrollIntoView({ block: "center", behavior: scrollMode() });
+        } catch {
+          status.textContent = "The request did not go through. Check your connection and send it again.";
+        } finally {
+          busy(false);
+        }
+      });
+
+      $("[data-reset]", card)?.addEventListener("click", () => {
+        form.reset();
+        presetTrade();
+        if (fileList) {
+          fileList.replaceChildren();
+          fileList.hidden = true;
+        }
+        required.forEach((field) => field.removeAttribute("aria-invalid"));
+        $$(".field-error", form).forEach((el) => { el.hidden = true; });
+        status.textContent = "";
+        success.hidden = true;
+        form.hidden = false;
+        $("input, textarea", form)?.focus();
+      });
     });
+  }
+
+  [header, menu, quotes, rails, tabs, reveal, photoFade, tradeLinks, dock, lightbox, quoteForms].forEach((init) => {
+    try {
+      init();
+    } catch (error) {
+      console.error(`site.js · ${init.name}:`, error);
+    }
   });
 })();
