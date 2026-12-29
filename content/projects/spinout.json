@@ -1,0 +1,65 @@
+{
+  "title": "SpinOut",
+  "active": true,
+  "featured": true,
+  "order": 45,
+  "categories": [
+    "identity"
+  ],
+  "year": "2025",
+  "client": "SpinOut",
+  "role": "Brand identity",
+  "studio": "",
+  "summary": "A bridge between new technology and established companies. An S shaped like a lightning bolt: speed, energy and the transfer of technology.",
+  "cover": "/assets/img/thumbs/spinout.webp",
+  "cover_alt": "SpinOut lightning-bolt S and wordmark over an orange gradient.",
+  "hover": "/assets/img/thumbs/spinout-notebook.webp",
+  "link": "",
+  "body": "SpinOut connects new technology to established companies. The brand had to feel trustworthy to corporate buyers and modern at the same time.\n\nThe symbol is an S drawn as a lightning bolt: speed, energy and the idea of passing technology from one side to the other. Around it, a clean wordmark, a vibrant orange that glows out of black, and a type system that works in print and on screen.",
+  "media": [
+    {
+      "type": "image",
+      "src": "/assets/img/work/spinout/logo.webp",
+      "alt": "SpinOut logo in white over a glowing orange gradient.",
+      "wide": true
+    },
+    {
+      "type": "image",
+      "src": "/assets/img/work/spinout/simbolo.webp",
+      "alt": "The SpinOut S on its construction grid, as an app icon."
+    },
+    {
+      "type": "image",
+      "src": "/assets/img/work/spinout/cartao.webp",
+      "alt": "Black SpinOut card over an orange gradient."
+    },
+    {
+      "type": "text",
+      "text": "Trustworthy and modern at once: black and plain type for the corporate side, an orange glow for the new."
+    },
+    {
+      "type": "image",
+      "src": "/assets/img/work/spinout/notebook.webp",
+      "alt": "Laptop and notebook with the SpinOut symbol on a wooden desk.",
+      "wide": true
+    },
+    {
+      "type": "image",
+      "src": "/assets/img/work/spinout/site.webp",
+      "alt": "SpinOut website hero: 'Technology and innovation for your company' over an orange horizon.",
+      "wide": true
+    },
+    {
+      "type": "image",
+      "src": "/assets/img/work/spinout/aplicacoes.webp",
+      "alt": "SpinOut on a tablet, a street billboard and a poster: 'A trustworthy bridge between the traditional and the new'.",
+      "wide": true
+    },
+    {
+      "type": "image",
+      "src": "/assets/img/work/spinout/social.webp",
+      "alt": "Social media pieces for SpinOut: phone mockup, gradient posts and a stories layout.",
+      "wide": true
+    }
+  ]
+}
