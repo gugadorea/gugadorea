@@ -31,6 +31,18 @@
       "text": "Process, studio and work, in the time of the one who makes it."
     },
     {
+      "type": "film",
+      "films": [
+        {
+          "id": "df5b27fb-d5d3-483b-a5f7-d54814167476",
+          "ratio": "16x9",
+          "title": "João Trevisan"
+        }
+      ],
+      "alt": "João Trevisan",
+      "caption": "Full film · 8:39"
+    },
+    {
       "type": "image",
       "src": "/assets/img/work/joao-trevisan/still-1.webp",
       "alt": "Stills from the studio.",

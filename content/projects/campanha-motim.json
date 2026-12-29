@@ -31,6 +31,18 @@
       "text": "A heist in ninety seconds, told in black and white."
     },
     {
+      "type": "film",
+      "films": [
+        {
+          "id": "98a412c0-c890-4f9e-8554-c3c3a397b6af",
+          "ratio": "9x16",
+          "title": "Campanha Motim"
+        }
+      ],
+      "alt": "Campanha Motim",
+      "caption": "Full film · 1:29"
+    },
+    {
       "type": "image",
       "src": "/assets/img/work/campanha-motim/stills-1.webp",
       "alt": "Stills: the escape on the road, the stopwatch, the suspect.",

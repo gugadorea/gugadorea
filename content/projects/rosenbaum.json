@@ -31,6 +31,18 @@
       "text": "The city as raw material: yarn, concrete, markets, eggs."
     },
     {
+      "type": "film",
+      "films": [
+        {
+          "id": "50d20eca-bd0c-41db-8605-ecd342a18480",
+          "ratio": "9x16",
+          "title": "Rosenbaum + Oito Tuft"
+        }
+      ],
+      "alt": "Rosenbaum + Oito Tuft",
+      "caption": "Full film · 1:26"
+    },
+    {
       "type": "image",
       "src": "/assets/img/work/rosenbaum/stills-1.webp",
       "alt": "Stills: a yarn ball, a skyscraper from below, a cart wheel.",

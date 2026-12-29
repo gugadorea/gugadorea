@@ -31,6 +31,18 @@
       "text": "Filmed up close, at the speed of the hands."
     },
     {
+      "type": "film",
+      "films": [
+        {
+          "id": "283d729c-3275-4e0f-b817-8ae255fab85c",
+          "ratio": "9x16",
+          "title": "Mariana Calado"
+        }
+      ],
+      "alt": "Mariana Calado",
+      "caption": "Full film · 1:30"
+    },
+    {
       "type": "image",
       "src": "/assets/img/work/mariana-calado/stills-1.webp",
       "alt": "Stills: brushes, painting a bowl, a cup in the light.",

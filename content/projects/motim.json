@@ -31,6 +31,18 @@
       "text": "A day of yarn, colour and people making together."
     },
     {
+      "type": "film",
+      "films": [
+        {
+          "id": "e0c4691b-5d4e-4605-a62e-1b7c1e1c547e",
+          "ratio": "3x4",
+          "title": "Motim"
+        }
+      ],
+      "alt": "Motim",
+      "caption": "Full film · 1:27"
+    },
+    {
       "type": "image",
       "src": "/assets/img/work/motim/stills-1.webp",
       "alt": "Stills: fibre, an eye, the machine.",

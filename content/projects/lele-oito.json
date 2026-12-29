@@ -31,6 +31,18 @@
       "text": "From a line on paper to a rug on the wall."
     },
     {
+      "type": "film",
+      "films": [
+        {
+          "id": "9d96a5ce-d7a5-4a64-97e6-1e78bf2eccd5",
+          "ratio": "9x16",
+          "title": "Lele + Oito"
+        }
+      ],
+      "alt": "Lele + Oito",
+      "caption": "Full film · 0:49"
+    },
+    {
       "type": "image",
       "src": "/assets/img/work/lele-oito/stills-1.webp",
       "alt": "Stills: Lele, the drawing, the animated doodles.",

@@ -31,6 +31,18 @@
       "text": "Hand, needle and texture in the foreground."
     },
     {
+      "type": "film",
+      "films": [
+        {
+          "id": "92076f82-7452-42a7-9eea-fc9ffbcb01ed",
+          "ratio": "9x16",
+          "title": "Workshop Joana"
+        }
+      ],
+      "alt": "Workshop Joana",
+      "caption": "Full film · 1:15"
+    },
+    {
       "type": "image",
       "src": "/assets/img/work/workshop-joana/stills-1.webp",
       "alt": "Stills: an old map, the needle, an illustrated card.",

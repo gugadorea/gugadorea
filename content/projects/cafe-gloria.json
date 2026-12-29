@@ -31,6 +31,33 @@
       "text": "Four short films, four ways into the same café."
     },
     {
+      "type": "film",
+      "films": [
+        {
+          "id": "687655e9-c83e-4a6f-a673-8e16a3f27ea2",
+          "ratio": "9x16",
+          "title": "Amor como máquina do tempo"
+        },
+        {
+          "id": "c3b41d53-b913-497b-9d59-efbf6467c30c",
+          "ratio": "9x16",
+          "title": "Esse vídeo poderia ser sobre um filme"
+        },
+        {
+          "id": "7388ba4e-e451-4a17-8816-6a02ec7d3504",
+          "ratio": "9x16",
+          "title": "Casal"
+        },
+        {
+          "id": "da56497a-acb9-430f-bc3e-7f3b68c5bc67",
+          "ratio": "9x16",
+          "title": "Mixed media"
+        }
+      ],
+      "alt": "Café Glória",
+      "caption": "The full series · Amor como máquina do tempo · Esse vídeo poderia ser sobre um filme · Casal · Mixed media"
+    },
+    {
       "type": "video",
       "src": "/assets/video/s8/cafe-gloria/loop-2.mp4",
       "poster": "/assets/img/work/cafe-gloria/loop-poster-2.webp",

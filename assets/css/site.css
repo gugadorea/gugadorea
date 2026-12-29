@@ -524,6 +524,12 @@ a.tile:active { scale: .995; }
 .media video { display: block; width: 100%; height: auto; background: var(--papel); }
 .media figcaption { margin-top: calc(10 * var(--s)); color: color-mix(in srgb, var(--tinta) 60%, transparent); }
 .media__text { grid-column: 2 / 4; padding-block: calc(60 * var(--s)); }
+/* filme completo (player da Super8ito): palco preto, players no formato original */
+.media .film__row { display: flex; justify-content: center; gap: calc(20 * var(--s)); padding: calc(40 * var(--s)); background: #000; }
+.film__p { position: relative; aspect-ratio: var(--r); height: min(82vh, calc(980 * var(--s))); max-width: 100%; }
+.film__p--h { width: 100%; height: auto; }
+.film__row--3 .film__p, .film__row--4 .film__p { flex: 0 1 calc((100% - 3 * 20 * var(--s)) / 4); height: auto; }
+.film__p iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
 
 .case-body { padding-top: calc(120 * var(--s)); }
 .sheet { grid-column: 1; align-self: start; position: sticky; top: calc(var(--nav-h) + 24px); }
@@ -541,6 +547,9 @@ a.tile:active { scale: .995; }
 	.case-head .lead { grid-column: 1 / -1; }
 	.media { padding-top: 32px; row-gap: 8px; }
 	.media figure, .media .media--center { grid-column: 1 / -1; }
+	.media .film__row { flex-wrap: wrap; gap: 8px; padding: 16px; }
+	.film__p { height: min(70vh, 620px); }
+	.film__row--3 .film__p, .film__row--4 .film__p { flex-basis: calc(50% - 4px); height: auto; }
 	.media__text { grid-column: 1 / -1; padding-block: 24px; }
 	.case-body { padding-top: 48px; row-gap: 32px; }
 	.sheet { grid-column: 1 / -1; position: static; }

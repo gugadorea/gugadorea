@@ -2,7 +2,7 @@
 Rodar de novo sobrescreve as páginas. Roda local e na GitHub Action."""
 import glob, html, json, os
 ROOT = os.path.dirname(os.path.abspath(__file__)) + '/'
-V = '33'
+V = '34'
 EMAIL = 'gugadorea@gmail.com'
 WA = ('+55 61 98604-8894', 'https://wa.me/5561986048894')
 def contact_links(extra=''):
@@ -122,7 +122,7 @@ def load_projects():
 		p['slug'] = os.path.splitext(os.path.basename(f))[0]
 		p.setdefault('categories', [])
 		p['categories'] = [c for c in p['categories'] if c in CAT] or ['identity']
-		p['media'] = [m for m in (p.get('media') or []) if m.get('src') or m.get('text')]
+		p['media'] = [m for m in (p.get('media') or []) if m.get('src') or m.get('text') or m.get('films')]
 		if p.get('active', True):
 			out.append(p)
 	out.sort(key=lambda p: (p.get('order', 999), p['title'].lower()))
@@ -432,12 +432,23 @@ open(ROOT + 'about.html', 'w').write(about)
 
 # Cases: uma página para cada projeto ativo que tem mídia -----------------
 UP = '../'
+BUNNY_LIB = '811638'   # biblioteca de vídeo da Super8ito
 def block(m, i, up):
 	kind = m.get('type', 'image')
 	wide = bool(m.get('wide'))
 	if kind == 'text':
 		paras = ''.join(f'<p>{esc(t)}</p>' for t in (m.get('text') or '').split('\n\n') if t.strip())
 		return f'			<div class="media__text case-text" data-reveal="up">{paras}</div>'
+	if kind == 'film':   # filme completo no player da Super8ito (Bunny Stream): som, até 1080p, peso zero no site
+		films = m.get('films') or []
+		def player(f):
+			r = {'9x16': '9/16', '16x9': '16/9', '3x4': '3/4'}.get(f.get('ratio'), '16/9')
+			h = ' film__p--h' if r == '16/9' else ''
+			src = f'https://iframe.mediadelivery.net/embed/{BUNNY_LIB}/{f["id"]}?autoplay=false&amp;loop=false&amp;muted=false&amp;preload=false&amp;responsive=true'
+			return f'<div class="film__p{h}" style="--r:{r}"><iframe src="{src}" title="{esc(f.get("title") or p_title)}" loading="lazy" allow="accelerometer; gyroscope; autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>'
+		p_title = m.get('alt') or ''
+		cap = f'<figcaption class="small">{esc(m["caption"])}</figcaption>' if m.get('caption') else ''
+		return f'			<figure class="media--wide film" data-reveal="up"><div class="film__row film__row--{len(films)}">{"".join(player(f) for f in films)}</div>{cap}</figure>'
 	cls = ' class="media--wide"' if wide else (' class="media--center"' if m.get('center') else '')
 	d = ' style="--d:.06s"' if (not wide and i % 2 == 1) else ''
 	src = m['src']

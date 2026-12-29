@@ -31,6 +31,18 @@
       "text": "Thirty seconds from empty frame to finished rug."
     },
     {
+      "type": "film",
+      "films": [
+        {
+          "id": "cc5998d0-cdfa-4eef-9acb-0f0d42ddfcb6",
+          "ratio": "9x16",
+          "title": "Supertufos"
+        }
+      ],
+      "alt": "Supertufos",
+      "caption": "Full film · 0:27"
+    },
+    {
       "type": "image",
       "src": "/assets/img/work/supertufos/stills-1.webp",
       "alt": "Stills: the title card, the tufting frame, the gun in hand.",
