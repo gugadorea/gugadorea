@@ -1,0 +1,46 @@
+{
+  "title": "Campanha Motim",
+  "active": true,
+  "featured": true,
+  "order": 56,
+  "categories": [
+    "motion",
+    "art-direction"
+  ],
+  "year": "",
+  "client": "Oito Tuft",
+  "role": "Direction, script, art direction and graphics",
+  "studio": "Super8ito",
+  "summary": "A suspect, an escape and a rug at the end of the story. A black-and-white campaign film for Oito Tuft at Motim.",
+  "cover": "/assets/img/thumbs/s8-campanha-motim.webp",
+  "cover_video": "/assets/video/s8/campanha-motim/tile.mp4",
+  "cover_alt": "A man runs down an empty road in black and white.",
+  "hover": "",
+  "link": "",
+  "body": "Oito Tuft was taking its rugs to Motim, and instead of a product video we wrote a small heist: a man on the run, a stopwatch, a door, and the rug waiting on the other side.\n\nI wrote and directed it, and designed the art direction and the graphics. Shot in black and white, vertical, with Henrique Farage as the suspect.",
+  "media": [
+    {
+      "type": "video",
+      "src": "/assets/video/s8/campanha-motim/loop-1.mp4",
+      "poster": "/assets/img/work/campanha-motim/loop-poster.webp",
+      "alt": "Loop from Campanha Motim.",
+      "wide": true
+    },
+    {
+      "type": "text",
+      "text": "A heist in ninety seconds, told in black and white."
+    },
+    {
+      "type": "image",
+      "src": "/assets/img/work/campanha-motim/stills-1.webp",
+      "alt": "Stills: the escape on the road, the stopwatch, the suspect.",
+      "wide": true
+    },
+    {
+      "type": "image",
+      "src": "/assets/img/work/campanha-motim/stills-2.webp",
+      "alt": "Stills: the door and the hand.",
+      "wide": true
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "title": "Motim",
+  "active": true,
+  "featured": true,
+  "order": 64,
+  "categories": [
+    "motion",
+    "art-direction"
+  ],
+  "year": "2025",
+  "client": "SESI Lab",
+  "role": "Direction, script, art direction and graphics",
+  "studio": "Super8ito",
+  "summary": "Oito at Motim, at SESI Lab: a day of yarn, colour and people making together.",
+  "cover": "/assets/img/thumbs/s8-motim.webp",
+  "cover_video": "/assets/video/s8/motim/tile.mp4",
+  "cover_alt": "Black-and-white close-up of yarn fibres.",
+  "hover": "",
+  "link": "",
+  "body": "The event film of Oito at Motim, inside SESI Lab. Fibre, machines, eyes and hands, shot in black and white and cut to the rhythm of the day.\n\nA film by Guga Dórea and Gabriel Ikeda. I co-directed it and made the art direction and graphics.",
+  "media": [
+    {
+      "type": "video",
+      "src": "/assets/video/s8/motim/loop-1.mp4",
+      "poster": "/assets/img/work/motim/loop-poster.webp",
+      "alt": "Loop from Motim.",
+      "wide": true
+    },
+    {
+      "type": "text",
+      "text": "A day of yarn, colour and people making together."
+    },
+    {
+      "type": "image",
+      "src": "/assets/img/work/motim/stills-1.webp",
+      "alt": "Stills: fibre, an eye, the machine.",
+      "wide": true
+    },
+    {
+      "type": "image",
+      "src": "/assets/img/work/motim/stills-2.webp",
+      "alt": "Stills: details and the opening credit.",
+      "wide": true
+    }
+  ]
+}

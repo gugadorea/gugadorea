@@ -1,0 +1,46 @@
+{
+  "title": "Mariana Calado",
+  "active": true,
+  "featured": true,
+  "order": 60,
+  "categories": [
+    "motion",
+    "art-direction"
+  ],
+  "year": "",
+  "client": "",
+  "role": "Direction, script, art direction and graphics",
+  "studio": "Super8ito",
+  "summary": "A portrait of Mariana Calado and her craft, filmed up close.",
+  "cover": "/assets/img/thumbs/s8-mariana-calado.webp",
+  "cover_video": "/assets/video/s8/mariana-calado/tile.mp4",
+  "cover_alt": "Mariana Calado sitting in front of shelves of ceramics.",
+  "hover": "",
+  "link": "",
+  "body": "A vertical portrait of the ceramicist Mariana Calado in her studio, between brushes, glazes and shelves of finished pieces. Her own words carry the film.\n\nI directed and wrote it and made the art direction and on-screen type.",
+  "media": [
+    {
+      "type": "video",
+      "src": "/assets/video/s8/mariana-calado/loop-1.mp4",
+      "poster": "/assets/img/work/mariana-calado/loop-poster.webp",
+      "alt": "Loop from Mariana Calado.",
+      "wide": true
+    },
+    {
+      "type": "text",
+      "text": "Filmed up close, at the speed of the hands."
+    },
+    {
+      "type": "image",
+      "src": "/assets/img/work/mariana-calado/stills-1.webp",
+      "alt": "Stills: brushes, painting a bowl, a cup in the light.",
+      "wide": true
+    },
+    {
+      "type": "image",
+      "src": "/assets/img/work/mariana-calado/stills-2.webp",
+      "alt": "Stills: Mariana in her studio.",
+      "wide": true
+    }
+  ]
+}

@@ -1,20 +1,65 @@
 {
-  "title": "Decifra-me ou te Devoro",
+  "title": "NeoBrasília",
   "active": true,
-  "featured": false,
-  "order": 100,
+  "featured": true,
+  "order": 73,
   "categories": [
     "identity"
   ],
-  "year": "",
-  "client": "",
-  "role": "",
+  "year": "2020",
+  "client": "Personal project",
+  "role": "Concept, symbol and flag",
   "studio": "",
-  "summary": "",
-  "cover": "/assets/img/behance/decifra-me.webp",
-  "cover_alt": "Winged sphinx mark printed on crumpled paper.",
-  "hover": "",
-  "link": "https://www.behance.net/gallery/106548545/Decifra-me-ou-te-Devoro",
-  "body": "",
-  "media": []
+  "summary": "“Decipher me or I devour you.” A flag for Brasília, the paradox city born from a dream, drawn as a winged sphinx.",
+  "cover": "/assets/img/thumbs/neobrasilia.webp",
+  "cover_alt": "Winged sphinx flag printed on crumpled black fabric.",
+  "hover": "/assets/img/work/decifra-me/coroa-960.webp",
+  "link": "",
+  "body": "The Federal District is not a state and has no municipalities: it is 30 administrative regions where everyone has a grandfather from one state and a grandmother from another. A mix of mixes, and an enigma about its own existence.\n\nThe Sphinx carries that riddle. Its four animals match the four scales of Brasília, and the crown on the woman’s head marks a consciousness that finally wakes up. The wings come from the lines of the city plan, and the four-point star from the sky above the plateau.",
+  "media": [
+    {
+      "type": "image",
+      "src": "/assets/img/work/decifra-me/bandeira.webp",
+      "alt": "The winged sphinx flag, crumpled, on black.",
+      "wide": true
+    },
+    {
+      "type": "image",
+      "src": "/assets/img/work/decifra-me/referencias.webp",
+      "alt": "References: Brasília architecture photographs and a four-point star.",
+      "wide": true
+    },
+    {
+      "type": "text",
+      "text": "Like the Sphinx, the Federal District is made of four scales: monumental, residential, gregarious and bucolic. The bull, the lion, the eagle and the woman’s head are the four stages of consciousness."
+    },
+    {
+      "type": "image",
+      "src": "/assets/img/work/decifra-me/coroa.webp",
+      "alt": "Crowned woman’s head beside the cathedral and the pyramids.",
+      "wide": true
+    },
+    {
+      "type": "image",
+      "src": "/assets/img/work/decifra-me/asas.webp",
+      "alt": "Wings drawn from the Brasília plan and an old aerial photo.",
+      "wide": true
+    },
+    {
+      "type": "image",
+      "src": "/assets/img/work/decifra-me/aplicacoes.webp",
+      "alt": "The sphinx in a blue arch and on banners.",
+      "wide": true
+    },
+    {
+      "type": "image",
+      "src": "/assets/img/work/decifra-me/cartaz.webp",
+      "alt": "Black poster with the sphinx and the star."
+    },
+    {
+      "type": "image",
+      "src": "/assets/img/work/decifra-me/papel.webp",
+      "alt": "The sphinx printed on aged paper."
+    }
+  ]
 }

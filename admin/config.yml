@@ -58,6 +58,7 @@ collections:
           - { label: Packaging, value: packaging }
           - { label: Art direction, value: art-direction }
           - { label: Illustration, value: illustration }
+          - { label: Motion & Film, value: motion }
       - { name: cover, label: Capa (card 4:3), widget: image, hint: "Recortada em 4:3 no card. Ideal 1616×1212 ou maior." }
       - { name: cover_alt, label: Descrição da capa (acessibilidade), widget: string, required: false }
       - { name: hover, label: Imagem no hover (opcional), widget: image, required: false }

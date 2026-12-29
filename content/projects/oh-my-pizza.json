@@ -1,20 +1,63 @@
 {
   "title": "Oh My Pizza!",
   "active": true,
-  "featured": false,
+  "featured": true,
   "order": 70,
   "categories": [
     "identity"
   ],
-  "year": "",
-  "client": "",
-  "role": "",
+  "year": "2020",
+  "client": "Oh My Pizza!",
+  "role": "Brand identity",
   "studio": "",
-  "summary": "",
-  "cover": "/assets/img/behance/oh-my-pizza.webp",
-  "cover_alt": "Oh My Pizza! stickers on black.",
-  "hover": "",
+  "summary": "A delivery pizzeria named after the reaction it wants. Heavy condensed type, a starry slice and boxes you notice on the doorstep.",
+  "cover": "/assets/img/thumbs/oh-my-pizza-caixas.webp",
+  "cover_alt": "Rows of black Oh My Pizza! boxes on orange.",
+  "hover": "/assets/img/work/oh-my-pizza/cores-960.webp",
   "link": "https://www.behance.net/gallery/102795739/OH-MY-PIZZA-Branding",
-  "body": "",
-  "media": []
+  "body": "Oh My Pizza! is a delivery pizzeria, so the box is the storefront. The name is the reaction the brand wants when the lid opens, and the identity is built to shout it.\n\nA heavy condensed wordmark, a slice drawn with little stars like something that just appeared, and a set of seals, stickers and patterns that keep the black box from ever looking plain. Green, red and yellow come from the ingredients; black keeps it a little late-night.",
+  "media": [
+    {
+      "type": "image",
+      "src": "/assets/img/work/oh-my-pizza/caixas.webp",
+      "alt": "Rows of black Oh My Pizza! boxes on orange.",
+      "wide": true
+    },
+    {
+      "type": "image",
+      "src": "/assets/img/work/oh-my-pizza/logos.webp",
+      "alt": "Logo versions: stacked wordmark, circular seal and the starry slice."
+    },
+    {
+      "type": "image",
+      "src": "/assets/img/work/oh-my-pizza/cores.webp",
+      "alt": "The wordmark on green, red, yellow and cream."
+    },
+    {
+      "type": "text",
+      "text": "Pizza as a small celebration. The exclamation mark is part of the name, and the slice comes with stars around it."
+    },
+    {
+      "type": "image",
+      "src": "/assets/img/work/oh-my-pizza/pilha.webp",
+      "alt": "Stack of black pizza boxes with the logo.",
+      "wide": true
+    },
+    {
+      "type": "image",
+      "src": "/assets/img/work/oh-my-pizza/adesivos.webp",
+      "alt": "Stickers: starburst, seal, arch and tomato."
+    },
+    {
+      "type": "image",
+      "src": "/assets/img/work/oh-my-pizza/padroes.webp",
+      "alt": "Repeating patterns with the name and the slice."
+    },
+    {
+      "type": "image",
+      "src": "/assets/img/work/oh-my-pizza/caixa.webp",
+      "alt": "A black box on yellow.",
+      "wide": true
+    }
+  ]
 }

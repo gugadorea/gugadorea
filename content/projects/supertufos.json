@@ -1,0 +1,46 @@
+{
+  "title": "Supertufos",
+  "active": true,
+  "featured": true,
+  "order": 61,
+  "categories": [
+    "motion",
+    "art-direction"
+  ],
+  "year": "",
+  "client": "Oito",
+  "role": "Direction, script, art direction and graphics",
+  "studio": "Super8ito",
+  "summary": "A 30-second teaser for Supertufos, from Oito.",
+  "cover": "/assets/img/thumbs/s8-supertufos.webp",
+  "cover_video": "/assets/video/s8/supertufos/tile.mp4",
+  "cover_alt": "Tufting gun in front of a colourful frame.",
+  "hover": "",
+  "link": "",
+  "body": "Supertufos is Oito’s tufting course. The teaser shows the whole promise in thirty seconds: the frame, the gun, the yarn and the rug that comes out the other side.\n\nI wrote and directed it and made the art direction and graphics, including the yellow title card.",
+  "media": [
+    {
+      "type": "video",
+      "src": "/assets/video/s8/supertufos/loop-1.mp4",
+      "poster": "/assets/img/work/supertufos/loop-poster.webp",
+      "alt": "Loop from Supertufos.",
+      "wide": true
+    },
+    {
+      "type": "text",
+      "text": "Thirty seconds from empty frame to finished rug."
+    },
+    {
+      "type": "image",
+      "src": "/assets/img/work/supertufos/stills-1.webp",
+      "alt": "Stills: the title card, the tufting frame, the gun in hand.",
+      "wide": true
+    },
+    {
+      "type": "image",
+      "src": "/assets/img/work/supertufos/stills-2.webp",
+      "alt": "Stills: tufting and the finished rug.",
+      "wide": true
+    }
+  ]
+}

@@ -1,20 +1,51 @@
 {
   "title": "Bubblegum Tattoo Space",
   "active": true,
-  "featured": false,
-  "order": 80,
+  "featured": true,
+  "order": 71,
   "categories": [
     "identity"
   ],
-  "year": "",
-  "client": "",
-  "role": "",
+  "year": "2020",
+  "client": "Bubblegum Tattoo Space",
+  "role": "Naming and brand identity",
   "studio": "",
-  "summary": "",
-  "cover": "/assets/img/behance/bubblegum.webp",
+  "summary": "Naming and identity for a tattoo studio. Tattoos as the stickers that came in gum wrappers, except these ones stay.",
+  "cover": "/assets/img/thumbs/bubblegum-selo.webp",
   "cover_alt": "Bubblegum Tattoo Space badge over pink gum.",
-  "hover": "",
+  "hover": "/assets/img/work/bubblegum/estudio-2-960.webp",
   "link": "https://www.behance.net/gallery/102800583/Bubblegum-Tattoo-Space-Branding",
-  "body": "",
-  "media": []
+  "body": "The studio wanted a place that felt light, young and open, far from the dark parlour stereotype. I started with the name: Bubblegum, after the temporary tattoos that came with chewing gum, the first tattoo most of us ever had.\n\nThe badge puts a bubble where a helmet visor would be, in bubblegum pink, black and white. It lives on the wall, on stickers and on the posters that cover the studio.",
+  "media": [
+    {
+      "type": "image",
+      "src": "/assets/img/work/bubblegum/selo.webp",
+      "alt": "Bubblegum Tattoo Space badge over pink gum sticks.",
+      "wide": true
+    },
+    {
+      "type": "image",
+      "src": "/assets/img/work/bubblegum/moodboard-1.webp",
+      "alt": "Pink collage: skaters, the badge and a gum wrapper."
+    },
+    {
+      "type": "image",
+      "src": "/assets/img/work/bubblegum/moodboard-2.webp",
+      "alt": "Temporary tattoo being peeled and a boy blowing a bubble."
+    },
+    {
+      "type": "text",
+      "text": "The name came first: tattoos as the stickers you got in gum wrappers, only these stay. Pink, playful, a little punk."
+    },
+    {
+      "type": "image",
+      "src": "/assets/img/work/bubblegum/estudio-1.webp",
+      "alt": "Tattooed client holding a beer in front of the studio."
+    },
+    {
+      "type": "image",
+      "src": "/assets/img/work/bubblegum/estudio-2.webp",
+      "alt": "Artist relaxing against the studio wall of posters and the badge."
+    }
+  ]
 }

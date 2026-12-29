@@ -1,0 +1,46 @@
+{
+  "title": "Rosenbaum + Oito Tuft",
+  "active": true,
+  "featured": true,
+  "order": 59,
+  "categories": [
+    "motion",
+    "art-direction"
+  ],
+  "year": "",
+  "client": "Rosenbaum",
+  "role": "Direction, script, art direction and graphics",
+  "studio": "Super8ito",
+  "summary": "Campaign film for the collaboration between Rosenbaum and Oito Tuft at Design Coletivo.",
+  "cover": "/assets/img/thumbs/s8-rosenbaum.webp",
+  "cover_video": "/assets/video/s8/rosenbaum/tile.mp4",
+  "cover_alt": "Hand holding up a blue yarn ball.",
+  "hover": "",
+  "link": "",
+  "body": "Rosenbaum and Oito Tuft joined forces for Design Coletivo. The film collects the city that fed the collaboration, a yarn ball, a skyscraper, a market cart, a tray of eggs, and lands on the event dates.\n\nI wrote and directed it and made the art direction and graphics, closing on a pink and black card in the Oito Tuft voice.",
+  "media": [
+    {
+      "type": "video",
+      "src": "/assets/video/s8/rosenbaum/loop-1.mp4",
+      "poster": "/assets/img/work/rosenbaum/loop-poster.webp",
+      "alt": "Loop from Rosenbaum + Oito Tuft.",
+      "wide": true
+    },
+    {
+      "type": "text",
+      "text": "The city as raw material: yarn, concrete, markets, eggs."
+    },
+    {
+      "type": "image",
+      "src": "/assets/img/work/rosenbaum/stills-1.webp",
+      "alt": "Stills: a yarn ball, a skyscraper from below, a cart wheel.",
+      "wide": true
+    },
+    {
+      "type": "image",
+      "src": "/assets/img/work/rosenbaum/stills-2.webp",
+      "alt": "Stills: the market, the eggs and the event card.",
+      "wide": true
+    }
+  ]
+}

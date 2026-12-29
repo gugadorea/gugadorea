@@ -1,0 +1,67 @@
+{
+  "title": "Café Glória",
+  "active": true,
+  "featured": true,
+  "order": 57,
+  "categories": [
+    "motion",
+    "art-direction"
+  ],
+  "year": "",
+  "client": "Café Glória",
+  "role": "Direction, script, art direction and graphics",
+  "studio": "Super8ito",
+  "summary": "A series of short vertical films for Café Glória: stories from the counter, the tables and the people passing by.",
+  "cover": "/assets/img/thumbs/s8-cafe-gloria.webp",
+  "cover_video": "/assets/video/s8/cafe-gloria/tile.mp4",
+  "cover_alt": "Bookshelf and red cover inside Café Glória.",
+  "hover": "",
+  "link": "",
+  "body": "Café Glória is a place where people stay longer than planned. The series turns that into four short films: love as a time machine, a film about a film, a couple, and a mixed-media piece drawn over the footage.\n\nI wrote and directed the series and made its art direction and graphics: handwritten notes, old photographs, film frames and red ink scribbled straight onto the image.",
+  "media": [
+    {
+      "type": "video",
+      "src": "/assets/video/s8/cafe-gloria/loop-1.mp4",
+      "poster": "/assets/img/work/cafe-gloria/loop-poster-1.webp",
+      "alt": "Loop from Café Glória.",
+      "wide": true
+    },
+    {
+      "type": "text",
+      "text": "Four short films, four ways into the same café."
+    },
+    {
+      "type": "video",
+      "src": "/assets/video/s8/cafe-gloria/loop-2.mp4",
+      "poster": "/assets/img/work/cafe-gloria/loop-poster-2.webp",
+      "alt": "Loop from “This video could be about a film”.",
+      "wide": false
+    },
+    {
+      "type": "video",
+      "src": "/assets/video/s8/cafe-gloria/loop-3.mp4",
+      "poster": "/assets/img/work/cafe-gloria/loop-poster-3.webp",
+      "alt": "Loop from “Couple”.",
+      "wide": false
+    },
+    {
+      "type": "video",
+      "src": "/assets/video/s8/cafe-gloria/loop-4.mp4",
+      "poster": "/assets/img/work/cafe-gloria/loop-poster-4.webp",
+      "alt": "Loop from “Mixed media”.",
+      "wide": true
+    },
+    {
+      "type": "image",
+      "src": "/assets/img/work/cafe-gloria/stills-1.webp",
+      "alt": "Stills: a handwritten letter, two friends at a table, two glasses of wine.",
+      "wide": true
+    },
+    {
+      "type": "image",
+      "src": "/assets/img/work/cafe-gloria/stills-2.webp",
+      "alt": "Stills: a woman texting, a hug, books outlined in red.",
+      "wide": true
+    }
+  ]
+}

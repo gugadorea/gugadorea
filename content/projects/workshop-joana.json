@@ -1,0 +1,46 @@
+{
+  "title": "Workshop Joana",
+  "active": true,
+  "featured": true,
+  "order": 62,
+  "categories": [
+    "motion",
+    "art-direction"
+  ],
+  "year": "",
+  "client": "Ponto Russo",
+  "role": "Direction, script, art direction and graphics",
+  "studio": "Super8ito",
+  "summary": "Campaign for Joana’s punch-needle workshop at Ponto Russo: hand, needle and texture in the foreground.",
+  "cover": "/assets/img/thumbs/s8-workshop-joana.webp",
+  "cover_video": "/assets/video/s8/workshop-joana/tile.mp4",
+  "cover_alt": "Old map in warm light.",
+  "hover": "",
+  "link": "",
+  "body": "A campaign film for Joana’s punch-needle workshops. It starts on an old map, travels through the technique’s origins and ends on the needle, the yarn and the finished piece.\n\nI wrote and directed it and made the art direction and graphics, with a serif title card in the workshop’s colours.",
+  "media": [
+    {
+      "type": "video",
+      "src": "/assets/video/s8/workshop-joana/loop-1.mp4",
+      "poster": "/assets/img/work/workshop-joana/loop-poster.webp",
+      "alt": "Loop from Workshop Joana.",
+      "wide": true
+    },
+    {
+      "type": "text",
+      "text": "Hand, needle and texture in the foreground."
+    },
+    {
+      "type": "image",
+      "src": "/assets/img/work/workshop-joana/stills-1.webp",
+      "alt": "Stills: an old map, the needle, an illustrated card.",
+      "wide": true
+    },
+    {
+      "type": "image",
+      "src": "/assets/img/work/workshop-joana/stills-2.webp",
+      "alt": "Stills: the embroidered landscape and the workshop card.",
+      "wide": true
+    }
+  ]
+}

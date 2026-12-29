@@ -1,20 +1,75 @@
 {
   "title": "Game Office",
   "active": true,
-  "featured": false,
-  "order": 110,
+  "featured": true,
+  "order": 72,
   "categories": [
     "identity"
   ],
-  "year": "",
-  "client": "",
-  "role": "",
+  "year": "2021",
+  "client": "Game Office",
+  "role": "Brand identity",
   "studio": "",
-  "summary": "",
-  "cover": "https://mir-s3-cdn-cf.behance.net/projects/max_808_webp/fc0327111892381.Y3JvcCw3NDksNTg2LDMyNCwxMTM.png",
-  "cover_alt": "Game Office brand cover.",
-  "hover": "",
+  "summary": "A retro game store whose motto is “our job is to play videogames”. A mascot, warm arcade colours and packaging built for collectors.",
+  "cover": "/assets/img/thumbs/game-office-caixa.webp",
+  "cover_alt": "Game Office red and kraft console box.",
+  "hover": "/assets/img/work/game-office/bolachas-960.webp",
   "link": "https://www.behance.net/gallery/111892381/GAME-OFFICE-Brand",
-  "body": "",
-  "media": []
+  "body": "Game Office buys, sells and restores classic consoles and games. The identity had to speak to people who grew up blowing on cartridges, without turning into a pixel-art cliché.\n\nThe mascot is a small character holding a controller like a morning coffee: work and play in the same gesture. Around him, a compact wordmark, a seal for stamps and coasters, and a palette taken from old arcade cabinets, used on boxes, blister cards and sticker packs.",
+  "media": [
+    {
+      "type": "image",
+      "src": "/assets/img/work/game-office/logo.webp",
+      "alt": "Game Office wordmark and mascot on black.",
+      "wide": true
+    },
+    {
+      "type": "image",
+      "src": "/assets/img/work/game-office/cores.webp",
+      "alt": "Main colours: wine, red, orange, yellow and cream, next to the mascot.",
+      "wide": true
+    },
+    {
+      "type": "image",
+      "src": "/assets/img/work/game-office/versoes.webp",
+      "alt": "Negative versions of the logo: horizontal, stacked, badge and seal."
+    },
+    {
+      "type": "image",
+      "src": "/assets/img/work/game-office/simbolos.webp",
+      "alt": "Complementary symbols: coffee cup, console box and controller."
+    },
+    {
+      "type": "text",
+      "text": "A store for retro consoles and games, with a promise on the label: \"our job is to play videogames\". The mascot holds a controller like a cup of coffee."
+    },
+    {
+      "type": "image",
+      "src": "/assets/img/work/game-office/bolachas.webp",
+      "alt": "Four coloured coaster badges on a wooden table.",
+      "wide": true
+    },
+    {
+      "type": "image",
+      "src": "/assets/img/work/game-office/caixa.webp",
+      "alt": "Red and kraft shipping box for consoles.",
+      "wide": true
+    },
+    {
+      "type": "image",
+      "src": "/assets/img/work/game-office/blister.webp",
+      "alt": "Orange header card on a clear bag with a joystick."
+    },
+    {
+      "type": "image",
+      "src": "/assets/img/work/game-office/cartuchos.webp",
+      "alt": "Header card on a clear bag of game cartridges."
+    },
+    {
+      "type": "image",
+      "src": "/assets/img/work/game-office/adesivos.webp",
+      "alt": "Three sticker packs in clear bags.",
+      "wide": true
+    }
+  ]
 }

@@ -1,20 +1,51 @@
 {
   "title": "Morcego FX",
   "active": true,
-  "featured": false,
-  "order": 120,
+  "featured": true,
+  "order": 74,
   "categories": [
     "identity"
   ],
-  "year": "",
-  "client": "",
-  "role": "",
+  "year": "2021",
+  "client": "Morcego FX",
+  "role": "Brand identity",
   "studio": "",
-  "summary": "",
-  "cover": "/assets/img/behance/morcego-fx.webp",
-  "cover_alt": "Morcego FX mark on a dark field.",
-  "hover": "",
+  "summary": "A dark identity with a metal pulse: barbed-wire wreaths, scratched lettering and a bat that hides in every mark.",
+  "cover": "/assets/img/thumbs/morcego-fx.webp",
+  "cover_alt": "Morcego barbed-wire wreath lettering on black.",
+  "hover": "/assets/img/work/morcego-fx/marcas-960.webp",
   "link": "https://www.behance.net/gallery/112223747/MORCEGO-FX",
-  "body": "",
-  "media": []
+  "body": "Morcego means bat. The brand needed the weight of the music and the imagery it comes from, metal covers, chrome, the night, without losing legibility on a phone screen.\n\nThe system runs from a clean geometric wordmark to wild, thorny lettering wrapped in barbed wire, with a spiky star, a bat and a cut-up M as smaller marks. Blood red, magenta and black over rough paper textures.",
+  "media": [
+    {
+      "type": "image",
+      "src": "/assets/img/work/morcego-fx/logo.webp",
+      "alt": "Morcego wordmark and the barbed-wire wreath lettering on black."
+    },
+    {
+      "type": "image",
+      "src": "/assets/img/work/morcego-fx/marcas.webp",
+      "alt": "Marks on torn white paper: wreaths, blackletter, seals, bat and M."
+    },
+    {
+      "type": "text",
+      "text": "Heavy music, barbed wire, bats. Lettering that looks scratched rather than drawn."
+    },
+    {
+      "type": "image",
+      "src": "/assets/img/work/morcego-fx/sistema.webp",
+      "alt": "The system on one card: wordmark, lettering, star and badges.",
+      "wide": true
+    },
+    {
+      "type": "image",
+      "src": "/assets/img/work/morcego-fx/moodboard.webp",
+      "alt": "Moodboard: Black Sabbath, chrome thorns, a hooded figure, a bat."
+    },
+    {
+      "type": "image",
+      "src": "/assets/img/work/morcego-fx/cores.webp",
+      "alt": "Colours from blood red to black, the M and a bat wing."
+    }
+  ]
 }

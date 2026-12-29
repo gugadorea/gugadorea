@@ -1,0 +1,46 @@
+{
+  "title": "Lele + Oito",
+  "active": true,
+  "featured": true,
+  "order": 63,
+  "categories": [
+    "motion",
+    "art-direction"
+  ],
+  "year": "",
+  "client": "Oito",
+  "role": "Direction, script, art direction and graphics",
+  "studio": "Super8ito",
+  "summary": "A collaboration between Oito and Lele, from the drawing to the finished rug.",
+  "cover": "/assets/img/thumbs/s8-lele-oito.webp",
+  "cover_video": "/assets/video/s8/lele-oito/tile.mp4",
+  "cover_alt": "Close-up of green yarn with two doodled eyes.",
+  "hover": "",
+  "link": "",
+  "body": "Lele draws, Oito tufts. The film follows the piece from the first line on paper to the rug on the wall, with Lele’s doodles animated over the footage.\n\nI wrote and directed it and made the art direction and graphics.",
+  "media": [
+    {
+      "type": "video",
+      "src": "/assets/video/s8/lele-oito/loop-1.mp4",
+      "poster": "/assets/img/work/lele-oito/loop-poster.webp",
+      "alt": "Loop from Lele + Oito.",
+      "wide": true
+    },
+    {
+      "type": "text",
+      "text": "From a line on paper to a rug on the wall."
+    },
+    {
+      "type": "image",
+      "src": "/assets/img/work/lele-oito/stills-1.webp",
+      "alt": "Stills: Lele, the drawing, the animated doodles.",
+      "wide": true
+    },
+    {
+      "type": "image",
+      "src": "/assets/img/work/lele-oito/stills-2.webp",
+      "alt": "Stills: tufting and the finished piece.",
+      "wide": true
+    }
+  ]
+}

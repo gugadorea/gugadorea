@@ -1,0 +1,70 @@
+{
+  "title": "João Trevisan",
+  "active": true,
+  "featured": true,
+  "order": 58,
+  "categories": [
+    "motion",
+    "art-direction"
+  ],
+  "year": "",
+  "client": "",
+  "role": "Direction, script, art direction and graphics",
+  "studio": "Super8ito",
+  "summary": "A short documentary about the artist João Trevisan: process, studio and work, in the time of the one who makes it.",
+  "cover": "/assets/img/thumbs/s8-joao-trevisan.webp",
+  "cover_video": "/assets/video/s8/joao-trevisan/tile.mp4",
+  "cover_alt": "Wall of small colourful painted pieces in João Trevisan’s studio.",
+  "hover": "",
+  "link": "",
+  "body": "A minidoc about João Trevisan, filmed in his studio among hundreds of small painted pieces. The camera follows the pace of the work instead of explaining it.\n\nI directed and wrote it, and designed the titles and graphics. Delivered with English subtitles.",
+  "media": [
+    {
+      "type": "video",
+      "src": "/assets/video/s8/joao-trevisan/loop-1.mp4",
+      "poster": "/assets/img/work/joao-trevisan/loop-poster.webp",
+      "alt": "Loop from João Trevisan.",
+      "wide": true
+    },
+    {
+      "type": "text",
+      "text": "Process, studio and work, in the time of the one who makes it."
+    },
+    {
+      "type": "image",
+      "src": "/assets/img/work/joao-trevisan/still-1.webp",
+      "alt": "Stills from the studio.",
+      "wide": false
+    },
+    {
+      "type": "image",
+      "src": "/assets/img/work/joao-trevisan/still-2.webp",
+      "alt": "Stills from the studio.",
+      "wide": false
+    },
+    {
+      "type": "image",
+      "src": "/assets/img/work/joao-trevisan/still-4.webp",
+      "alt": "Stills: hands at work.",
+      "wide": false
+    },
+    {
+      "type": "image",
+      "src": "/assets/img/work/joao-trevisan/still-5.webp",
+      "alt": "Stills: hands at work.",
+      "wide": false
+    },
+    {
+      "type": "image",
+      "src": "/assets/img/work/joao-trevisan/still-6.webp",
+      "alt": "Stills: the finished pieces.",
+      "wide": false
+    },
+    {
+      "type": "image",
+      "src": "/assets/img/work/joao-trevisan/still-3.webp",
+      "alt": "Stills: the finished pieces.",
+      "wide": false
+    }
+  ]
+}
