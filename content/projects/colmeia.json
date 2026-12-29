@@ -1,0 +1,62 @@
+{
+  "title": "Colmeia",
+  "active": true,
+  "featured": true,
+  "order": 55,
+  "categories": [
+    "identity",
+    "art-direction"
+  ],
+  "year": "2026",
+  "client": "Estúdio Vespa × Oito",
+  "role": "Identity, invitation and art direction",
+  "studio": "Oito Estúdio",
+  "summary": "A tattoo studio called Vespa (wasp) needed a place for its after-party, so the party became a hive: a honeycomb stamped with its name, dripping out of an envelope.",
+  "cover": "/assets/img/thumbs/colmeia-capa.webp",
+  "cover_alt": "Colmeia invitation: a honeycomb with the name pressed into it, dripping honey out of an envelope.",
+  "hover": "/assets/img/thumbs/colmeia-favo.webp",
+  "link": "",
+  "body": "Colmeia (beehive) was the official after-party of Estúdio Vespa's 9-year Flash Day, hosted at Oito's studio in Brasília. A wasp studio throwing a party at someone else's place: the answer was a hive.\n\nThe invitation is a honeycomb with the name pressed into the wax, slipping out of an envelope and leaking honey. Around it, a typewriter voice gives the facts, and a treasure map leads the guests from the tattoo studio to the party. The posters borrow from old natural-history plates: a bee, a jar of honey, a straw skep.",
+  "media": [
+    {
+      "type": "image",
+      "src": "/assets/img/work/colmeia/cover.webp",
+      "alt": "The Colmeia invitation: honeycomb dripping honey out of an envelope, with the party details in typewriter type.",
+      "wide": true
+    },
+    {
+      "type": "image",
+      "src": "/assets/img/work/colmeia/map.webp",
+      "alt": "The invitation held in hand, next to the treasure map from Estúdio Vespa to the party.",
+      "wide": true
+    },
+    {
+      "type": "text",
+      "text": "Then the invitation got a voice. Henrique, from Oito, walks through the studio and calls everyone in: Estúdio Vespa is doing a Flash Day, and the party happens right here, from 7 pm. Shot as a selfie, warm and handheld, like a message from a friend."
+    },
+    {
+      "type": "video",
+      "src": "/assets/video/colmeia/henrique-convite.mp4",
+      "poster": "/assets/img/work/colmeia/poster-henrique.webp",
+      "alt": "Henrique, from Oito, inviting everyone to Colmeia: the after-party of Estúdio Vespa's Flash Day, from 7 pm at the studio.",
+      "sound": true,
+      "center": true
+    },
+    {
+      "type": "image",
+      "src": "/assets/img/work/colmeia/favo.webp",
+      "alt": "Poster: the honeycomb with COLMEIA embossed."
+    },
+    {
+      "type": "image",
+      "src": "/assets/img/work/colmeia/abelha.webp",
+      "alt": "Poster: bee, honey jar and straw skep in the style of old natural-history plates."
+    },
+    {
+      "type": "image",
+      "src": "/assets/img/work/colmeia/poster.webp",
+      "alt": "Illustrated poster and the monochrome version of the invitation.",
+      "wide": true
+    }
+  ]
+}

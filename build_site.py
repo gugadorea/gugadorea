@@ -2,7 +2,7 @@
 Rodar de novo sobrescreve as páginas. Roda local e na GitHub Action."""
 import glob, html, json, os
 ROOT = os.path.dirname(os.path.abspath(__file__)) + '/'
-V = '29'
+V = '30'
 EMAIL = 'gugadorea@gmail.com'
 WA = ('+55 61 98604-8894', 'https://wa.me/5561986048894')
 def contact_links(extra=''):
@@ -253,8 +253,10 @@ def tile(n, p, up=''):
 	hover = p.get('hover')
 	second = f'<img class="tile__alt" src="{url(resized(hover, 960), up)}" alt="" aria-hidden="true" loading="lazy">' if hover else ''
 	cover = p.get('cover') or ''
+	# capa animada opcional: loop mudo por cima da capa estática (que segue como poster e fallback)
+	cvid = f'<video class="tile__vid" src="{url(p["cover_video"], up)}" poster="{url(resized(cover, 960), up)}" muted loop playsinline preload="none" aria-hidden="true" data-autoplay></video>' if p.get('cover_video') else ''
 	inner = f'''
-				<div class="tile__img"><img src="{url(resized(cover, 960), up)}" width="808" height="632" alt="{esc(p.get('cover_alt'))}"{' fetchpriority="high"' if n == 1 else ' loading="lazy"'} decoding="async">{second}</div>
+				<div class="tile__img"><img src="{url(resized(cover, 960), up)}" width="808" height="632" alt="{esc(p.get('cover_alt'))}"{' fetchpriority="high"' if n == 1 else ' loading="lazy"'} decoding="async">{cvid}{second}</div>
 				<p class="tile__cap small"><span>({n:02d}) {esc(p['title'])}</span><span class="tile__tags">{chips}</span></p>
 			'''
 	href = page_of(p)
@@ -435,13 +437,15 @@ def block(m, i, up):
 	if kind == 'text':
 		paras = ''.join(f'<p>{esc(t)}</p>' for t in (m.get('text') or '').split('\n\n') if t.strip())
 		return f'			<div class="media__text case-text" data-reveal="up">{paras}</div>'
-	cls = ' class="media--wide"' if wide else ''
+	cls = ' class="media--wide"' if wide else (' class="media--center"' if m.get('center') else '')
 	d = ' style="--d:.06s"' if (not wide and i % 2 == 1) else ''
 	src = m['src']
 	cap = f'<figcaption class="small">{esc(m["caption"])}</figcaption>' if m.get('caption') else ''
 	if kind == 'video':
 		poster = f' poster="{url(resized(m["poster"], 1920), up)}"' if m.get('poster') else ''
 		label = f' aria-label="{esc(m.get("alt"))}"' if m.get('alt') else ''
+		if m.get('sound'):   # vídeo com fala: controles e som, sem autoplay
+			return f'			<figure{cls} data-reveal="up"{d}><video src="{url(src, up)}"{poster}{label} controls playsinline preload="metadata"></video>{cap}</figure>'
 		return f'			<figure{cls} data-reveal="up"{d}><video src="{url(src, up)}"{poster}{label} muted loop playsinline preload="none" data-autoplay></video>{cap}</figure>'
 	sizes = '(max-width: 760px) 92vw, 96vw' if wide else '(max-width: 760px) 92vw, 48vw'
 	lazy = '' if i < 2 else ' loading="lazy"'

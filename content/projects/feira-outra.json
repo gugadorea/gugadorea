@@ -1,0 +1,101 @@
+{
+  "title": "Feira Outra",
+  "active": true,
+  "featured": true,
+  "order": 15,
+  "categories": [
+    "identity",
+    "art-direction"
+  ],
+  "year": "2026",
+  "client": "Feira Outra",
+  "role": "Creative direction, identity and motion",
+  "studio": "Oito Estúdio",
+  "summary": "An art fair with no commission, where the work leaves the table. An identity you could squeeze: clay letters, bubblegum colour, a name that keeps changing shape.",
+  "cover": "/assets/img/thumbs/feira-outra-capa.webp",
+  "cover_alt": "Feira Outra logo: 'outra' in soft clay letters with 'feira' handwritten on top, over pink and lime textures.",
+  "hover": "/assets/img/thumbs/feira-outra-lineup.webp",
+  "link": "",
+  "body": "Feira Outra is an art fair born at Oito Estúdio, in Brasília. No commission, and no artist stuck behind a table: the works take over the space, each one tagged with a coloured sticker, and every sale goes straight to the artist. The first edition took place on 28 November 2026.\n\nThe brief I gave myself was a feeling: plastic, mouldable, playful, new, young. Something you could press with your thumb, like modelling clay or a piece of bubblegum. So 'outra' (other) is made of clay, and 'feira' (fair) is written by hand on top of it, light and personal.",
+  "media": [
+    {
+      "type": "video",
+      "src": "/assets/video/feira-outra/capa-animada-43.mp4",
+      "poster": "/assets/img/work/feira-outra/poster-capa-animada.webp",
+      "alt": "Feira Outra animated key visual: the clay letters of 'outra' squash and bounce over shifting pink and lime textures.",
+      "wide": true
+    },
+    {
+      "type": "text",
+      "text": "Soft letters, loud colour. Pink paper, acid lime and hand-painted textures that never sit still. On the feed, the clay letters squash and bounce one at a time, as if someone were still kneading them."
+    },
+    {
+      "type": "video",
+      "src": "/assets/video/feira-outra/capa-1.mp4",
+      "poster": "/assets/img/work/feira-outra/poster-capa-1.webp",
+      "alt": "Animated cover with the date, 28 November, and the address in white."
+    },
+    {
+      "type": "video",
+      "src": "/assets/video/feira-outra/capa-2.mp4",
+      "poster": "/assets/img/work/feira-outra/poster-capa-2.webp",
+      "alt": "Animated cover: textures sliding behind the clay logo, date and address in white."
+    },
+    {
+      "type": "image",
+      "src": "/assets/img/work/feira-outra/lettering.webp",
+      "alt": "Final logo on dark brown and the loose clay elements of the identity.",
+      "wide": true
+    },
+    {
+      "type": "text",
+      "text": "It started on the table, not on the screen. The first test was real modelling clay: each letter of 'outra' rolled and bent by hand, then scanned. Those scans set the logo's soul, and an animation that breathes from thin to thick, as if the word were being kneaded."
+    },
+    {
+      "type": "image",
+      "src": "/assets/img/work/feira-outra/clay-1.webp",
+      "alt": "First test: the word 'outra' modelled in real clay and scanned."
+    },
+    {
+      "type": "image",
+      "src": "/assets/img/work/feira-outra/clay-2.webp",
+      "alt": "Another scan of the clay test, with thicker letters."
+    },
+    {
+      "type": "video",
+      "src": "/assets/video/feira-outra/massinha-espessura.mp4",
+      "poster": "/assets/img/work/feira-outra/poster-massinha.webp",
+      "alt": "Loop of the clay word 'outra' growing from thin to thick and back.",
+      "wide": true
+    },
+    {
+      "type": "text",
+      "text": "The back cover turns the name into a manifesto: other form, other carpet, other music, another way of doing it. The lineup hides inside the list, the artists' names in violet between the clay letters."
+    },
+    {
+      "type": "video",
+      "src": "/assets/video/feira-outra/post-capa.mp4",
+      "poster": "/assets/img/work/feira-outra/poster-post-capa.webp",
+      "alt": "Animated lineup cover: clay logo, date and address in white."
+    },
+    {
+      "type": "video",
+      "src": "/assets/video/feira-outra/lineup.mp4",
+      "poster": "/assets/img/work/feira-outra/poster-lineup.webp",
+      "alt": "Animated lineup: the manifesto list with the artists of the first edition in violet."
+    },
+    {
+      "type": "image",
+      "src": "/assets/img/work/feira-outra/stories.webp",
+      "alt": "Instagram stories for the launch.",
+      "wide": true
+    },
+    {
+      "type": "image",
+      "src": "/assets/img/work/feira-outra/banners.webp",
+      "alt": "Wide banners for the fair.",
+      "wide": true
+    }
+  ],
+  "cover_video": "/assets/video/feira-outra/tile.mp4"
+}
