@@ -231,6 +231,9 @@
 			else e.target.pause();
 		}), { rootMargin: '200px 0px' });
 		videos.forEach((v) => vio.observe(v));
+	} else if (videos.length) {
+		// "Reduzir movimento" ligado: nada toca sozinho, mas o vídeo do case ganha play
+		videos.forEach((v) => { if (!v.closest('.tile')) { v.controls = true; v.preload = 'metadata'; } });
 	}
 
 	/* About: Appearances anda só quando a página rola -------------------- */
