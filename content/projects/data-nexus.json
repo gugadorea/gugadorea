@@ -7,15 +7,54 @@
     "identity",
     "art-direction"
   ],
-  "year": "",
-  "client": "",
-  "role": "",
-  "studio": "",
-  "summary": "",
+  "year": "2024",
+  "client": "Bradesco Seguros",
+  "role": "Naming, identity and art direction",
+  "studio": "EY",
+  "summary": "A name and an identity for a bank's data team. Nexus means connection, and echoes next: a symbol that picks one direction among many paths.",
   "cover": "/assets/img/thumbs/datanexus.webp",
   "cover_alt": "Data Nexus posters in a subway corridor.",
-  "hover": "",
+  "hover": "/assets/img/work/data-nexus/simbolo-960.webp",
   "link": "",
-  "body": "",
-  "media": []
+  "body": "Data Nexus is the data intelligence team at Bradesco, one of Brazil's largest banks. The team needed a name and an identity that made its role clear across the organisation.\n\nNexus means connection and alignment, and echoes next, what comes ahead. The symbol is a burst of paths with one arrow chosen among them, a picture of how the team governs data. Black, a hot red-to-pink gradient and plain type carry it into presentations, internal campaigns, cards and events.",
+  "media": [
+    {
+      "type": "image",
+      "src": "/assets/img/work/data-nexus/logo.webp",
+      "alt": "Data Nexus logo on black: the red symbol over the wordmark.",
+      "wide": true
+    },
+    {
+      "type": "image",
+      "src": "/assets/img/work/data-nexus/simbolo.webp",
+      "alt": "The Data Nexus symbol alone on black."
+    },
+    {
+      "type": "image",
+      "src": "/assets/img/work/data-nexus/construcao.webp",
+      "alt": "Construction lines of the Data Nexus symbol."
+    },
+    {
+      "type": "text",
+      "text": "Many paths, one chosen direction. The arrow is cut out of the burst, so the symbol reads as both a connection point and a way forward."
+    },
+    {
+      "type": "image",
+      "src": "/assets/img/work/data-nexus/metro.webp",
+      "alt": "Internal campaign posters in a subway corridor: 'Transforming data into actions'.",
+      "wide": true
+    },
+    {
+      "type": "image",
+      "src": "/assets/img/work/data-nexus/cartoes.webp",
+      "alt": "Data Nexus business cards on a dark red textured surface.",
+      "wide": true
+    },
+    {
+      "type": "image",
+      "src": "/assets/img/work/data-nexus/ppt.webp",
+      "alt": "Executive presentation template: covers, dividers, data charts and timelines.",
+      "wide": true
+    }
+  ]
 }

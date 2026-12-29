@@ -6,15 +6,54 @@
   "categories": [
     "identity"
   ],
-  "year": "",
-  "client": "",
-  "role": "",
-  "studio": "",
-  "summary": "",
+  "year": "2021",
+  "client": "Banco do Brasil",
+  "role": "Identity and art direction",
+  "studio": "EY",
+  "summary": "An acronym that became a brand. UAN sounds like 'one', so the logo hides a 1 inside the N: one unit, one direction.",
   "cover": "/assets/img/thumbs/uan.webp",
   "cover_alt": "UAN monogram over a blue and violet wave.",
-  "hover": "/assets/img/hero/uan-960.webp",
+  "hover": "/assets/img/work/uan/barras-960.webp",
   "link": "",
-  "body": "",
-  "media": []
+  "body": "UAN is the analytics intelligence unit at Banco do Brasil, one of the country's largest banks. The acronym already existed; my job was to turn it into a brand.\n\nThe name sounds like 'one' in English, and U stands for unit. So the logo places the number 1 inside the letter N. Around it, the bank's blue opens into deep gradients and data landscapes, applied across presentations, events and the team's everyday materials.",
+  "media": [
+    {
+      "type": "image",
+      "src": "/assets/img/work/uan/onda.webp",
+      "alt": "UAN monogram over a blue and violet wave.",
+      "wide": true
+    },
+    {
+      "type": "image",
+      "src": "/assets/img/work/uan/construcao.webp",
+      "alt": "The UAN monogram on its construction grid, and a blue notebook with the mark.",
+      "wide": true
+    },
+    {
+      "type": "text",
+      "text": "One unit, one direction. The U opens into the N and the N ends in a 1: a single continuous stroke that reads as a word and as a number."
+    },
+    {
+      "type": "image",
+      "src": "/assets/img/work/uan/barras.webp",
+      "alt": "UAN monogram over dark teal 3D bars."
+    },
+    {
+      "type": "image",
+      "src": "/assets/img/work/uan/linhas.webp",
+      "alt": "Blue UAN monogram over white flowing lines."
+    },
+    {
+      "type": "image",
+      "src": "/assets/img/work/uan/assinaturas.webp",
+      "alt": "UAN lockups: horizontal, symbol and stacked, in white on blue and grey on white.",
+      "wide": true
+    },
+    {
+      "type": "image",
+      "src": "/assets/img/work/uan/assinatura.webp",
+      "alt": "UAN horizontal lockup, Unidade de Inteligência Analítica, on a deep blue gradient.",
+      "wide": true
+    }
+  ]
 }

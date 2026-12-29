@@ -10,90 +10,82 @@
   "client": "Origem Vital",
   "role": "Head of Branding — strategy, identity, packaging and art direction",
   "studio": "",
-  "summary": "A modern emporium where cutting-edge science meets ancestral wisdom. One symbol, water answering a touch, holds a brand of pro-life products together.",
+  "summary": "A modern emporium where science meets ancestral wisdom. One symbol, water answering a touch, and an earthy, sensorial world around it.",
   "cover": "/assets/img/thumbs/ov-guia.webp",
   "cover_alt": "Origem Vital symbol and wordmark over a moving water texture.",
-  "hover": "/assets/img/work/origem-vital/guia-clearspace-960.webp",
+  "hover": "/assets/img/work/origem-vital/caixa-960.webp",
   "link": "",
-  "body": "Origem Vital curates pro-life and longevity products. The brand lives on one idea, technology at the service of life, the future with roots, and speaks in a contained, sensorial voice: it invites, never pushes.\n\nThe symbol was born from ACQUA, the first product: six rings of water answering a touch. The rings stand for precision; the centre is the origin.\n\nEarth tones, natural light and raw texture carry the same idea to the box, the bottle, the shelf and the feed.",
+  "body": "Origem Vital curates pro-life and longevity products: technology at the service of life, the future with roots. As Head of Branding I led the identity, packaging and art direction.\n\nThe symbol was born from ACQUA, the first product: six rings of water answering a touch. Around it, earth tones, natural light and raw textures carry the brand from the box to the bottle, the shelf and the feed.",
   "media": [
     {
       "type": "image",
-      "src": "/assets/img/work/origem-vital/guia-capa.webp",
-      "alt": "Origem Vital brand guide: cover over a moving water texture.",
+      "src": "/assets/img/work/origem-vital/capa.webp",
+      "alt": "Origem Vital symbol and wordmark over a moving water texture.",
       "wide": true
     },
     {
       "type": "image",
-      "src": "/assets/img/work/origem-vital/guia-estrategia.webp",
-      "alt": "01 Brand strategy: the modern emporium.",
+      "src": "/assets/img/work/origem-vital/simbolo.webp",
+      "alt": "The Origem Vital symbol, six concentric rings of water, on teal.",
       "wide": true
     },
     {
       "type": "image",
-      "src": "/assets/img/work/origem-vital/guia-personalidade.webp",
-      "alt": "02 Personality: values, tone and voice.",
+      "src": "/assets/img/work/origem-vital/logo.webp",
+      "alt": "Origem Vital lockup on parchment and on a moss gradient.",
       "wide": true
     },
     {
       "type": "image",
-      "src": "/assets/img/work/origem-vital/guia-sample-copy.webp",
-      "alt": "Sample copy for ACQUA, Lilith Kiss and the brand.",
+      "src": "/assets/img/work/origem-vital/clearspace.webp",
+      "alt": "The symbol on terracotta and over a portrait in natural light.",
       "wide": true
     },
     {
       "type": "image",
-      "src": "/assets/img/work/origem-vital/guia-logo.webp",
-      "alt": "03 Logo: the spiral symbol and the primary lockup.",
+      "src": "/assets/img/work/origem-vital/cor.webp",
+      "alt": "Earth-toned palette: clay, parchment, eucalyptus and amber.",
+      "wide": true
+    },
+    {
+      "type": "text",
+      "text": "Natural light, the product living where it belongs, gesture over demonstration."
+    },
+    {
+      "type": "image",
+      "src": "/assets/img/work/origem-vital/caixa.webp",
+      "alt": "The curation box: kraft box with the symbol, bottle, dropper and soap inside.",
       "wide": true
     },
     {
       "type": "image",
-      "src": "/assets/img/work/origem-vital/guia-clearspace.webp",
-      "alt": "Clearspace on terracotta and over a portrait; secondary lockup.",
+      "src": "/assets/img/work/origem-vital/acqua.webp",
+      "alt": "ACQUA bottles on a leaf and on stone.",
       "wide": true
     },
     {
       "type": "image",
-      "src": "/assets/img/work/origem-vital/guia-instagram-destaques.webp",
-      "alt": "Instagram: profile picture and highlights, each a spiral found in nature.",
+      "src": "/assets/img/work/origem-vital/lilith-kiss.webp",
+      "alt": "Lilith Kiss facial balm: dropper bottle and amber jar label.",
       "wide": true
     },
     {
       "type": "image",
-      "src": "/assets/img/work/origem-vital/guia-instagram-feed.webp",
-      "alt": "Instagram profile and feed.",
+      "src": "/assets/img/work/origem-vital/prateleira.webp",
+      "alt": "The emporium shelf with bottles, jars and soaps under the Origem Vital sign.",
       "wide": true
     },
     {
       "type": "image",
-      "src": "/assets/img/work/origem-vital/guia-cores.webp",
-      "alt": "04 Colour: primary and secondary palettes.",
+      "src": "/assets/img/work/origem-vital/carta-ecobag.webp",
+      "alt": "Welcome letter on sand and the Origem Vital tote bag.",
       "wide": true
     },
     {
       "type": "image",
-      "src": "/assets/img/work/origem-vital/guia-gradientes.webp",
-      "alt": "Gradient palette.",
-      "wide": true
-    },
-    {
-      "type": "image",
-      "src": "/assets/img/work/origem-vital/guia-tipografia.webp",
-      "alt": "05 Typography: Rethink Sans and Hedvig Letters Serif.",
-      "wide": true
-    },
-    {
-      "type": "image",
-      "src": "/assets/img/work/origem-vital/guia-tipografia-tamanho.webp",
-      "alt": "Type sizes and hierarchy.",
-      "wide": true
-    },
-    {
-      "type": "image",
-      "src": "/assets/img/work/origem-vital/guia-direcao-de-arte.webp",
-      "alt": "06 Art direction: natural light, gesture over demonstration.",
-      "wide": true
+      "src": "/assets/img/work/origem-vital/instagram.webp",
+      "alt": "Instagram profile with highlights drawn from spirals found in nature.",
+      "center": true
     }
   ]
 }
