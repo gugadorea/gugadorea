@@ -242,7 +242,7 @@
 		gsap.fromTo(rail, { x: 0 }, {
 			x: () => -Math.max(0, rail.scrollWidth - innerWidth),
 			ease: 'none',
-			scrollTrigger: { trigger: rail.parentElement, start: 'top bottom', end: 'bottom top', scrub: true, invalidateOnRefresh: true },
+			scrollTrigger: { trigger: rail.parentElement, start: 'top bottom', end: 'max', scrub: true, invalidateOnRefresh: true },
 		});
 	}
 

@@ -579,8 +579,12 @@ a.tile:active { scale: .995; }
 	will-change: transform;
 }
 .appear__item { width: var(--item); }
-.appear__item img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; background: var(--papel); }
+.appear__item img { width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; background: var(--papel); }
 .appear__item figcaption { margin-top: calc(10 * var(--s)); }
+.appear__link { display: block; color: inherit; text-decoration: none; }
+.appear__link img { transition: opacity .2s ease-out; }
+@media (hover: hover) { .appear__link:hover img { opacity: .82; } }
+.appear__link:focus-visible { outline: 2px solid var(--tinta); outline-offset: 4px; }
 
 @media (max-width: 760px) {
 	.about-intro { padding-top: 40px; row-gap: 24px; }

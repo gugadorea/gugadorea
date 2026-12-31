@@ -2,7 +2,7 @@
 Rodar de novo sobrescreve as páginas. Roda local e na GitHub Action."""
 import glob, html, json, os
 ROOT = os.path.dirname(os.path.abspath(__file__)) + '/'
-V = '35'
+V = '36'
 EMAIL = 'gugadorea@gmail.com'
 WA = ('+55 61 98604-8894', 'https://wa.me/5561986048894')
 def contact_links(extra=''):
@@ -383,9 +383,15 @@ APPEAR = [
 	('ap-oitotuft.webp', 800, 1000, 'Tufted rug by the Oito Tuft collective.', 'Oito Tuft — 2023'),
 	('ap-murals.webp', 800, 964, 'Painted mural in Brasília.', 'Murals — Brasília, 2023'),
 	('ap-neobrasil.webp', 800, 695, 'Neo Brasil artwork, a winged sphinx.', 'Neo Brasil — 2020'),
+	('ap-180.webp', 800, 1000, 'Opening title of the 180 Creative Camp film over the hills of Abrantes.', '180 Creative Camp — interview, 2018&nbsp;↗', 'https://www.youtube.com/watch?v=wwndcj5xn_Y'),
 	('ap-looknfeel.webp', 800, 415, 'Look n Feel talk.', 'Look n Feel — talk, 2018'),
 ]
-appear = '\n'.join(f'''				<figure class="appear__item"><img src="assets/img/about/{f}" width="{w}" height="{h}" alt="{a}" loading="lazy"><figcaption class="small">{c}</figcaption></figure>''' for f, w, h, a, c in APPEAR)
+def appear_item(f, w, h, a, c, link=''):
+	inner = f'<img src="assets/img/about/{f}" width="{w}" height="{h}" alt="{a}" loading="lazy"><figcaption class="small">{c}</figcaption>'
+	if link:
+		inner = f'<a class="appear__link" href="{link}" target="_blank" rel="noopener">{inner}</a>'
+	return f'				<figure class="appear__item">{inner}</figure>'
+appear = '\n'.join(appear_item(*it) for it in APPEAR)
 about = head('About — Antônio Augusto Dórea',
 	'Guga is a Brasília-based creative director and visual artist. Through Oito Estúdio and Super8ito he builds identities, packaging and films.',
 	'about.html', anton=True, og_img='assets/img/about/guga.webp') + '\n<body class="page-about">' + top('about', strip=True) + f'''
@@ -417,6 +423,15 @@ about = head('About — Antônio Augusto Dórea',
 			<div data-reveal="up" style="--d:.15s">
 				<p class="lab">Selected</p>
 				<p class="small">Open Set, Amsterdam — 2018<br>Neo Brasil, invited artist — 2020<br>Talks — EY São Paulo 2024, Look n Feel 2018</p>
+			</div>
+			<div data-reveal="up" style="--d:.2s">
+				<p class="lab">Courses &amp; residencies</p>
+				<ul class="small list">
+					<li><a class="lnk" href="https://www.canal180.pt/page/180-creative-camp/" target="_blank" rel="noopener">180 Creative Camp</a> — Abrantes, PT, 2018</li>
+					<li><a class="lnk" href="https://www.openset.nl/program.php" target="_blank" rel="noopener">Open Set Lab</a> — Amsterdam, 2018</li>
+					<li><a class="lnk" href="https://irinashapiro.nl/fluid-rhythms.html" target="_blank" rel="noopener">Fluid Rhythms</a> — Amsterdam, 2018</li>
+					<li><a class="lnk" href="https://booksfromthefuture.info/" target="_blank" rel="noopener">Books from the Future</a> — London</li>
+				</ul>
 			</div>
 		</section>
 
