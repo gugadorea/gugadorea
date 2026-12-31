@@ -1,6 +1,6 @@
 /* gugadorea.com — interações (V5)
    Mesma base do site da Super8ito, em vanilla:
-   Lenis (lerp .1) no ticker do GSAP · cursor próprio só em mouse ·
+   Lenis (lerp .1) no ticker do GSAP · cursor nativo (mãozinha pixel, no CSS) ·
    transição em círculo a partir do clique · reveal por máscara ·
    tudo respeita prefers-reduced-motion. */
 (() => {
@@ -212,6 +212,25 @@
 		});
 	});
 
+	/* Segunda imagem do card: só baixa quando vai aparecer (hover, foco ou,
+	   no toque, quando o card chega perto do meio da tela). -------------- */
+	const loadAlt = (tile) => {
+		const im = tile.querySelector('.tile__alt[data-src]');
+		if (im) { im.src = im.dataset.src; delete im.dataset.src; }
+	};
+	if (finePointer) {
+		$$('.tile:has(.tile__alt)').forEach((t) => {
+			const go = () => loadAlt(t);
+			t.addEventListener('pointerenter', go, { once: true });
+			t.addEventListener('focus', go, { once: true });
+		});
+	} else if ('IntersectionObserver' in window) {
+		const pre = new IntersectionObserver((es) => es.forEach((e) => {
+			if (e.isIntersecting) { loadAlt(e.target); pre.unobserve(e.target); }
+		}), { rootMargin: '0px 0px -20% 0px' });
+		$$('.tile:has(.tile__alt)').forEach((t) => pre.observe(t));
+	}
+
 	/* Toque: sem hover, a segunda imagem entra quando o card passa pelo
 	   meio da tela (e a foto do About ganha cor do mesmo jeito) -------- */
 	if (!finePointer && !reduce && 'IntersectionObserver' in window) {
@@ -244,25 +263,6 @@
 			ease: 'none',
 			scrollTrigger: { trigger: rail.parentElement, start: 'top bottom', end: 'max', scrub: true, invalidateOnRefresh: true },
 		});
-	}
-
-	/* Cursor próprio: bolinha em modo diferença, sempre do mesmo tamanho -- */
-	if (finePointer && hasGsap && !reduce) {
-		const cur = document.createElement('div');
-		cur.className = 'cursor';
-		cur.setAttribute('aria-hidden', 'true');
-		cur.innerHTML = '<div class="cursor__dot"></div>';
-		document.body.append(cur);
-		root.classList.add('has-cursor');
-		const xTo = gsap.quickTo(cur, 'x', { duration: 0.18, ease: 'power3' });
-		const yTo = gsap.quickTo(cur, 'y', { duration: 0.18, ease: 'power3' });
-		addEventListener('mousemove', (e) => {
-			root.classList.add('cursor-on');
-			xTo(e.clientX);
-			yTo(e.clientY);
-		}, { passive: true });
-		document.addEventListener('mouseleave', () => root.classList.remove('cursor-on'));
-		addEventListener('blur', () => root.classList.remove('cursor-on'));
 	}
 
 	/* Pré-carrega a página do link no hover/toque: quando o círculo fecha,

@@ -2,7 +2,7 @@
 Rodar de novo sobrescreve as páginas. Roda local e na GitHub Action."""
 import glob, html, json, os
 ROOT = os.path.dirname(os.path.abspath(__file__)) + '/'
-V = '37'
+V = '38'
 EMAIL = 'gugadorea@gmail.com'
 WA = ('+55 61 98604-8894', 'https://wa.me/5561986048894')
 def contact_links(extra=''):
@@ -13,9 +13,12 @@ SOCIALS = [
 	('LinkedIn', 'https://www.linkedin.com/in/gugadorea'),
 ]
 
-def head(title, desc, canonical, up='', anton=False, og_img=None):
-	fonts = ('family=Anton&amp;' if anton else '') + 'family=Instrument+Sans:wght@400..700&amp;family=Instrument+Serif:ital@0;1&amp;display=swap'
-	og = f'\n\t<meta property="og:image" content="https://gugadorea.com/{og_img}">' if og_img else ''
+def head(title, desc, canonical, up='', anton=False, og_img=None, ld=''):
+	og_img = og_jpg(og_img or DEFAULT_OG)
+	og = (f'\n\t<meta property="og:image" content="https://gugadorea.com/{og_img}">'
+		f'\n\t<meta property="og:image:width" content="1200">\n\t<meta property="og:image:height" content="630">'
+		f'\n\t<meta name="twitter:card" content="summary_large_image">\n\t<meta name="twitter:image" content="https://gugadorea.com/{og_img}">') if og_img else ''
+	ld = f'\n\t<script type="application/ld+json">{ld}</script>' if ld else ''
 	return f'''<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -25,13 +28,13 @@ def head(title, desc, canonical, up='', anton=False, og_img=None):
 	<meta name="description" content="{desc}">
 	<meta name="theme-color" content="#ffffff">
 	<meta property="og:title" content="{title}">
-	<meta property="og:description" content="{desc}">{og}
-	<link rel="canonical" href="https://gugadorea.com/{canonical}">
+	<meta property="og:description" content="{desc}">
+	<meta property="og:type" content="website">
+	<meta property="og:site_name" content="Guga Dórea">
+	<meta property="og:url" content="https://gugadorea.com/{canonical}">{og}
+	<link rel="canonical" href="https://gugadorea.com/{canonical}">{ld}
 	<link rel="icon" href="{up}assets/favicon.svg" type="image/svg+xml">
-	<link rel="preconnect" href="https://fonts.googleapis.com">
-	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-	<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
-	<link rel="stylesheet" href="https://fonts.googleapis.com/css2?{fonts}">
+	<link rel="preload" href="{up}assets/fonts/instrument-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
 	<link rel="stylesheet" href="{up}assets/css/site.css?v={V}">
 	<script>try{{var d=document.documentElement,t=localStorage.getItem('gd-theme');d.dataset.theme=t==='dark'?'dark':'light';var w=sessionStorage.getItem('gd-wipe');if(w){{d.classList.add('arriving');if(/^(#|rgb)/.test(w))d.style.setProperty('--wipe',w)}}}}catch(e){{}}</script>
 	<script type="speculationrules">{{"prefetch":[{{"where":{{"href_matches":"/*"}},"eagerness":"moderate"}}]}}</script>
@@ -94,10 +97,10 @@ def foot():
 '''
 
 def scripts(up='', st=False):
-	st = '\n\t<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>' if st else ''
+	st = f'\n\t<script src="{up}assets/js/vendor/scrolltrigger-3.12.5.min.js" defer></script>' if st else ''
 	return f'''
-	<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>{st}
-	<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js" defer></script>
+	<script src="{up}assets/js/vendor/gsap-3.12.5.min.js" defer></script>{st}
+	<script src="{up}assets/js/vendor/lenis-1.1.13.min.js" defer></script>
 	<script src="{up}assets/js/site.js?v={V}" defer></script>
 </body>
 </html>
@@ -114,6 +117,44 @@ except ImportError:
 
 def esc(t):
 	return html.escape(t or '', quote=True)
+
+DEFAULT_OG = 'assets/img/about/guga-3x4.webp'
+
+def og_jpg(src):
+	"""imagem de compartilhamento: JPG 1200x630 (LinkedIn e WhatsApp não leem WebP)"""
+	if not src or src.startswith('http'):
+		return None
+	path = ROOT + src.lstrip('/')
+	if not os.path.exists(path):
+		return None
+	stem = os.path.splitext(src.lstrip('/'))[0].replace('assets/img/', '').replace('/', '-')
+	rel = f'assets/img/og/{stem}.jpg'
+	out = ROOT + rel
+	if Image and (not os.path.exists(out) or os.path.getmtime(out) < os.path.getmtime(path)):
+		os.makedirs(os.path.dirname(out), exist_ok=True)
+		im = Image.open(path).convert('RGB')
+		W, H = 1200, 630
+		if im.width / im.height < 1.2:   # retrato: inteiro sobre branco, sem cortar o rosto
+			r = (H - 80) / im.height
+			im = im.resize((round(im.width * r), round(im.height * r)), Image.LANCZOS)
+			bg = Image.new('RGB', (W, H), '#ffffff'); bg.paste(im, ((W - im.width) // 2, 40)); im = bg
+		else:
+			r = max(W / im.width, H / im.height)
+			im = im.resize((round(im.width * r), round(im.height * r)), Image.LANCZOS)
+			x, y = (im.width - W) // 2, (im.height - H) // 2
+			im = im.crop((x, y, x + W, y + H))
+		im.save(out, 'JPEG', quality=84, optimize=True, progressive=True)
+	return rel if os.path.exists(out) else None
+
+PERSON_LD = json.dumps({
+	'@context': 'https://schema.org', '@type': 'Person',
+	'name': 'Antônio Augusto Dórea', 'alternateName': 'Guga Dórea',
+	'jobTitle': 'Creative director, world builder and visual artist',
+	'url': 'https://gugadorea.com/', 'image': 'https://gugadorea.com/assets/img/about/guga-3x4.webp',
+	'address': {'@type': 'PostalAddress', 'addressLocality': 'Brasília', 'addressCountry': 'BR'},
+	'worksFor': [{'@type': 'Organization', 'name': 'Oito Tuft'}, {'@type': 'Organization', 'name': 'Super8ito', 'url': 'https://super8ito.com'}],
+	'sameAs': [u for _, u in SOCIALS],
+}, ensure_ascii=False)
 
 def load_projects():
 	out = []
@@ -252,7 +293,7 @@ def tile(n, p, up=''):
 	d = f' style="--cat: var({CAT[tags[0]][1]}){"; --d:.08s" if n % 2 == 0 else ""}" data-cats="{" ".join(tags)}"'
 	chips = ''.join(f'<span class="dot" style="--c: var({CAT[k][1]})">{CAT[k][0]}</span>' for k in tags)
 	hover = p.get('hover')
-	second = f'<img class="tile__alt" src="{url(resized(hover, 960), up)}" alt="" aria-hidden="true" loading="lazy">' if hover else ''
+	second = f'<img class="tile__alt" data-src="{url(resized(hover, 960), up)}" alt="" aria-hidden="true" decoding="async">' if hover else ''
 	cover = p.get('cover') or ''
 	# capa animada opcional: loop mudo por cima da capa estática (que segue como poster e fallback)
 	cvid = f'<video class="tile__vid" src="{url(p["cover_video"], up)}" poster="{url(resized(cover, 960), up)}" muted loop playsinline preload="none" aria-hidden="true" data-autoplay></video>' if p.get('cover_video') else ''
@@ -271,7 +312,7 @@ def tile(n, p, up=''):
 # Home -------------------------------------------------------------------
 home = head('Antônio Augusto Dórea — Creative Director &amp; Visual Artist',
 	'Guga Dórea is a creative director and visual artist from Brasília making identities, packaging, labels and films.',
-	'', og_img=(PROJECTS[0]['cover'].lstrip('/') if PROJECTS else None)) + '\n<body class="page-home">' + top('home') + f'''
+	'', og_img=(PROJECTS[0]['cover'].lstrip('/') if PROJECTS else None), ld=PERSON_LD) + '\n<body class="page-home">' + top('home') + f'''
 	<main id="main">
 		<section class="cx" aria-labelledby="intro-title">
 			{LOCAL_COLS}
@@ -394,7 +435,7 @@ def appear_item(f, w, h, a, c, link=''):
 appear = '\n'.join(appear_item(*it) for it in APPEAR)
 about = head('About — Antônio Augusto Dórea',
 	'Antônio Augusto Dórea, also known as Guga, is a creative director, world builder and visual artist from Brasília. Through Oito Tuft and Super8ito he builds identities, packaging and films.',
-	'about.html', anton=True, og_img='assets/img/about/guga.webp') + '\n<body class="page-about">' + top('about', strip=True) + f'''
+	'about.html', anton=True, og_img='assets/img/about/guga-3x4.webp', ld=PERSON_LD) + '\n<body class="page-about">' + top('about', strip=True) + f'''
 	<main id="main">
 		<section class="about-intro g" aria-labelledby="about-title">
 			<div class="hang">
@@ -556,3 +597,23 @@ for f in glob.glob(ROOT + 'work/*.html'):
 	if os.path.basename(f) not in made:
 		os.remove(f)
 print('pages ok')
+
+# 404, sitemap e robots --------------------------------------------------
+notfound = head('Page not found — Antônio Augusto Dórea', 'This page does not exist. See the work of Guga Dórea.', '404.html') \
+	.replace('<head>', '<head>\n\t<base href="/">', 1) + '\n<body class="page-404">' + top('') + '''
+	<main id="main">
+		<section class="cx nf" aria-labelledby="nf-title">
+			<div class="hang">
+				<p class="lab" data-intro>404</p>
+				<h1 id="nf-title" class="lead" data-intro>This page wandered off. The work is still here.</h1>
+				<p class="links" data-intro><a class="par lnk" href="work.html">(See all work →)</a><a class="par lnk" href="index.html">(Home)</a></p>
+			</div>
+		</section>
+	</main>
+''' + foot() + scripts()
+open(ROOT + '404.html', 'w').write(notfound)
+
+pages = ['', 'work.html', 'about.html', 'contact.html'] + sorted(f'work/{f}' for f in made)
+open(ROOT + 'sitemap.xml', 'w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+	+ ''.join(f'\t<url><loc>https://gugadorea.com/{u}</loc></url>\n' for u in pages) + '</urlset>\n')
+open(ROOT + 'robots.txt', 'w').write('User-agent: *\nDisallow: /admin/\nDisallow: /preview/\n\nSitemap: https://gugadorea.com/sitemap.xml\n')
