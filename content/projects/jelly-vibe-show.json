@@ -103,10 +103,35 @@
       "wide": true
     },
     {
-      "type": "image",
-      "src": "/assets/img/work/jelly-vibe-show/att/potes-um-a-um.webp",
-      "alt": "Every jar, one by one.",
+      "type": "video",
+      "src": "/assets/video/jelly-vibe-show/grade-11-potes.mp4",
+      "poster": "/assets/img/work/jelly-vibe-show/giro-grade.webp",
+      "alt": "All eleven jars spinning on white.",
       "wide": true
+    },
+    {
+      "type": "video",
+      "src": "/assets/video/jelly-vibe-show/lemon-head.mp4",
+      "poster": "/assets/img/work/jelly-vibe-show/giro-lemon-head.webp",
+      "alt": "Lemon Head jar spinning on white."
+    },
+    {
+      "type": "video",
+      "src": "/assets/video/jelly-vibe-show/g-dog.mp4",
+      "poster": "/assets/img/work/jelly-vibe-show/giro-g-dog.webp",
+      "alt": "G-Dog jar spinning on white."
+    },
+    {
+      "type": "video",
+      "src": "/assets/video/jelly-vibe-show/zkittlez.mp4",
+      "poster": "/assets/img/work/jelly-vibe-show/giro-zkittlez.webp",
+      "alt": "Zkittlez jar spinning on white."
+    },
+    {
+      "type": "video",
+      "src": "/assets/video/jelly-vibe-show/gmo.mp4",
+      "poster": "/assets/img/work/jelly-vibe-show/giro-gmo.webp",
+      "alt": "GMO jar spinning on white."
     },
     {
       "type": "image",

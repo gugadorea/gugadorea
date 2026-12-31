@@ -1,6 +1,6 @@
 /* gugadorea.com — interações (V5)
    Mesma base do site da Super8ito, em vanilla:
-   Lenis (lerp .1) no ticker do GSAP · cursor nativo (mãozinha pixel, no CSS) ·
+   Lenis (lerp .1) no ticker do GSAP · cursor próprio só em mouse ·
    transição em círculo a partir do clique · reveal por máscara ·
    tudo respeita prefers-reduced-motion. */
 (() => {
@@ -263,6 +263,25 @@
 			ease: 'none',
 			scrollTrigger: { trigger: rail.parentElement, start: 'top bottom', end: 'max', scrub: true, invalidateOnRefresh: true },
 		});
+	}
+
+	/* Cursor próprio: bolinha em modo diferença, sempre do mesmo tamanho -- */
+	if (finePointer && hasGsap && !reduce) {
+		const cur = document.createElement('div');
+		cur.className = 'cursor';
+		cur.setAttribute('aria-hidden', 'true');
+		cur.innerHTML = '<div class="cursor__dot"></div>';
+		document.body.append(cur);
+		root.classList.add('has-cursor');
+		const xTo = gsap.quickTo(cur, 'x', { duration: 0.18, ease: 'power3' });
+		const yTo = gsap.quickTo(cur, 'y', { duration: 0.18, ease: 'power3' });
+		addEventListener('mousemove', (e) => {
+			root.classList.add('cursor-on');
+			xTo(e.clientX);
+			yTo(e.clientY);
+		}, { passive: true });
+		document.addEventListener('mouseleave', () => root.classList.remove('cursor-on'));
+		addEventListener('blur', () => root.classList.remove('cursor-on'));
 	}
 
 	/* Pré-carrega a página do link no hover/toque: quando o círculo fecha,

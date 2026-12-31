@@ -107,7 +107,7 @@
 a { color: inherit; text-decoration: none; }
 h1, h2, h3, p, ul, ol, dl, dd, figure { margin: 0; }
 ul, ol { padding: 0; list-style: none; }
-button { font: inherit; color: inherit; background: none; border: 0; padding: 0; text-transform: inherit; }
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; text-transform: inherit; }
 
 :focus-visible { outline: 2px solid var(--tinta); outline-offset: 3px; }
 ::selection { background: var(--acc); color: #111; }
@@ -602,13 +602,28 @@ a.tile:active { scale: .995; }
 	.appear__track { --item: 60vw; }
 }
 
-/* Cursor: a mãozinha pixel do Mac clássico, nativa do navegador (sem JS,
-   sem atraso). A ponta do dedo é o ponto quente. Campos de texto mantêm
-   o cursor de texto. */
-@media (pointer: fine) {
-	html, a, button, label, summary, [role="switch"], [data-autoplay] { cursor: url("../img/cursor-hand.svg") 5 0, pointer; }
-	input, textarea, [contenteditable] { cursor: text; }
+/* Cursor próprio (só mouse) — modo diferença, como na Super8ito -------
+   A bolinha inverte o que passa por baixo: a letra de trás aparece dentro
+   dela. Não cresce nunca. A cor é escolhida para o resultado, sobre o
+   fundo da página, ser turquesa: no claro, |branco − #cc2939| = #33d6c6;
+   no escuro, |#121212 − #33d6c6| ≈ turquesa. */
+.has-cursor, .has-cursor * { cursor: none !important; }
+.cursor {
+	position: fixed; left: 0; top: 0;
+	z-index: 250;
+	pointer-events: none;
+	mix-blend-mode: difference;
+	opacity: 0;
+	transition: opacity .2s;
 }
+.cursor-on .cursor { opacity: 1; }
+.cursor__dot {
+	width: 11px; height: 11px;
+	margin: -5.5px 0 0 -5.5px;
+	border-radius: 50%;
+	background: #cc2939;
+}
+[data-theme="dark"] .cursor__dot { background: var(--turquesa); }
 
 /* Transição de página: círculo rosa a partir do clique (Super8ito) ------ */
 .wipe {

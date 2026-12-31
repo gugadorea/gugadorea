@@ -17,13 +17,23 @@
   "cover_alt": "Shrine t-shirt with the lettering on the chest.",
   "hover": "/assets/img/work/shrine/frente-costas.webp",
   "link": "",
-  "body": "Shrine is a clothing drop for Bali Rico, a long-sleeve tee drawn like a small temple. The name carries a tower inside its letters, and the figure seated in the middle turns the logo into an altar.\n\nIn the final direction the lettering becomes a signature and the illustrations take the space: the portal on the front, Krishna and the temple tower on the sleeves, the Isha Upanishad mantra down the arm and Look Within on the back. Three colourways — white, yellow and brown — and a set of posters for the drop.",
+  "body": "Shrine is a clothing drop for Bali Rico, a long-sleeve tee drawn like a small temple. The name carries a tower inside its letters, and the figure seated in the middle turns the logo into an altar.\n\nIn the final direction the lettering becomes a signature and the illustrations take the space: the portal on the front, Krishna and the temple tower on the sleeves, the Isha Upanishad mantra down the arm and Look Within on the back. Four colourways — white, yellow, pink and brown — and a set of posters for the drop.",
   "media": [
     {
       "type": "image",
       "src": "/assets/img/work/shrine/frente.webp",
       "alt": "White Shrine long-sleeve: the stacked lettering on the chest and a deity drawn on the sleeve.",
       "wide": true
+    },
+    {
+      "type": "image",
+      "src": "/assets/img/work/shrine/vestida-rosa.webp",
+      "alt": "Pink Shrine long-sleeve worn, with the lettering and the seated figure on the chest and the mantra down the sleeve."
+    },
+    {
+      "type": "image",
+      "src": "/assets/img/work/shrine/vestida-branca.webp",
+      "alt": "White Shrine long-sleeve worn, seen from the back, arms up showing the temple, the deity and the mantra on the sleeves."
     },
     {
       "type": "text",
@@ -37,20 +47,38 @@
     },
     {
       "type": "image",
+      "src": "/assets/img/work/shrine/portal.webp",
+      "alt": "White tee, front and back: the temple portal on the chest and Look Within on the back.",
+      "wide": true
+    },
+    {
+      "type": "image",
       "src": "/assets/img/work/shrine/cores.webp",
       "alt": "Final direction in white and in yellow with red print: small lettering on the chest, the mantra and the deity on the sleeves.",
       "wide": true
     },
     {
       "type": "image",
-      "src": "/assets/img/work/shrine/posteres.webp",
-      "alt": "Drop posters: Bali Rico, Shrine, 29.09.26, and two versions with a plate of offerings and the line Half Way There.",
+      "src": "/assets/img/work/shrine/vestida-bar.webp",
+      "alt": "Yellow and brown long-sleeves worn behind a green-tiled bar, one from the front and one from the back.",
+      "center": true
+    },
+    {
+      "type": "image",
+      "src": "/assets/img/work/shrine/rosa.webp",
+      "alt": "Pink colourway, front and back, printed in cream.",
       "wide": true
     },
     {
       "type": "image",
       "src": "/assets/img/work/shrine/marrom.webp",
       "alt": "Brown colourway, front and back, printed in cream: I'm Half Way There. But There is Half Way There.",
+      "wide": true
+    },
+    {
+      "type": "image",
+      "src": "/assets/img/work/shrine/posteres.webp",
+      "alt": "Drop posters: Bali Rico, Shrine, 29.09.26, and two versions with a plate of offerings and the line Half Way There.",
       "wide": true
     }
   ]
