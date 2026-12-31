@@ -561,8 +561,9 @@ a.tile:active { scale: .995; }
 /* About ------------------------------------------------------------------ */
 .about-intro { padding-top: calc(120 * var(--s)); }
 .about-intro > .hang { grid-column: 1 / 4; grid-row: 1; }
-.about-photo { grid-column: 4; justify-self: end; width: calc(150 * var(--s)); }
-.about-photo img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; filter: grayscale(1) contrast(1.1); transition: filter .6s var(--ease); }
+.about-cv { grid-column: 2 / 4; margin-top: calc(24 * var(--s)); }
+.about-photo { grid-column: 4; justify-self: end; width: max(112px, calc(168 * var(--s))); }
+.about-photo img { width: 100%; height: auto; aspect-ratio: 3 / 4; object-fit: cover; filter: grayscale(1) contrast(1.1); transition: filter .6s var(--ease); }
 .about-photo:hover img { filter: none; }
 .about-photo figcaption { margin-top: calc(8 * var(--s)); text-align: right; white-space: nowrap; }
 

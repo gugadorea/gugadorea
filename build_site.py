@@ -2,7 +2,7 @@
 Rodar de novo sobrescreve as páginas. Roda local e na GitHub Action."""
 import glob, html, json, os
 ROOT = os.path.dirname(os.path.abspath(__file__)) + '/'
-V = '36'
+V = '37'
 EMAIL = 'gugadorea@gmail.com'
 WA = ('+55 61 98604-8894', 'https://wa.me/5561986048894')
 def contact_links(extra=''):
@@ -283,7 +283,7 @@ home = head('Antônio Augusto Dórea — Creative Director &amp; Visual Artist',
 			<div class="cx__meta">
 				<div data-intro>
 					<p class="lab">Studios</p>
-					<p class="small">{studio('Oito Estúdio', OITO_URL)} — founder<br>{studio('Super8ito', SUPER8ITO_URL)} — audiovisual</p>
+					<p class="small">{studio('Oito Tuft', OITO_URL)} — founder<br>{studio('Super8ito', SUPER8ITO_URL)} — audiovisual</p>
 				</div>
 				<div data-intro>
 					<p class="lab">Based in</p>
@@ -366,7 +366,7 @@ contact = head('Contact — Antônio Augusto Dórea',
 					<p class="small">Brasília, BR — working anywhere<br>Local time <time data-clock>—</time></p>
 				</div>
 				<div data-intro>
-					<p class="small">© 2026 Antônio Augusto Dórea<br>Oito Estúdio · Super8ito</p>
+					<p class="small">© 2026 Antônio Augusto Dórea<br>Oito Tuft · Super8ito</p>
 				</div>
 			</div>
 			{name_block()}
@@ -393,16 +393,17 @@ def appear_item(f, w, h, a, c, link=''):
 	return f'				<figure class="appear__item">{inner}</figure>'
 appear = '\n'.join(appear_item(*it) for it in APPEAR)
 about = head('About — Antônio Augusto Dórea',
-	'Guga is a Brasília-based creative director and visual artist. Through Oito Estúdio and Super8ito he builds identities, packaging and films.',
+	'Antônio Augusto Dórea, also known as Guga, is a creative director, world builder and visual artist from Brasília. Through Oito Tuft and Super8ito he builds identities, packaging and films.',
 	'about.html', anton=True, og_img='assets/img/about/guga.webp') + '\n<body class="page-about">' + top('about', strip=True) + f'''
 	<main id="main">
 		<section class="about-intro g" aria-labelledby="about-title">
 			<div class="hang">
 				<h1 id="about-title" class="lab" data-intro>About</h1>
-				<p class="lead" data-intro>Guga is a creative director and visual artist from Brasília. Through Oito Estúdio and its audiovisual arm Super8ito he builds identities, packaging and films — and keeps a studio practice in tufting, murals and painting.</p>
+				<p class="lead" data-intro>Antônio Augusto Dórea, also known as Guga, is a creative director, world builder and visual artist from Brasília. Through Oito Tuft and its audiovisual arm Super8ito he builds identities, packaging and films — and keeps a studio practice in tufting, murals and painting.</p>
+				<p class="about-cv" data-intro><a class="par lnk" href="assets/cv/guga-dorea-cv.pdf" target="_blank" rel="noopener">(Download CV ↓)</a></p>
 			</div>
 			<figure class="about-photo" data-intro>
-				<img src="assets/img/about/guga.webp" width="576" height="576" alt="Portrait of Guga Dórea.">
+				<img src="assets/img/about/guga-3x4.webp" width="432" height="576" alt="Portrait of Guga Dórea.">
 				<figcaption class="small">Guga Dórea</figcaption>
 			</figure>
 		</section>
@@ -414,7 +415,7 @@ about = head('About — Antônio Augusto Dórea',
 			</div>
 			<div data-reveal="up" style="--d:.05s">
 				<p class="lab">Studios</p>
-				<p class="small">Oito Estúdio — founder &amp; creative director<br>Super8ito — audiovisual &amp; motion</p>
+				<p class="small">Oito Tuft — founder &amp; creative director<br>Super8ito — audiovisual &amp; motion</p>
 			</div>
 			<div data-reveal="up" style="--d:.1s">
 				<p class="lab">Based in</p>
@@ -427,10 +428,10 @@ about = head('About — Antônio Augusto Dórea',
 			<div data-reveal="up" style="--d:.2s">
 				<p class="lab">Courses &amp; residencies</p>
 				<ul class="small list">
+					<li><a class="lnk" href="https://www.alecrimdreams.com.br/" target="_blank" rel="noopener">Alecrim Dreams</a>, residency — Brasília, 2026</li>
 					<li><a class="lnk" href="https://www.canal180.pt/page/180-creative-camp/" target="_blank" rel="noopener">180 Creative Camp</a> — Abrantes, PT, 2018</li>
-					<li><a class="lnk" href="https://www.openset.nl/program.php" target="_blank" rel="noopener">Open Set Lab</a> — Amsterdam, 2018</li>
-					<li><a class="lnk" href="https://irinashapiro.nl/fluid-rhythms.html" target="_blank" rel="noopener">Fluid Rhythms</a> — Amsterdam, 2018</li>
-					<li><a class="lnk" href="https://booksfromthefuture.info/" target="_blank" rel="noopener">Books from the Future</a> — London</li>
+					<li><a class="lnk" href="https://irinashapiro.nl/fluid-rhythms.html" target="_blank" rel="noopener">Open Set — Fluid Rhythms</a> — Amsterdam, 2018</li>
+					<li><a class="lnk" href="https://booksfromthefuture.info/" target="_blank" rel="noopener">Books from the Future</a> — London, 2018</li>
 				</ul>
 			</div>
 		</section>
